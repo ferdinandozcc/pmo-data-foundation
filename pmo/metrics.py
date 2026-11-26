@@ -124,7 +124,7 @@ def benefits(p: Portfolio):
             status = "not yet measurable"
         else:
             span = b.target - b.baseline
-            status = f"{_pct(b.actual - b.baseline, span)}% of target"
+            status = f"{_pct(b.actual - b.baseline, span)}% of the way to target"
         out.append({"initiative": b.initiative_id, "metric": b.metric, "baseline": b.baseline,
                     "target": b.target, "actual": b.actual, "status": status})
     return out

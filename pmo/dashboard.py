@@ -15,9 +15,10 @@ def _tile(label, value, note):
     return f'<div class="tile"><div class="lab">{_e(label)}</div><div class="val">{_e(value)}</div><div class="note">{_e(note)}</div></div>'
 
 
-def _bar(pct, color="#2f5fd0", maxv=100):
+def _bar(pct, color="#2f5fd0", maxv=100, mark=None):
     w = max(0, min(100, 100 * pct / maxv))
-    return f'<div class="bar"><span style="width:{w:.1f}%;background:{color}"></span></div>'
+    m = f'<i class="mark" style="left:{100 * mark / maxv:.1f}%"></i>' if mark else ""
+    return f'<div class="bar"><span style="width:{w:.1f}%;background:{color}"></span>{m}</div>'
 
 
 def render(pack, target_split):
@@ -27,7 +28,7 @@ def render(pack, target_split):
         _tile("Planned vs delivered", f"{pr['average_pct']}%", "committed points finished in sprint, last 6 sprints"),
         _tile("Cycle time p85", f"{fl['cycle_time_p85']} days", f"p50 {fl['cycle_time_p50']} days"),
         _tile("Ageing WIP", f"{fl['wip_older_than_14d']} / {fl['wip_items']}", "items in progress for more than 14 days"),
-        _tile("Escaped defects", f"{q['escape_rate_pct']}%", f"{q['escaped_defects']} of {q['items_done']} items done"),
+        _tile("Escaped defects", f"{q['escape_rate_pct']}%", f"{q['escaped_defects']} of {q['items_done']} done items reached production with a defect"),
     ])
     fc_rows = ""
     for x in f["forecast"]:
@@ -49,11 +50,11 @@ def render(pack, target_split):
                      f"{round(100 * target_split['strategic'])}%</span></div>")
     target_segs = "".join(f"<span style='width:{100 * p}%;background:{STREAM_COLORS[ws]}'></span>"
                           for ws, p in target_split.items())
-    cap_rows += f"<div class='row'><span class='rl'><i>Agreed target</i></span><div class='stack'>{target_segs}</div><span class='rv'></span></div>"
+    cap_rows += f"<div class='row'><span class='rl'><i>Agreed target</i></span><div class='stack'>{target_segs}</div><span class='rv'>strategic {round(100 * target_split['strategic'])}%</span></div>"
     legend = "".join(f"<span class='lg'><i style='background:{c}'></i>{_e(k.replace('_', ' '))}</span>"
                      for k, c in STREAM_COLORS.items())
     dvc = "".join(
-        f"<div class='row'><span class='rl'>{_e(t)}</span>{_bar(v['load_pct'], '#b3261e' if v['load_pct'] > 110 else '#2f5fd0', 150)}"
+        f"<div class='row'><span class='rl'>{_e(t)}</span>{_bar(v['load_pct'], '#b3261e' if v['load_pct'] > 110 else '#2f5fd0', 150, 100)}"
         f"<span class='rv'>{_e(v['demand_pts'])} / {_e(v['capacity_pts'])} pts · {_e(v['load_pct'])}%</span></div>"
         for t, v in f["demand_vs_capacity"].items())
     inv = "".join(f"<div class='row'><span class='rl'>{_e(k)}</span>{_bar(v)}<span class='rv'>{_e(v)}%</span></div>"
@@ -87,6 +88,7 @@ th{{background:#f0f2f8;font-size:11.5px;text-transform:uppercase;letter-spacing:
 .bar{{height:8px;background:#eef0f5;border-radius:6px;overflow:hidden;min-width:90px}} .bar span{{display:block;height:100%}}
 .row{{display:grid;grid-template-columns:minmax(80px,120px) 1fr minmax(110px,auto);gap:10px;align-items:center;margin:7px 0}}
 .rl{{font-size:13px}} .rv{{font-size:12px;color:#5c667a}}
+.bar{{position:relative}} .mark{{position:absolute;top:0;bottom:0;width:2px;background:#1d2433}}
 .stack{{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#eef0f5}} .stack span{{display:block;height:100%}}
 .lg{{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:12px;color:#5c667a}} .lg i{{width:10px;height:10px;border-radius:2px;display:inline-block}}
 .grid2{{display:grid;grid-template-columns:1fr 1fr;gap:14px}} @media(max-width:800px){{.grid2{{grid-template-columns:1fr}}}}
@@ -100,7 +102,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <table><tr><th>Initiative</th><th>Target</th><th>P50</th><th>P85</th><th>Chance of target</th><th>Status</th></tr>{fc_rows}</table>
 <div class="grid2">
 <div><h2>Predictability: planned vs delivered</h2><div class="card">{pred_rows}</div></div>
-<div><h2>Demand vs net capacity, next 6 sprints</h2><div class="card">{dvc}</div></div>
+<div><h2>Demand vs net capacity, next 6 sprints</h2><div class="card">{dvc}<div class='sub'>Black line = 100% of net capacity.</div></div></div>
 </div>
 <h2>Capacity by work stream (delivered points, last 6 sprints)</h2>
 <div class="card">{cap_rows}<div style="margin-top:8px">{legend}</div></div>
