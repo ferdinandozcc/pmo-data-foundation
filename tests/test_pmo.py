@@ -57,3 +57,16 @@ def test_check_catches_dropped_initiative():
     x = next(x for x in F["forecast"] if x["status"] == "at risk")
     bad = template_narrative(F).replace(x["name"], "an initiative")
     assert x["name"] in check(bad, F)["missing_initiatives"]
+
+
+def test_forecast_is_internally_consistent():
+    from datetime import date
+    from pmo.generate import build
+    from pmo.forecast import forecast
+    for f in forecast(build()):
+        target, p50, p85 = (date.fromisoformat(f[k]) for k in ("target", "p50", "p85"))
+        prob = f["on_time_probability_pct"]
+        if p85 <= target:
+            assert prob >= 85, f
+        if p50 > target:
+            assert prob <= 50, f

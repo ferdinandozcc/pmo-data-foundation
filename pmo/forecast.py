@@ -43,13 +43,15 @@ def forecast(p: Portfolio, seed: int = 11):
             sprints_needed.append(n)
         sprints_needed.sort()
 
-        def to_date(q):
-            k = sprints_needed[min(len(sprints_needed) - 1, int(q * len(sprints_needed)))]
+        def finish(k):
+            # end date of the sprint in which the work completes; past the planned calendar, extend in 14-day sprints
             last = cur + k - 1
             return sprint_end.get(last, sprint_end[max(sprint_end)] + timedelta(days=14 * (last - max(sprint_end))))
+
+        def to_date(q):
+            return finish(sprints_needed[min(len(sprints_needed) - 1, int(q * len(sprints_needed)))])
         p50, p85 = to_date(0.50), to_date(0.85)
-        on_time = sum(1 for k in sprints_needed
-                      if sprint_end.get(cur + k - 1, ini.target_date + timedelta(days=1)) <= ini.target_date)
+        on_time = sum(1 for k in sprints_needed if finish(k) <= ini.target_date)
         prob = round(100 * on_time / TRIALS)
         out.append({"initiative": ini.id, "name": ini.name, "remaining_items": len(remaining),
                     "target": ini.target_date.isoformat(), "p50": p50.isoformat(), "p85": p85.isoformat(),
