@@ -1,0 +1,59 @@
+"""Tests for the parts leadership decisions rest on."""
+from pmo.generate import build
+from pmo import metrics as m
+from pmo.forecast import forecast
+from pmo.steering import facts, check, template_narrative
+
+P = build()
+F = facts(P)
+
+
+def test_data_is_reproducible():
+    assert [i.key for i in build().items] == [i.key for i in P.items]
+
+
+def test_every_item_links_to_known_team_and_initiative():
+    teams = {t.id for t in P.teams}
+    inits = {i.id for i in P.initiatives}
+    for i in P.items:
+        assert i.team_id in teams
+        assert i.initiative_id is None or i.initiative_id in inits
+        assert i.work_stream in P.target_split
+
+
+def test_delivered_never_exceeds_planned():
+    for r in m.predictability(P)["by_sprint"]:
+        assert 0 <= r["delivered"] <= r["planned"]
+
+
+def test_capacity_split_adds_up():
+    for team, v in m.capacity(P).items():
+        assert abs(sum(v["split_pct"].values()) - 100) < 0.5, team
+
+
+def test_forecast_p85_not_before_p50_and_status_matches_probability():
+    for x in forecast(P):
+        assert x["p85"] >= x["p50"]
+        prob = x["on_time_probability_pct"]
+        assert x["status"] == ("on track" if prob >= 70 else "at risk" if prob >= 30 else "off track")
+
+
+def test_template_narrative_is_grounded():
+    assert check(template_narrative(F), F)["passed"]
+
+
+def test_check_catches_invented_number():
+    bad = template_narrative(F).replace(f"{F['predictability']['average_pct']}%", "93.4%")
+    assert "93.4" in check(bad, F)["ungrounded_numbers"]
+
+
+def test_check_catches_invented_date():
+    x = next(x for x in F["forecast"] if x["status"] == "off track")
+    bad = template_narrative(F).replace(x["p85"], "2026-12-24")
+    assert "2026-12-24" in check(bad, F)["ungrounded_numbers"]
+
+
+def test_check_catches_dropped_initiative():
+    x = next(x for x in F["forecast"] if x["status"] == "at risk")
+    bad = template_narrative(F).replace(x["name"], "an initiative")
+    assert x["name"] in check(bad, F)["missing_initiatives"]

@@ -1,0 +1,289 @@
+{
+ "as_of": "2026-11-27",
+ "sprint": 13,
+ "predictability": {
+  "by_sprint": [
+   {
+    "sprint": 7,
+    "planned": 152,
+    "delivered": 98,
+    "pct": 64.5
+   },
+   {
+    "sprint": 8,
+    "planned": 167,
+    "delivered": 98,
+    "pct": 58.7
+   },
+   {
+    "sprint": 9,
+    "planned": 142,
+    "delivered": 96,
+    "pct": 67.6
+   },
+   {
+    "sprint": 10,
+    "planned": 153,
+    "delivered": 118,
+    "pct": 77.1
+   },
+   {
+    "sprint": 11,
+    "planned": 153,
+    "delivered": 110,
+    "pct": 71.9
+   },
+   {
+    "sprint": 12,
+    "planned": 162,
+    "delivered": 103,
+    "pct": 63.6
+   }
+  ],
+  "average_pct": 67.2
+ },
+ "flow": {
+  "cycle_time_p50": 7.0,
+  "cycle_time_p85": 11,
+  "lead_time_p50": 19.0,
+  "throughput_per_sprint": [
+   33,
+   28,
+   30,
+   38,
+   38,
+   35
+  ],
+  "wip_items": 78,
+  "wip_older_than_14d": 35
+ },
+ "quality": {
+  "items_done": 404,
+  "escaped_defects": 28,
+  "escape_rate_pct": 6.9
+ },
+ "investment": {
+  "grow": 51.7,
+  "run": 12.3,
+  "transform": 36.0
+ },
+ "capacity": {
+  "Policy": {
+   "net_capacity_per_sprint": 35.0,
+   "split_pct": {
+    "strategic": 55.8,
+    "support": 23.8,
+    "tech_debt": 13.6,
+    "training": 2.4,
+    "unplanned": 4.4
+   },
+   "strategic_gap_pts": 4.2
+  },
+  "Claims": {
+   "net_capacity_per_sprint": 30.0,
+   "split_pct": {
+    "strategic": 25.7,
+    "support": 40.7,
+    "tech_debt": 18.0,
+    "training": 0.0,
+    "unplanned": 15.6
+   },
+   "strategic_gap_pts": 34.3
+  },
+  "Billing": {
+   "net_capacity_per_sprint": 25.0,
+   "split_pct": {
+    "strategic": 31.9,
+    "support": 22.7,
+    "tech_debt": 39.3,
+    "training": 1.2,
+    "unplanned": 4.9
+   },
+   "strategic_gap_pts": 28.1
+  },
+  "AI Platform": {
+   "net_capacity_per_sprint": 20.0,
+   "split_pct": {
+    "strategic": 65.9,
+    "support": 8.1,
+    "tech_debt": 13.8,
+    "training": 4.1,
+    "unplanned": 8.1
+   },
+   "strategic_gap_pts": -5.9
+  },
+  "Data Platform": {
+   "net_capacity_per_sprint": 18.0,
+   "split_pct": {
+    "strategic": 55.0,
+    "support": 15.0,
+    "tech_debt": 10.0,
+    "training": 13.0,
+    "unplanned": 7.0
+   },
+   "strategic_gap_pts": 5.0
+  }
+ },
+ "demand_vs_capacity": {
+  "Policy": {
+   "demand_pts": 253,
+   "capacity_pts": 210,
+   "load_pct": 120.5
+  },
+  "Claims": {
+   "demand_pts": 224,
+   "capacity_pts": 180,
+   "load_pct": 124.4
+  },
+  "Billing": {
+   "demand_pts": 188,
+   "capacity_pts": 150,
+   "load_pct": 125.3
+  },
+  "AI Platform": {
+   "demand_pts": 149,
+   "capacity_pts": 120,
+   "load_pct": 124.2
+  },
+  "Data Platform": {
+   "demand_pts": 132,
+   "capacity_pts": 108,
+   "load_pct": 122.2
+  }
+ },
+ "forecast": [
+  {
+   "initiative": "I1",
+   "name": "Low-code product configurator",
+   "remaining_items": 40,
+   "target": "2027-03-19",
+   "p50": "2027-03-07",
+   "p85": "2027-03-21",
+   "on_time_probability_pct": 56,
+   "status": "at risk"
+  },
+  {
+   "initiative": "I2",
+   "name": "Claims straight-through processing",
+   "remaining_items": 24,
+   "target": "2027-03-26",
+   "p50": "2027-02-21",
+   "p85": "2027-03-21",
+   "on_time_probability_pct": 80,
+   "status": "on track"
+  },
+  {
+   "initiative": "I3",
+   "name": "AI knowledge assistant for configuration",
+   "remaining_items": 30,
+   "target": "2027-02-19",
+   "p50": "2027-02-21",
+   "p85": "2027-03-07",
+   "on_time_probability_pct": 23,
+   "status": "off track"
+  },
+  {
+   "initiative": "I4",
+   "name": "Portfolio data platform (lakehouse)",
+   "remaining_items": 17,
+   "target": "2027-02-26",
+   "p50": "2027-02-21",
+   "p85": "2027-03-07",
+   "on_time_probability_pct": 80,
+   "status": "on track"
+  },
+  {
+   "initiative": "I5",
+   "name": "Billing performance and scale",
+   "remaining_items": 14,
+   "target": "2027-02-05",
+   "p50": "2027-03-21",
+   "p85": "2027-04-18",
+   "on_time_probability_pct": 0,
+   "status": "off track"
+  },
+  {
+   "initiative": "I6",
+   "name": "Release automation and test coverage",
+   "remaining_items": 10,
+   "target": "2027-03-26",
+   "p50": "2027-01-24",
+   "p85": "2027-02-07",
+   "on_time_probability_pct": 100,
+   "status": "on track"
+  }
+ ],
+ "raid": [
+  {
+   "id": "R1",
+   "kind": "dependency",
+   "initiative": "I3",
+   "owner": "EM AI",
+   "score": 15,
+   "age_days": 74,
+   "description": "Knowledge assistant needs the lakehouse ingestion API from Data Platform"
+  },
+  {
+   "id": "R5",
+   "kind": "risk",
+   "initiative": "I4",
+   "owner": "EM Data",
+   "score": 15,
+   "age_days": 25,
+   "description": "GDPR data-processing review for model training data not yet scheduled"
+  },
+  {
+   "id": "R2",
+   "kind": "risk",
+   "initiative": "I1",
+   "owner": "PM Policy",
+   "score": 12,
+   "age_days": 53,
+   "description": "Configurator UAT with pilot insurer may slip if test data is late"
+  },
+  {
+   "id": "R3",
+   "kind": "issue",
+   "initiative": "I5",
+   "owner": "EM Billing",
+   "score": 12,
+   "age_days": 38,
+   "description": "Performance environment unavailable two days a week"
+  },
+  {
+   "id": "R4",
+   "kind": "assumption",
+   "initiative": "I2",
+   "owner": "PM Claims",
+   "score": 8,
+   "age_days": 116,
+   "description": "Pilot insurer accepts phased rollout of straight-through claims"
+  }
+ ],
+ "benefits": [
+  {
+   "initiative": "I1",
+   "metric": "Days to configure a new product",
+   "baseline": 60,
+   "target": 30,
+   "actual": null,
+   "status": "not yet measurable"
+  },
+  {
+   "initiative": "I5",
+   "metric": "Billing batch run time (minutes)",
+   "baseline": 240,
+   "target": 120,
+   "actual": 150,
+   "status": "75.0% of target"
+  },
+  {
+   "initiative": "I3",
+   "metric": "Configuration questions answered without an expert (%)",
+   "baseline": 0,
+   "target": 40,
+   "actual": null,
+   "status": "not yet measurable"
+  }
+ ]
+}
