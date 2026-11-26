@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest
+      - name: Tests (data model, metrics, forecast, grounding check)
+        run: python -m pytest -q
+      - name: Rebuild dashboard and steering pack (fails if the narrative isn't grounded)
+        run: python build.py
