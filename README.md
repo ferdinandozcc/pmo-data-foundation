@@ -1,8 +1,12 @@
 # PMO data foundation
 
-A lean, data-driven PMO in code: one portfolio data model, the metrics leadership decides on, a capacity model by work stream, Monte Carlo delivery forecasts, and an AI-drafted steering pack that is checked against the data before a person reviews it.
+<a href="https://ferdinandozcc.github.io/pmo-data-foundation/"><img src="docs/hero.png" alt="PMO data foundation: delivery metrics, capacity, Monte Carlo forecasts and a checked AI steering pack" width="100%"></a>
 
-**[Live dashboard](https://ferdinandozcc.github.io/pmo-data-foundation/)** · synthetic data for a fictional core-insurance-platform vendor; nothing here is real company data.
+**[▶ Open the live dashboard](https://ferdinandozcc.github.io/pmo-data-foundation/)** (no install, works on a phone)
+
+**In 30 seconds.** Most PMOs report status by hand, so leaders get opinions a week late. This builds the alternative: status computed from the source data, delivery dates given as odds instead of promises, and a steering pack drafted by AI that cannot state a number the data does not contain.
+
+*Synthetic data for a fictional core-insurance software vendor. The method is the point.*
 
 ## Why
 Most PMOs report status by hand, so leaders get opinions with a week's delay. This repo shows the alternative: status computed from source data (Jira, Git, CI/CD), with AI used where it saves time and controls where it could mislead.
