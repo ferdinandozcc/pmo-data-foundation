@@ -83,6 +83,14 @@ class Benefit:
 
 
 @dataclass
+class AiAdoption:           # when a team started using an AI practice; the baseline is everything before
+    team_id: str
+    use_case: str
+    kind: str
+    from_sprint: int
+
+
+@dataclass
 class Portfolio:
     objectives: list = field(default_factory=list)
     initiatives: list = field(default_factory=list)
@@ -91,6 +99,7 @@ class Portfolio:
     items: list = field(default_factory=list)
     risks: list = field(default_factory=list)
     benefits: list = field(default_factory=list)
+    ai_adoptions: list = field(default_factory=list)
     as_of: date = date(2026, 11, 27)
     target_split: dict = field(default_factory=lambda: {
         "strategic": 0.60, "support": 0.15, "tech_debt": 0.15, "training": 0.05, "unplanned": 0.05})

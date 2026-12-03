@@ -15,6 +15,9 @@
 
 The live version, with scores, baselines and controls, is the **AI in the PMO** tab of the dashboard.
 
+## Measuring the gain, not claiming it
+"AI made us X% faster" needs a baseline. For each team that adopts an AI practice, the dashboard compares cycle time and throughput before and after, and runs a permutation test. In the sample data one team's gain is confirmed (about a third faster, p = 0.005), one shows a smaller change that could still be noise, and one looks slower but not reliably so. All three are reported; only the first is a result.
+
 ## Controls (non-negotiable)
 - **The model writes sentences, not numbers.** Every number and date in a draft must exist in the facts, or the build fails (`pmo/steering.py`, `check`).
 - **Human review:** nothing is sent until the PMO lead approves it.

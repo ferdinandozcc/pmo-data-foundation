@@ -167,3 +167,49 @@ def capitalisation(p: Portfolio):
     rows = [{"initiative": names[k], "capex_pct": _pct(v[0], v[0] + v[1])} for k, v in by_init.items()]
     rows.sort(key=lambda r: -r["capex_pct"])
     return {"capex_pct": _pct(capex, capex + opex), "opex_pct": _pct(opex, capex + opex), "by_initiative": rows}
+
+
+def ai_impact(p: Portfolio, permutations: int = 2000, seed: int = 3):
+    """Before/after view of each team's AI adoption: cycle time and throughput, with a permutation test
+    so a gain is only called a gain when it is unlikely to be noise."""
+    import random
+    from statistics import median
+    rnd = random.Random(seed)
+    cur = current_sprint(p)
+    names = {t.id: t.name for t in p.teams}
+    out = []
+    for a in p.ai_adoptions:
+        done = [i for i in p.items if i.team_id == a.team_id and i.done and i.started and i.sprint < cur]
+        before = [(i.done - i.started).days for i in done if i.sprint < a.from_sprint]
+        after = [(i.done - i.started).days for i in done if i.sprint >= a.from_sprint]
+        if not before or not after:
+            continue
+        nb, na = a.from_sprint - 1, cur - a.from_sprint
+        mb, ma = median(before), median(after)
+        diff = mb - ma
+        pooled, k, extreme = before + after, len(before), 0
+        for _ in range(permutations):
+            rnd.shuffle(pooled)
+            if abs(median(pooled[:k]) - median(pooled[k:])) >= abs(diff):
+                extreme += 1
+        pval = extreme / permutations
+        change = round(100 * (ma - mb) / mb, 1) if mb else 0.0
+        if pval < 0.05 and ma < mb:
+            verdict = "Gain confirmed"
+        elif pval < 0.05 and ma > mb:
+            verdict = "Slower since adoption"
+        else:
+            verdict = "No clear change yet"
+        if verdict == "Gain confirmed":
+            decision = "Scale to other teams"
+        elif ma > mb:
+            decision = "Review with the team (slower, not yet reliable)"
+        else:
+            decision = "Keep measuring two more sprints"
+        out.append({"decision": decision, "team": names[a.team_id], "use_case": a.use_case, "kind": a.kind, "from_sprint": a.from_sprint,
+                    "sprints_before": nb, "sprints_after": na,
+                    "cycle_p50_before": round(mb, 1), "cycle_p50_after": round(ma, 1), "cycle_change_pct": change,
+                    "throughput_before": round(sum(1 for i in done if i.sprint < a.from_sprint) / nb, 1),
+                    "throughput_after": round(sum(1 for i in done if i.sprint >= a.from_sprint) / na, 1),
+                    "p_value": round(pval, 3), "verdict": verdict})
+    return out

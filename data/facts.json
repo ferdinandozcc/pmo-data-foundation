@@ -43,7 +43,7 @@
   "average_pct": 67.2
  },
  "flow": {
-  "cycle_time_p50": 7.0,
+  "cycle_time_p50": 6.0,
   "cycle_time_p85": 11,
   "lead_time_p50": 19.0,
   "throughput_per_sprint": [
@@ -154,7 +154,7 @@
  "forecast": [
   {
    "initiative": "I1",
-   "name": "Low-code product configurator",
+   "name": "Pricing rules engine upgrade",
    "remaining_items": 40,
    "target": "2027-03-19",
    "p50": "2027-03-07",
@@ -174,7 +174,7 @@
   },
   {
    "initiative": "I3",
-   "name": "AI knowledge assistant for configuration",
+   "name": "Document intake automation for underwriting",
    "remaining_items": 30,
    "target": "2027-02-19",
    "p50": "2027-02-21",
@@ -221,7 +221,7 @@
    "owner": "EM AI",
    "score": 15,
    "age_days": 74,
-   "description": "Knowledge assistant needs the lakehouse ingestion API from Data Platform"
+   "description": "Document intake needs the lakehouse ingestion API from Data Platform"
   },
   {
    "id": "R5",
@@ -239,7 +239,7 @@
    "owner": "PM Policy",
    "score": 12,
    "age_days": 53,
-   "description": "Configurator UAT with pilot insurer may slip if test data is late"
+   "description": "Pricing engine UAT with pilot insurer may slip if test data is late"
   },
   {
    "id": "R3",
@@ -279,7 +279,7 @@
   },
   {
    "initiative": "I3",
-   "metric": "Configuration questions answered without an expert (%)",
+   "metric": "Submissions processed without manual re-keying (%)",
    "baseline": 0,
    "target": 40,
    "actual": null,
@@ -297,7 +297,7 @@
   "opex_pct": 56.8,
   "by_initiative": [
    {
-    "initiative": "Low-code product configurator",
+    "initiative": "Pricing rules engine upgrade",
     "capex_pct": 100.0
    },
    {
@@ -305,7 +305,7 @@
     "capex_pct": 100.0
    },
    {
-    "initiative": "AI knowledge assistant for configuration",
+    "initiative": "Document intake automation for underwriting",
     "capex_pct": 100.0
    },
    {
@@ -321,5 +321,55 @@
     "capex_pct": 0.0
    }
   ]
- }
+ },
+ "ai_impact": [
+  {
+   "decision": "Scale to other teams",
+   "team": "Policy",
+   "use_case": "AI-generated regression tests",
+   "kind": "Generative AI in testing",
+   "from_sprint": 7,
+   "sprints_before": 6,
+   "sprints_after": 6,
+   "cycle_p50_before": 6,
+   "cycle_p50_after": 4,
+   "cycle_change_pct": -33.3,
+   "throughput_before": 9.2,
+   "throughput_after": 8.8,
+   "p_value": 0.005,
+   "verdict": "Gain confirmed"
+  },
+  {
+   "decision": "Keep measuring two more sprints",
+   "team": "Claims",
+   "use_case": "AI-assisted product configuration",
+   "kind": "Generative AI copilot",
+   "from_sprint": 9,
+   "sprints_before": 8,
+   "sprints_after": 4,
+   "cycle_p50_before": 7,
+   "cycle_p50_after": 6,
+   "cycle_change_pct": -14.3,
+   "throughput_before": 8.6,
+   "throughput_after": 8.2,
+   "p_value": 0.555,
+   "verdict": "No clear change yet"
+  },
+  {
+   "decision": "Review with the team (slower, not yet reliable)",
+   "team": "Billing",
+   "use_case": "AI-drafted data migration scripts",
+   "kind": "Generative AI copilot",
+   "from_sprint": 8,
+   "sprints_before": 7,
+   "sprints_after": 5,
+   "cycle_p50_before": 5,
+   "cycle_p50_after": 8.5,
+   "cycle_change_pct": 70.0,
+   "throughput_before": 6.4,
+   "throughput_after": 6.4,
+   "p_value": 0.1,
+   "verdict": "No clear change yet"
+  }
+ ]
 }

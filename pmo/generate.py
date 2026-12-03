@@ -3,10 +3,11 @@ Nothing here is real company data."""
 import json, random
 from dataclasses import asdict
 from datetime import date, timedelta
-from .model import (Objective, Initiative, Team, Item, Sprint, Risk, Benefit, Portfolio)
+from .model import (Objective, Initiative, Team, Item, Sprint, Risk, Benefit, Portfolio, AiAdoption)
 
 SPRINT_DAYS = 14
 FIRST_SPRINT = date(2026, 6, 1)
+AI_TEST_GEN_FROM = 7   # sprint from which Policy uses AI-generated regression tests
 
 
 def build(seed: int = 7) -> Portfolio:
@@ -25,9 +26,9 @@ def build(seed: int = 7) -> Portfolio:
         Team("T5", "Data Platform", "data", 4, 4.5),
     ]
     p.initiatives = [
-        Initiative("I1", "Low-code product configurator", "O1", "grow", "in_delivery", date(2027, 3, 19), "PM Policy"),
+        Initiative("I1", "Pricing rules engine upgrade", "O1", "grow", "in_delivery", date(2027, 3, 19), "PM Policy"),
         Initiative("I2", "Claims straight-through processing", "O1", "grow", "in_delivery", date(2027, 3, 26), "PM Claims"),
-        Initiative("I3", "AI knowledge assistant for configuration", "O2", "transform", "in_delivery", date(2027, 2, 19), "PM AI"),
+        Initiative("I3", "Document intake automation for underwriting", "O2", "transform", "in_delivery", date(2027, 2, 19), "PM AI"),
         Initiative("I4", "Portfolio data platform (lakehouse)", "O2", "transform", "in_delivery", date(2027, 2, 26), "PM Data"),
         Initiative("I5", "Billing performance and scale", "O3", "run", "in_delivery", date(2027, 2, 5), "PM Billing"),
         Initiative("I6", "Release automation and test coverage", "O3", "run", "planned", date(2027, 3, 26), "EM Platform"),
@@ -57,7 +58,11 @@ def build(seed: int = 7) -> Portfolio:
                 if sp.number < as_of_sprint:
                     finished = rnd.random() < (0.82 if t.id != "T4" else 0.70)
                     started = sp.start + timedelta(days=rnd.randint(0, 6))
-                    done = started + timedelta(days=rnd.randint(1, 12)) if finished else None
+                    days = rnd.randint(1, 12) if finished else None
+                    done = started + timedelta(days=days) if finished else None
+                    if done and t.id == "T1" and sp.number >= AI_TEST_GEN_FROM:
+                        # synthetic effect of AI test generation: work waits less once started, same finish date
+                        started = done - timedelta(days=max(1, round(days * 0.5)))
                     if done and done > p.as_of:
                         done = None
                     if not finished and rnd.random() < 0.6:   # spillover returned to the backlog
@@ -73,9 +78,9 @@ def build(seed: int = 7) -> Portfolio:
                                     started, done, f"R{(sp.number + 1) // 2}" if done else None,
                                     escaped_defect=bool(done) and rnd.random() < 0.06))
     p.risks = [
-        Risk("R1", "dependency", "I3", "EM AI", "Knowledge assistant needs the lakehouse ingestion API from Data Platform",
+        Risk("R1", "dependency", "I3", "EM AI", "Document intake needs the lakehouse ingestion API from Data Platform",
              3, 5, date(2026, 9, 14), depends_on="I4"),
-        Risk("R2", "risk", "I1", "PM Policy", "Configurator UAT with pilot insurer may slip if test data is late", 3, 4, date(2026, 10, 5)),
+        Risk("R2", "risk", "I1", "PM Policy", "Pricing engine UAT with pilot insurer may slip if test data is late", 3, 4, date(2026, 10, 5)),
         Risk("R3", "issue", "I5", "EM Billing", "Performance environment unavailable two days a week", 4, 3, date(2026, 10, 20)),
         Risk("R4", "assumption", "I2", "PM Claims", "Pilot insurer accepts phased rollout of straight-through claims", 2, 4, date(2026, 8, 3)),
         Risk("R5", "risk", "I4", "EM Data", "GDPR data-processing review for model training data not yet scheduled", 3, 5, date(2026, 11, 2)),
@@ -85,7 +90,12 @@ def build(seed: int = 7) -> Portfolio:
     p.benefits = [
         Benefit("I1", "Days to configure a new product", 60, 30, None),
         Benefit("I5", "Billing batch run time (minutes)", 240, 120, 150),
-        Benefit("I3", "Configuration questions answered without an expert (%)", 0, 40, None),
+        Benefit("I3", "Submissions processed without manual re-keying (%)", 0, 40, None),
+    ]
+    p.ai_adoptions = [
+        AiAdoption("T1", "AI-generated regression tests", "Generative AI in testing", AI_TEST_GEN_FROM),
+        AiAdoption("T2", "AI-assisted product configuration", "Generative AI copilot", 9),
+        AiAdoption("T3", "AI-drafted data migration scripts", "Generative AI copilot", 8),
     ]
     return p
 

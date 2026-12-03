@@ -86,6 +86,15 @@ def render(pack, target_split):
         + f"</ul><div class='sub'><b>Starting point:</b> {_e(x['starting_point'])}</div></div>" for x in plan.first_90_days(f))
     m12 = "".join(f"<tr><td><b>{_e(x['outcome'])}</b></td><td>{_e(x['measure'])}</td><td>{_e(x['baseline'])}</td><td>{_e(x['target'])}</td></tr>"
                   for x in plan.first_12_months(f))
+    def _vchip(v):
+        c = '#e5f4e4;color:#1f7a3d' if v.startswith('Gain') else '#fdecea;color:#a51e1f' if v.startswith('Slower') else '#f0f2f8;color:#5c667a'
+        return f"<span class='chip' style='background:{c}'>{_e(v)}</span>"
+    impact_rows = "".join(
+        f"<tr><td><b>{_e(x['team'])}</b><div class='sub'>{_e(x['use_case'])}</div></td><td style='white-space:nowrap'>sprint {_e(x['from_sprint'])}</td>"
+        f"<td>{_e(x['cycle_p50_before'])} → {_e(x['cycle_p50_after'])} days</td><td><b>{'+' if x['cycle_change_pct'] > 0 else ''}{_e(x['cycle_change_pct'])}%</b></td>"
+        f"<td>{_e(x['throughput_before'])} → {_e(x['throughput_after'])}</td><td>{_e(x['p_value'])}</td>"
+        f"<td style='white-space:nowrap'>{_vchip(x['verdict'])}</td><td><b>{_e(x['decision'])}</b></td></tr>"
+        for x in f.get("ai_impact", []))
     verdict = ("<span class='chip' style='background:#e5f4e4;color:#1f7a3d'>grounding check passed</span>" if chk["passed"]
                else f"<span class='chip' style='background:#fbebeb;color:#b3261e'>grounding check failed: {_e(chk)}</span>")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -150,6 +159,11 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <p class="lead">Each use case is scored, gets a baseline before anything is built, and runs a two-week pilot with human review. It scales only if it clears a threshold agreed up front. Thresholds below are set in advance; no outcome is recorded until a pilot has run.</p>
 <table><tr><th>Use case</th><th>Value</th><th>Feasibility</th><th>Data ready</th><th>Risk</th><th>Score</th><th>Baseline to measure</th><th>Scale only if</th><th>Control</th><th>Stage</th></tr>{ai_rows}</table>
 <div class="sub" style="margin-top:6px">Score = 2 × value + 2 × feasibility + data readiness minus risk, each rated 1 to 5. Responsible use: data stays within the company's security, GDPR and AI governance rules; people approve anything that reaches leadership.</div>
+<h2>Measuring AI impact: before and after, team by team</h2>
+<p class="lead">A productivity claim only counts if it survives the baseline. For each team that adopted an AI practice, cycle time and throughput before and after, and a permutation test: a gain is called a gain only when there is less than a 5% chance it is noise.</p>
+<table><tr><th>Team and AI practice</th><th>Since</th><th>Cycle time P50</th><th>Change</th><th>Items per sprint</th><th>p-value</th><th>Verdict</th><th>Decision for the forum</th></tr>{impact_rows}</table>
+<div class="sub" style="margin-top:6px">Synthetic data. In a real rollout the adoption date comes from the AI steering forum's decision log and the items from Jira; the same test runs every sprint.</div>
+
 </section>
 <section id="plan">
 <h2>First 90 days</h2>

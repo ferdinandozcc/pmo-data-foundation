@@ -24,7 +24,7 @@ def facts(p):
         "raid": m.raid(p),
         "benefits": m.benefits(p),
         "alignment": m.strategic_alignment(p),
-        "capitalisation": m.capitalisation(p),
+        "capitalisation": m.capitalisation(p), "ai_impact": m.ai_impact(p),
     }
 
 

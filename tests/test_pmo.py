@@ -98,3 +98,19 @@ def test_dashboard_has_three_tabs():
     h = open("docs/index.html").read()
     for t in ('id="portfolio"', 'id="ai"', 'id="plan"'):
         assert t in h
+
+
+def test_ai_impact_only_confirms_significant_gains():
+    from pmo import metrics as m
+    from pmo.generate import build as build_sample
+    rows = m.ai_impact(build_sample())
+    assert rows
+    for r in rows:
+        if r["verdict"] == "Gain confirmed":
+            assert r["p_value"] < 0.05 and r["cycle_p50_after"] < r["cycle_p50_before"]
+        else:
+            assert r["verdict"] != "Gain confirmed"
+    assert any(r["verdict"] == "Gain confirmed" for r in rows)
+    assert any(r["verdict"] == "No clear change yet" for r in rows)
+    assert all(r["decision"] for r in rows)
+    assert all(r["decision"] == "Scale to other teams" for r in rows if r["verdict"] == "Gain confirmed")

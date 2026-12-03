@@ -19,7 +19,7 @@
  "initiatives": [
   {
    "id": "I1",
-   "name": "Low-code product configurator",
+   "name": "Pricing rules engine upgrade",
    "objective_id": "O1",
    "investment": "grow",
    "stage": "in_delivery",
@@ -37,7 +37,7 @@
   },
   {
    "id": "I3",
-   "name": "AI knowledge assistant for configuration",
+   "name": "Document intake automation for underwriting",
    "objective_id": "O2",
    "investment": "transform",
    "stage": "in_delivery",
@@ -1091,7 +1091,7 @@
    "points": 3,
    "sprint": 7,
    "created": "2026-08-13",
-   "started": "2026-08-26",
+   "started": "2026-08-29",
    "done": "2026-09-02",
    "release": "R4",
    "escaped_defect": false
@@ -1104,7 +1104,7 @@
    "points": 2,
    "sprint": 7,
    "created": "2026-08-08",
-   "started": "2026-08-24",
+   "started": "2026-08-27",
    "done": "2026-08-29",
    "release": "R4",
    "escaped_defect": false
@@ -1117,7 +1117,7 @@
    "points": 8,
    "sprint": 7,
    "created": "2026-08-12",
-   "started": "2026-08-26",
+   "started": "2026-08-31",
    "done": "2026-09-06",
    "release": "R4",
    "escaped_defect": false
@@ -1130,7 +1130,7 @@
    "points": 8,
    "sprint": 7,
    "created": "2026-08-20",
-   "started": "2026-08-29",
+   "started": "2026-09-03",
    "done": "2026-09-08",
    "release": "R4",
    "escaped_defect": false
@@ -1143,7 +1143,7 @@
    "points": 5,
    "sprint": 7,
    "created": "2026-08-15",
-   "started": "2026-08-29",
+   "started": "2026-08-30",
    "done": "2026-09-01",
    "release": "R4",
    "escaped_defect": true
@@ -1156,7 +1156,7 @@
    "points": 8,
    "sprint": 7,
    "created": "2026-08-04",
-   "started": "2026-08-29",
+   "started": "2026-09-03",
    "done": "2026-09-07",
    "release": "R4",
    "escaped_defect": false
@@ -1169,7 +1169,7 @@
    "points": 1,
    "sprint": 8,
    "created": "2026-09-05",
-   "started": "2026-09-08",
+   "started": "2026-09-13",
    "done": "2026-09-19",
    "release": "R4",
    "escaped_defect": false
@@ -1182,7 +1182,7 @@
    "points": 5,
    "sprint": 8,
    "created": "2026-08-18",
-   "started": "2026-09-11",
+   "started": "2026-09-16",
    "done": "2026-09-22",
    "release": "R4",
    "escaped_defect": false
@@ -1221,7 +1221,7 @@
    "points": 5,
    "sprint": 8,
    "created": "2026-08-26",
-   "started": "2026-09-12",
+   "started": "2026-09-15",
    "done": "2026-09-17",
    "release": "R4",
    "escaped_defect": false
@@ -1234,7 +1234,7 @@
    "points": 2,
    "sprint": 8,
    "created": "2026-09-05",
-   "started": "2026-09-09",
+   "started": "2026-09-12",
    "done": "2026-09-14",
    "release": "R4",
    "escaped_defect": false
@@ -1260,7 +1260,7 @@
    "points": 1,
    "sprint": 8,
    "created": "2026-09-01",
-   "started": "2026-09-09",
+   "started": "2026-09-15",
    "done": "2026-09-21",
    "release": "R4",
    "escaped_defect": false
@@ -1273,7 +1273,7 @@
    "points": 5,
    "sprint": 8,
    "created": "2026-08-21",
-   "started": "2026-09-07",
+   "started": "2026-09-11",
    "done": "2026-09-15",
    "release": "R4",
    "escaped_defect": true
@@ -1286,7 +1286,7 @@
    "points": 8,
    "sprint": 8,
    "created": "2026-08-30",
-   "started": "2026-09-08",
+   "started": "2026-09-09",
    "done": "2026-09-10",
    "release": "R4",
    "escaped_defect": false
@@ -1325,7 +1325,7 @@
    "points": 5,
    "sprint": 9,
    "created": "2026-09-09",
-   "started": "2026-09-22",
+   "started": "2026-09-25",
    "done": "2026-09-29",
    "release": "R5",
    "escaped_defect": false
@@ -1338,7 +1338,7 @@
    "points": 3,
    "sprint": 9,
    "created": "2026-09-11",
-   "started": "2026-09-27",
+   "started": "2026-09-30",
    "done": "2026-10-04",
    "release": "R5",
    "escaped_defect": false
@@ -1351,7 +1351,7 @@
    "points": 1,
    "sprint": 9,
    "created": "2026-09-12",
-   "started": "2026-09-21",
+   "started": "2026-09-24",
    "done": "2026-09-28",
    "release": "R5",
    "escaped_defect": false
@@ -1377,7 +1377,7 @@
    "points": 1,
    "sprint": 9,
    "created": "2026-09-12",
-   "started": "2026-09-22",
+   "started": "2026-09-24",
    "done": "2026-09-26",
    "release": "R5",
    "escaped_defect": false
@@ -1429,7 +1429,7 @@
    "points": 2,
    "sprint": 9,
    "created": "2026-09-16",
-   "started": "2026-09-23",
+   "started": "2026-09-26",
    "done": "2026-09-28",
    "release": "R5",
    "escaped_defect": false
@@ -1442,7 +1442,7 @@
    "points": 3,
    "sprint": 10,
    "created": "2026-09-23",
-   "started": "2026-10-07",
+   "started": "2026-10-11",
    "done": "2026-10-15",
    "release": "R5",
    "escaped_defect": false
@@ -1455,7 +1455,7 @@
    "points": 2,
    "sprint": 10,
    "created": "2026-10-03",
-   "started": "2026-10-11",
+   "started": "2026-10-15",
    "done": "2026-10-19",
    "release": "R5",
    "escaped_defect": false
@@ -1468,7 +1468,7 @@
    "points": 3,
    "sprint": 10,
    "created": "2026-09-22",
-   "started": "2026-10-06",
+   "started": "2026-10-08",
    "done": "2026-10-10",
    "release": "R5",
    "escaped_defect": false
@@ -1481,7 +1481,7 @@
    "points": 1,
    "sprint": 10,
    "created": "2026-09-28",
-   "started": "2026-10-11",
+   "started": "2026-10-16",
    "done": "2026-10-21",
    "release": "R5",
    "escaped_defect": false
@@ -1494,7 +1494,7 @@
    "points": 5,
    "sprint": 10,
    "created": "2026-09-22",
-   "started": "2026-10-06",
+   "started": "2026-10-09",
    "done": "2026-10-13",
    "release": "R5",
    "escaped_defect": false
@@ -1507,7 +1507,7 @@
    "points": 5,
    "sprint": 10,
    "created": "2026-09-27",
-   "started": "2026-10-07",
+   "started": "2026-10-08",
    "done": "2026-10-10",
    "release": "R5",
    "escaped_defect": false
@@ -1533,7 +1533,7 @@
    "points": 3,
    "sprint": 10,
    "created": "2026-10-01",
-   "started": "2026-10-10",
+   "started": "2026-10-14",
    "done": "2026-10-18",
    "release": "R5",
    "escaped_defect": false
@@ -1585,7 +1585,7 @@
    "points": 1,
    "sprint": 10,
    "created": "2026-10-01",
-   "started": "2026-10-09",
+   "started": "2026-10-14",
    "done": "2026-10-20",
    "release": "R5",
    "escaped_defect": false
@@ -1598,7 +1598,7 @@
    "points": 1,
    "sprint": 10,
    "created": "2026-10-03",
-   "started": "2026-10-09",
+   "started": "2026-10-11",
    "done": "2026-10-13",
    "release": "R5",
    "escaped_defect": false
@@ -1611,7 +1611,7 @@
    "points": 8,
    "sprint": 10,
    "created": "2026-10-05",
-   "started": "2026-10-08",
+   "started": "2026-10-11",
    "done": "2026-10-13",
    "release": "R5",
    "escaped_defect": false
@@ -1637,7 +1637,7 @@
    "points": 3,
    "sprint": 11,
    "created": "2026-10-18",
-   "started": "2026-10-22",
+   "started": "2026-10-27",
    "done": "2026-11-02",
    "release": "R6",
    "escaped_defect": false
@@ -1650,7 +1650,7 @@
    "points": 2,
    "sprint": 11,
    "created": "2026-10-08",
-   "started": "2026-10-19",
+   "started": "2026-10-25",
    "done": "2026-10-31",
    "release": "R6",
    "escaped_defect": false
@@ -1663,7 +1663,7 @@
    "points": 5,
    "sprint": 11,
    "created": "2026-10-19",
-   "started": "2026-10-24",
+   "started": "2026-10-29",
    "done": "2026-11-02",
    "release": "R6",
    "escaped_defect": false
@@ -1676,7 +1676,7 @@
    "points": 2,
    "sprint": 11,
    "created": "2026-10-13",
-   "started": "2026-10-20",
+   "started": "2026-10-23",
    "done": "2026-10-25",
    "release": "R6",
    "escaped_defect": false
@@ -1689,7 +1689,7 @@
    "points": 8,
    "sprint": 11,
    "created": "2026-09-30",
-   "started": "2026-10-20",
+   "started": "2026-10-24",
    "done": "2026-10-28",
    "release": "R6",
    "escaped_defect": false
@@ -1715,7 +1715,7 @@
    "points": 2,
    "sprint": 11,
    "created": "2026-10-06",
-   "started": "2026-10-19",
+   "started": "2026-10-20",
    "done": "2026-10-22",
    "release": "R6",
    "escaped_defect": false
@@ -1741,7 +1741,7 @@
    "points": 8,
    "sprint": 11,
    "created": "2026-10-18",
-   "started": "2026-10-24",
+   "started": "2026-10-27",
    "done": "2026-10-31",
    "release": "R6",
    "escaped_defect": false
@@ -1754,7 +1754,7 @@
    "points": 1,
    "sprint": 12,
    "created": "2026-10-31",
-   "started": "2026-11-04",
+   "started": "2026-11-07",
    "done": "2026-11-11",
    "release": "R6",
    "escaped_defect": false
@@ -1767,7 +1767,7 @@
    "points": 2,
    "sprint": 12,
    "created": "2026-10-22",
-   "started": "2026-11-04",
+   "started": "2026-11-07",
    "done": "2026-11-11",
    "release": "R6",
    "escaped_defect": false
@@ -1780,7 +1780,7 @@
    "points": 2,
    "sprint": 12,
    "created": "2026-10-22",
-   "started": "2026-11-05",
+   "started": "2026-11-07",
    "done": "2026-11-09",
    "release": "R6",
    "escaped_defect": false
@@ -1793,7 +1793,7 @@
    "points": 5,
    "sprint": 12,
    "created": "2026-11-02",
-   "started": "2026-11-03",
+   "started": "2026-11-08",
    "done": "2026-11-14",
    "release": "R6",
    "escaped_defect": false
@@ -1806,7 +1806,7 @@
    "points": 1,
    "sprint": 12,
    "created": "2026-10-31",
-   "started": "2026-11-02",
+   "started": "2026-11-05",
    "done": "2026-11-07",
    "release": "R6",
    "escaped_defect": false
@@ -1832,7 +1832,7 @@
    "points": 3,
    "sprint": 12,
    "created": "2026-10-25",
-   "started": "2026-11-07",
+   "started": "2026-11-12",
    "done": "2026-11-17",
    "release": "R6",
    "escaped_defect": false
@@ -1871,7 +1871,7 @@
    "points": 2,
    "sprint": 12,
    "created": "2026-11-02",
-   "started": "2026-11-07",
+   "started": "2026-11-10",
    "done": "2026-11-12",
    "release": "R6",
    "escaped_defect": false
@@ -1884,7 +1884,7 @@
    "points": 8,
    "sprint": 12,
    "created": "2026-10-26",
-   "started": "2026-11-04",
+   "started": "2026-11-08",
    "done": "2026-11-12",
    "release": "R6",
    "escaped_defect": false
@@ -1897,7 +1897,7 @@
    "points": 1,
    "sprint": 12,
    "created": "2026-10-17",
-   "started": "2026-11-08",
+   "started": "2026-11-09",
    "done": "2026-11-11",
    "release": "R6",
    "escaped_defect": false
@@ -1910,7 +1910,7 @@
    "points": 1,
    "sprint": 12,
    "created": "2026-10-16",
-   "started": "2026-11-03",
+   "started": "2026-11-06",
    "done": "2026-11-10",
    "release": "R6",
    "escaped_defect": false
@@ -1923,7 +1923,7 @@
    "points": 3,
    "sprint": 12,
    "created": "2026-10-14",
-   "started": "2026-11-02",
+   "started": "2026-11-05",
    "done": "2026-11-09",
    "release": "R6",
    "escaped_defect": false
@@ -1936,7 +1936,7 @@
    "points": 5,
    "sprint": 12,
    "created": "2026-10-28",
-   "started": "2026-11-05",
+   "started": "2026-11-09",
    "done": "2026-11-13",
    "release": "R6",
    "escaped_defect": false
@@ -10632,7 +10632,7 @@
    "kind": "dependency",
    "initiative_id": "I3",
    "owner": "EM AI",
-   "description": "Knowledge assistant needs the lakehouse ingestion API from Data Platform",
+   "description": "Document intake needs the lakehouse ingestion API from Data Platform",
    "probability": 3,
    "impact": 5,
    "raised": "2026-09-14",
@@ -10644,7 +10644,7 @@
    "kind": "risk",
    "initiative_id": "I1",
    "owner": "PM Policy",
-   "description": "Configurator UAT with pilot insurer may slip if test data is late",
+   "description": "Pricing engine UAT with pilot insurer may slip if test data is late",
    "probability": 3,
    "impact": 4,
    "raised": "2026-10-05",
@@ -10717,10 +10717,30 @@
   },
   {
    "initiative_id": "I3",
-   "metric": "Configuration questions answered without an expert (%)",
+   "metric": "Submissions processed without manual re-keying (%)",
    "baseline": 0,
    "target": 40,
    "actual": null
+  }
+ ],
+ "ai_adoptions": [
+  {
+   "team_id": "T1",
+   "use_case": "AI-generated regression tests",
+   "kind": "Generative AI in testing",
+   "from_sprint": 7
+  },
+  {
+   "team_id": "T2",
+   "use_case": "AI-assisted product configuration",
+   "kind": "Generative AI copilot",
+   "from_sprint": 9
+  },
+  {
+   "team_id": "T3",
+   "use_case": "AI-drafted data migration scripts",
+   "kind": "Generative AI copilot",
+   "from_sprint": 8
   }
  ],
  "as_of": "2026-11-27",
