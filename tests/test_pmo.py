@@ -70,3 +70,31 @@ def test_forecast_is_internally_consistent():
             assert prob >= 85, f
         if p50 > target:
             assert prob <= 50, f
+
+
+def test_capitalisation_sums_to_100():
+    from pmo import metrics as m
+    from pmo.generate import build as build_sample
+    c = m.capitalisation(build_sample())
+    assert abs(c["capex_pct"] + c["opex_pct"] - 100) < 0.2
+
+
+def test_alignment_sums_to_100_and_shows_unlinked():
+    from pmo import metrics as m
+    from pmo.generate import build as build_sample
+    a = m.strategic_alignment(build_sample())
+    assert abs(sum(a.values()) - 100) < 0.5
+    assert "Not linked to an objective" in a
+
+
+def test_ai_roadmap_sorted_and_every_use_case_has_threshold_and_control():
+    from pmo import plan
+    r = plan.ai_roadmap()
+    assert [u["score"] for u in r] == sorted((u["score"] for u in r), reverse=True)
+    assert all(u["threshold"] and u["control"] and u["baseline"] for u in r)
+
+
+def test_dashboard_has_three_tabs():
+    h = open("docs/index.html").read()
+    for t in ('id="portfolio"', 'id="ai"', 'id="plan"'):
+        assert t in h

@@ -23,6 +23,8 @@ def facts(p):
         "forecast": forecast(p),
         "raid": m.raid(p),
         "benefits": m.benefits(p),
+        "alignment": m.strategic_alignment(p),
+        "capitalisation": m.capitalisation(p),
     }
 
 

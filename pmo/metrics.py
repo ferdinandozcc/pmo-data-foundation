@@ -128,3 +128,42 @@ def benefits(p: Portfolio):
         out.append({"initiative": b.initiative_id, "metric": b.metric, "baseline": b.baseline,
                     "target": b.target, "actual": b.actual, "status": status})
     return out
+
+
+def strategic_alignment(p: Portfolio):
+    """Share of delivered points that serve each objective; the rest is work not linked to any objective."""
+    obj_of = {x.id: x.objective_id for x in p.initiatives}
+    titles = {o.id: o.title for o in p.objectives}
+    pts = Counter()
+    for i in p.items:
+        if i.done:
+            pts[titles[obj_of[i.initiative_id]] if i.initiative_id else "Not linked to an objective"] += i.points
+    total = sum(pts.values())
+    return {k: _pct(v, total) for k, v in sorted(pts.items(), key=lambda kv: -kv[1])}
+
+
+CAPEX_STREAMS = {"strategic"}
+CAPEX_INVESTMENT = {"grow", "transform"}
+
+
+def capitalisation(p: Portfolio):
+    """Illustrative capitalisation policy, to be agreed with Finance: new functionality (strategic work on
+    grow or transform initiatives) is capitalisable; support, tech debt, training, unplanned and run work is expensed."""
+    inv = {x.id: x.investment for x in p.initiatives}
+    names = {x.id: x.name for x in p.initiatives}
+    by_init = defaultdict(lambda: [0, 0])
+    capex = opex = 0
+    for i in p.items:
+        if not i.done:
+            continue
+        eligible = (i.work_stream in CAPEX_STREAMS and i.initiative_id is not None
+                    and inv[i.initiative_id] in CAPEX_INVESTMENT)
+        if eligible:
+            capex += i.points
+        else:
+            opex += i.points
+        if i.initiative_id:
+            by_init[i.initiative_id][0 if eligible else 1] += i.points
+    rows = [{"initiative": names[k], "capex_pct": _pct(v[0], v[0] + v[1])} for k, v in by_init.items()]
+    rows.sort(key=lambda r: -r["capex_pct"])
+    return {"capex_pct": _pct(capex, capex + opex), "opex_pct": _pct(opex, capex + opex), "by_initiative": rows}

@@ -1,6 +1,7 @@
 """Builds a single self-contained HTML dashboard from the steering facts. No external calls."""
 import html
 from datetime import date
+from . import plan
 
 STREAM_COLORS = {"strategic": "#2f5fd0", "support": "#7aa2f7", "tech_debt": "#e0a33a",
                  "training": "#59b38a", "unplanned": "#d65f5f"}
@@ -66,6 +67,25 @@ def render(pack, target_split):
         f"<tr><td>{_e(b['metric'])}</td><td>{_e(b['baseline'])}</td><td>{_e(b['target'])}</td>"
         f"<td>{_e(b['actual'] if b['actual'] is not None else '–')}</td><td>{_e(b['status'])}</td></tr>"
         for b in f["benefits"])
+    align = "".join(f"<div class='row'><span class='rl'>{_e(k)}</span>{_bar(v, '#8a93a6' if k.startswith('Not linked') else '#2f5fd0')}<span class='rv'>{_e(v)}%</span></div>"
+                    for k, v in f["alignment"].items())
+    cz = f["capitalisation"]
+    capx = (f"<div class='row'><span class='rl'>Capitalisable</span>{_bar(cz['capex_pct'], '#1f7a3d')}<span class='rv'>{_e(cz['capex_pct'])}%</span></div>"
+            f"<div class='row'><span class='rl'>Expensed</span>{_bar(cz['opex_pct'], '#8a93a6')}<span class='rv'>{_e(cz['opex_pct'])}%</span></div>"
+            "<div class='sub'>Share of delivered effort. Illustrative policy to agree with Finance: new functionality on grow or transform "
+            "initiatives is capitalisable; support, tech debt, training, unplanned and run work is expensed.</div>")
+    ai_rows = "".join(
+        f"<tr><td><b>{_e(u['name'])}</b><div class='sub'>{_e(u['kind'])}</div></td><td>{_e(u['value'])}</td><td>{_e(u['feasibility'])}</td>"
+        f"<td>{_e(u['data'])}</td><td>{_e(u['risk'])}</td><td><b>{_e(u['score'])}</b></td><td>{_e(u['baseline'])}</td>"
+        f"<td>{_e(u['threshold'])}</td><td>{_e(u['control'])}</td><td style='white-space:nowrap'><span class='chip' style='background:"
+        f"{'#e5f4e4;color:#1f7a3d' if u['stage'].startswith('Built') else '#eaf0fd;color:#2f5fd0' if u['stage']=='Next pilot' else '#f0f2f8;color:#5c667a'}'>{_e(u['stage'])}</span></td></tr>"
+        for u in plan.ai_roadmap())
+    d90 = "".join(
+        f"<div class='card phase'><div class='lab'>{_e(x['window'])}</div><div class='ph'>{_e(x['goal'])}</div><ul>"
+        + "".join(f"<li>{_e(d)}</li>" for d in x["deliverables"])
+        + f"</ul><div class='sub'><b>Starting point:</b> {_e(x['starting_point'])}</div></div>" for x in plan.first_90_days(f))
+    m12 = "".join(f"<tr><td><b>{_e(x['outcome'])}</b></td><td>{_e(x['measure'])}</td><td>{_e(x['baseline'])}</td><td>{_e(x['target'])}</td></tr>"
+                  for x in plan.first_12_months(f))
     verdict = ("<span class='chip' style='background:#e5f4e4;color:#1f7a3d'>grounding check passed</span>" if chk["passed"]
                else f"<span class='chip' style='background:#fbebeb;color:#b3261e'>grounding check failed: {_e(chk)}</span>")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -92,11 +112,16 @@ th{{background:#f0f2f8;font-size:11.5px;text-transform:uppercase;letter-spacing:
 .stack{{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#eef0f5}} .stack span{{display:block;height:100%}}
 .lg{{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:12px;color:#5c667a}} .lg i{{width:10px;height:10px;border-radius:2px;display:inline-block}}
 .grid2{{display:grid;grid-template-columns:1fr 1fr;gap:14px}} @media(max-width:800px){{.grid2{{grid-template-columns:1fr}}}}
+nav.tabs{{display:flex;gap:6px;margin:16px 0 4px;flex-wrap:wrap}} nav.tabs a{{padding:8px 14px;border-radius:8px;background:#fff;border:1px solid #e3e6ee;color:#1d2433;text-decoration:none;font-weight:600;font-size:13px;cursor:pointer}} nav.tabs a.on{{background:#1d2433;color:#fff;border-color:#1d2433}}
+section{{display:none}} section.on{{display:block}}
+.lead{{color:#3b4458;max-width:820px}} .phases{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}} @media(max-width:800px){{.phases{{grid-template-columns:1fr}}}} .ph{{font-size:16px;font-weight:700;margin:2px 0 6px}} .phase ul{{margin:0 0 8px;padding-left:18px}} .phase li{{margin-bottom:4px;font-size:13px}}
 pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:#fff;border:1px solid #e3e6ee;border-radius:10px;padding:14px;margin:0}}
 </style></head><body><div class="wrap">
 <h1>Portfolio dashboard</h1>
 <div class="meta">As of {_e(f['as_of'])} · sprint {_e(f['sprint'])} · built automatically from the portfolio data model</div>
 <div class="banner">Synthetic data for a fictional core-insurance-platform vendor. Every number below is computed from the data model; nothing is typed by hand.</div>
+<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="ai">AI in the PMO</a><a data-t="plan">First 90 days and 12 months</a></nav>
+<section id="portfolio">
 <div class="tiles">{tiles}</div>
 <h2>Delivery forecast (Monte Carlo, 5,000 runs on each team's own throughput)</h2>
 <table><tr><th>Initiative</th><th>Target</th><th>P50</th><th>P85</th><th>Chance of target</th><th>Status</th></tr>{fc_rows}</table>
@@ -110,9 +135,36 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <div><h2>Investment allocation</h2><div class="card">{inv}</div></div>
 <div><h2>Value realisation</h2><table><tr><th>Benefit metric</th><th>Baseline</th><th>Target</th><th>Actual</th><th>Status</th></tr>{ben_rows}</table></div>
 </div>
+<div class="grid2">
+<div><h2>Strategic alignment: where delivered effort goes</h2><div class="card">{align}<div class='sub'>Unlinked effort is mostly support, tech debt and unplanned work. The question for the forum is whether that share matches the agreed split, not whether it should be zero.</div></div></div>
+<div><h2>Capitalisation: capex vs opex</h2><div class="card">{capx}</div></div>
+</div>
 <h2>RAID log (open items, ranked by probability × impact)</h2>
 <table><tr><th>ID</th><th>Type</th><th>Description</th><th>Owner</th><th>Score</th><th>Age</th></tr>{raid_rows}</table>
 <h2>Steering pack draft {verdict}</h2>
 <pre>{_e(pack['narrative'])}</pre>
 <div class="note" style="margin-top:6px">{_e(pack['review'])}</div>
-</div></body></html>"""
+</section>
+<section id="ai">
+<h2>AI in the PMO: identify, pilot, measure, scale</h2>
+<p class="lead">Each use case is scored, gets a baseline before anything is built, and runs a two-week pilot with human review. It scales only if it clears a threshold agreed up front. Thresholds below are set in advance; no outcome is recorded until a pilot has run.</p>
+<table><tr><th>Use case</th><th>Value</th><th>Feasibility</th><th>Data ready</th><th>Risk</th><th>Score</th><th>Baseline to measure</th><th>Scale only if</th><th>Control</th><th>Stage</th></tr>{ai_rows}</table>
+<div class="sub" style="margin-top:6px">Score = 2 × value + 2 × feasibility + data readiness minus risk, each rated 1 to 5. Responsible use: data stays within the company's security, GDPR and AI governance rules; people approve anything that reaches leadership.</div>
+</section>
+<section id="plan">
+<h2>First 90 days</h2>
+<p class="lead">A lean PMO built in three steps, each starting from something that already works in this repo.</p>
+<div class="phases">{d90}</div>
+<h2>First 12 months: outcomes against the baseline</h2>
+<table><tr><th>Outcome</th><th>Measure</th><th>Baseline</th><th>Target</th></tr>{m12}</table>
+<div class="sub" style="margin-top:6px">Baselines are computed from the sample data on the Portfolio tab; in a real rollout they come from the first 30 days.</div>
+</section>
+</div>
+<script>
+(function(){{var t=document.querySelectorAll('nav.tabs a'),s=document.querySelectorAll('section');
+function go(id){{s.forEach(function(x){{x.classList.toggle('on',x.id===id)}});t.forEach(function(a){{a.classList.toggle('on',a.dataset.t===id)}});}}
+t.forEach(function(a){{a.onclick=function(){{location.hash=a.dataset.t;go(a.dataset.t)}}}});
+window.addEventListener('hashchange',function(){{go(location.hash.slice(1)||'portfolio')}});
+go(['portfolio','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
+</script>
+</body></html>"""

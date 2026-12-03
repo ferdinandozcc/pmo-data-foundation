@@ -12,3 +12,7 @@
 
 Each metric has one owner, one definition (see the data dictionary) and one source system.
 Metrics inform the steering forum; they are never used to rank individuals.
+
+## Added for portfolio and finance conversations
+- **Strategic alignment:** share of delivered points traced to each company objective, plus the share traced to none. Unlinked work is not bad by itself; the question is whether it matches the agreed split.
+- **Capitalisation:** capex vs opex share of delivered effort. Illustrative policy, to agree with Finance: strategic work on grow or transform initiatives is capitalisable; support, tech debt, training, unplanned and run work is expensed.

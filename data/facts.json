@@ -285,5 +285,41 @@
    "actual": null,
    "status": "not yet measurable"
   }
- ]
+ ],
+ "alignment": {
+  "Not linked to an objective": 50.7,
+  "Faster time to market for insurers": 25.5,
+  "Trusted AI inside the core platform": 17.7,
+  "Predictable, high-quality releases": 6.1
+ },
+ "capitalisation": {
+  "capex_pct": 43.2,
+  "opex_pct": 56.8,
+  "by_initiative": [
+   {
+    "initiative": "Low-code product configurator",
+    "capex_pct": 100.0
+   },
+   {
+    "initiative": "Claims straight-through processing",
+    "capex_pct": 100.0
+   },
+   {
+    "initiative": "AI knowledge assistant for configuration",
+    "capex_pct": 100.0
+   },
+   {
+    "initiative": "Portfolio data platform (lakehouse)",
+    "capex_pct": 100.0
+   },
+   {
+    "initiative": "Release automation and test coverage",
+    "capex_pct": 0.0
+   },
+   {
+    "initiative": "Billing performance and scale",
+    "capex_pct": 0.0
+   }
+  ]
+ }
 }
