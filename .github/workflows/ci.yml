@@ -12,3 +12,5 @@ jobs:
         run: python -m pytest -q
       - name: Rebuild dashboard and steering pack (fails if the narrative isn't grounded)
         run: python build.py
+      - name: Grounding check on agent-drafted steering packs (packs/*.md)
+        run: python check_packs.py
