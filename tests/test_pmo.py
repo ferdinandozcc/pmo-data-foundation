@@ -114,3 +114,12 @@ def test_ai_impact_only_confirms_significant_gains():
     assert any(r["verdict"] == "No clear change yet" for r in rows)
     assert all(r["decision"] for r in rows)
     assert all(r["decision"] == "Scale to other teams" for r in rows if r["verdict"] == "Gain confirmed")
+
+
+def test_check_packs_rejects_invented_numbers():
+    import json
+    from pmo.steering import check
+    f = json.load(open("data/facts.json"))
+    good = open("packs/2026-11-27-example.md").read()
+    assert check(good, f)["passed"]
+    assert not check(good + "\nPredictability will reach 97.3% next sprint.", f)["passed"]

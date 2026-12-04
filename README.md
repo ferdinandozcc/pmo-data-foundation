@@ -26,6 +26,7 @@ Most PMOs report status by hand, so leaders get opinions with a week's delay. Th
 | Steering pack | `pmo/steering.py` | A draft for the steering forum; the build fails if it contains a number or date not in the data, or omits an at-risk initiative |
 | AI impact | `pmo/metrics.py` | Cycle time and throughput before and after each team adopts an AI practice, with a permutation test so a gain is only claimed when it is unlikely to be noise |
 | AI roadmap and plan | `pmo/plan.py` | AI use cases scored on value, feasibility, data readiness and risk, each with a baseline, a scale threshold and a control; first 90 days and 12-month outcomes computed from the baseline |
+| Agent-drafted steering packs | `packs/`, `check_packs.py` | A weekly pack drafted by an AI agent on a schedule arrives as a pull request; CI blocks it if it cites a number that isn't in the facts, and a person merges it |
 | Dashboard | `pmo/dashboard.py` → `docs/index.html` | One self-contained page with three tabs, rebuilt on every push |
 
 ## What the sample portfolio shows

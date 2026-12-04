@@ -1,0 +1,20 @@
+# Task for the weekly steering-pack agent
+
+Paste this as the task in the agent (for example OpenWorker), scheduled weekly.
+
+---
+
+You are drafting the weekly steering pack for the PMO. Work only from the repository ferdinandozcc/pmo-data-foundation.
+
+1. Read `data/facts.json`. It is the only source of truth. Do not use any other number.
+2. Write a steering pack of at most 200 words in plain English, for the CPTO and the steering forum:
+   - one line on predictability (planned vs delivered);
+   - every initiative whose forecast status is "off track" or "at risk", by its exact name, with its chance of meeting the target and its P85 date;
+   - the top RAID item (the first one in `raid`), with its owner;
+   - the teams where demand exceeds capacity;
+   - the decisions the forum needs to take.
+3. Copy every number and date exactly as it appears in the facts. Do not round, add, average or estimate. If a number is not in the facts, leave it out.
+4. Save it as `packs/YYYY-MM-DD.md` (today's date), starting with `# Weekly steering pack, sprint N`.
+5. Open a pull request titled "Weekly steering pack YYYY-MM-DD". Do not merge it. A person reviews and merges.
+
+The pull request runs `check_packs.py`. If the pack cites a number that is not in the facts, or misses an off-track initiative or the top risk, the check fails and the pack can't be merged.
