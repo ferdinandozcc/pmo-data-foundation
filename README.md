@@ -10,6 +10,8 @@ The dashboard has three tabs: **Portfolio** (where delivery stands), **AI in the
 
 *Synthetic data for a fictional core-insurance software vendor. The method is the point.*
 
+**Companion:** [Product Ops Cockpit](https://ferdinandozcc.github.io/product-ops-cockpit/) ([repo](https://github.com/ferdinandozcc/product-ops-cockpit)), the weekly governance rhythm on top of this data: intake, stage gates with decision rights, a steering forum that tracks decisions to closure, dependencies with customer impact, and the commitments made to each stakeholder. This repo answers *what do the numbers say*; the cockpit answers *what do we decide this week, and who needs to know*.
+
 ## Why
 Most PMOs report status by hand, so leaders get opinions with a week's delay. This repo shows the alternative: status computed from source data (Jira, Git, CI/CD), with AI used where it saves time and controls where it could mislead.
 
