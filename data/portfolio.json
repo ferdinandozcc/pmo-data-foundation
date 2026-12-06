@@ -78,35 +78,59 @@
    "name": "Policy",
    "skill": "backend",
    "people": 7,
-   "points_per_person_sprint": 5.0
+   "points_per_person_sprint": 5.0,
+   "skills": {
+    "backend": 4,
+    "frontend": 1,
+    "qa": 2
+   }
   },
   {
    "id": "T2",
    "name": "Claims",
    "skill": "backend",
    "people": 6,
-   "points_per_person_sprint": 5.0
+   "points_per_person_sprint": 5.0,
+   "skills": {
+    "backend": 3,
+    "frontend": 1,
+    "qa": 1,
+    "data": 1
+   }
   },
   {
    "id": "T3",
    "name": "Billing",
    "skill": "backend",
    "people": 5,
-   "points_per_person_sprint": 5.0
+   "points_per_person_sprint": 5.0,
+   "skills": {
+    "backend": 4,
+    "qa": 1
+   }
   },
   {
    "id": "T4",
    "name": "AI Platform",
    "skill": "ml",
    "people": 5,
-   "points_per_person_sprint": 4.0
+   "points_per_person_sprint": 4.0,
+   "skills": {
+    "ml": 3,
+    "backend": 1,
+    "data": 1
+   }
   },
   {
    "id": "T5",
    "name": "Data Platform",
    "skill": "data",
    "people": 4,
-   "points_per_person_sprint": 4.5
+   "points_per_person_sprint": 4.5,
+   "skills": {
+    "data": 3,
+    "backend": 1
+   }
   }
  ],
  "sprints": [
@@ -223,7 +247,8 @@
    "started": "2026-06-05",
    "done": "2026-06-06",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-2",
@@ -236,7 +261,8 @@
    "started": "2026-06-01",
    "done": "2026-06-10",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-3",
@@ -249,7 +275,8 @@
    "started": "2026-06-05",
    "done": "2026-06-06",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-4",
@@ -262,7 +289,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-5",
@@ -275,7 +303,8 @@
    "started": "2026-06-02",
    "done": "2026-06-04",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-6",
@@ -288,7 +317,8 @@
    "started": "2026-06-01",
    "done": "2026-06-11",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "POL-7",
@@ -301,7 +331,8 @@
    "started": "2026-06-04",
    "done": "2026-06-10",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-8",
@@ -314,7 +345,8 @@
    "started": "2026-06-05",
    "done": "2026-06-13",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-9",
@@ -327,7 +359,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-10",
@@ -340,7 +373,8 @@
    "started": "2026-06-06",
    "done": "2026-06-08",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-11",
@@ -353,7 +387,8 @@
    "started": "2026-06-05",
    "done": "2026-06-13",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-12",
@@ -366,7 +401,8 @@
    "started": "2026-06-01",
    "done": "2026-06-02",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-13",
@@ -379,7 +415,8 @@
    "started": "2026-06-06",
    "done": "2026-06-12",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "POL-14",
@@ -392,7 +429,8 @@
    "started": "2026-06-17",
    "done": "2026-06-20",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-15",
@@ -405,7 +443,8 @@
    "started": "2026-06-19",
    "done": "2026-06-24",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-16",
@@ -418,7 +457,8 @@
    "started": "2026-06-17",
    "done": "2026-06-28",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-17",
@@ -431,7 +471,8 @@
    "started": "2026-06-16",
    "done": "2026-06-27",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-18",
@@ -444,7 +485,8 @@
    "started": "2026-06-16",
    "done": "2026-06-23",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-19",
@@ -457,7 +499,8 @@
    "started": "2026-06-19",
    "done": "2026-06-29",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-20",
@@ -470,7 +513,8 @@
    "started": "2026-06-18",
    "done": "2026-06-25",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-21",
@@ -483,7 +527,8 @@
    "started": "2026-06-16",
    "done": "2026-06-24",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-22",
@@ -496,7 +541,8 @@
    "started": "2026-06-19",
    "done": "2026-06-21",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-23",
@@ -509,7 +555,8 @@
    "started": "2026-06-16",
    "done": "2026-06-27",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-24",
@@ -522,7 +569,8 @@
    "started": "2026-06-18",
    "done": "2026-06-26",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-25",
@@ -535,7 +583,8 @@
    "started": "2026-06-18",
    "done": "2026-06-30",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-26",
@@ -548,7 +597,8 @@
    "started": "2026-07-03",
    "done": "2026-07-04",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-27",
@@ -561,7 +611,8 @@
    "started": "2026-06-30",
    "done": "2026-07-06",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-28",
@@ -574,7 +625,8 @@
    "started": "2026-07-05",
    "done": "2026-07-09",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-29",
@@ -587,7 +639,8 @@
    "started": "2026-07-01",
    "done": "2026-07-13",
    "release": "R2",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "POL-30",
@@ -600,7 +653,8 @@
    "started": "2026-07-03",
    "done": "2026-07-09",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-31",
@@ -613,7 +667,8 @@
    "started": "2026-06-29",
    "done": "2026-07-03",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-32",
@@ -626,7 +681,8 @@
    "started": "2026-07-01",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-33",
@@ -639,7 +695,8 @@
    "started": "2026-06-30",
    "done": "2026-07-07",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-34",
@@ -652,7 +709,8 @@
    "started": "2026-06-29",
    "done": "2026-07-11",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-35",
@@ -665,7 +723,8 @@
    "started": "2026-07-19",
    "done": "2026-07-29",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-36",
@@ -678,7 +737,8 @@
    "started": "2026-07-14",
    "done": "2026-07-15",
    "release": "R2",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "POL-37",
@@ -691,7 +751,8 @@
    "started": "2026-07-14",
    "done": "2026-07-21",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-38",
@@ -704,7 +765,8 @@
    "started": "2026-07-17",
    "done": "2026-07-21",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-39",
@@ -717,7 +779,8 @@
    "started": "2026-07-18",
    "done": "2026-07-24",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-40",
@@ -730,7 +793,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-41",
@@ -743,7 +807,8 @@
    "started": "2026-07-17",
    "done": "2026-07-18",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-42",
@@ -756,7 +821,8 @@
    "started": "2026-07-17",
    "done": "2026-07-18",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-43",
@@ -769,7 +835,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-44",
@@ -782,7 +849,8 @@
    "started": "2026-08-02",
    "done": "2026-08-04",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-45",
@@ -795,7 +863,8 @@
    "started": "2026-08-01",
    "done": "2026-08-06",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-46",
@@ -808,7 +877,8 @@
    "started": "2026-07-29",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-47",
@@ -821,7 +891,8 @@
    "started": "2026-07-27",
    "done": "2026-08-03",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-48",
@@ -834,7 +905,8 @@
    "started": "2026-07-29",
    "done": "2026-07-31",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-49",
@@ -847,7 +919,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-50",
@@ -860,7 +933,8 @@
    "started": "2026-08-01",
    "done": "2026-08-05",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-51",
@@ -873,7 +947,8 @@
    "started": "2026-07-29",
    "done": "2026-08-04",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-52",
@@ -886,7 +961,8 @@
    "started": "2026-08-14",
    "done": "2026-08-24",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-53",
@@ -899,7 +975,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-54",
@@ -912,7 +989,8 @@
    "started": "2026-08-16",
    "done": "2026-08-27",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-55",
@@ -925,7 +1003,8 @@
    "started": "2026-08-10",
    "done": "2026-08-22",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-56",
@@ -938,7 +1017,8 @@
    "started": "2026-08-16",
    "done": "2026-08-21",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-57",
@@ -951,7 +1031,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-58",
@@ -964,7 +1045,8 @@
    "started": "2026-08-10",
    "done": "2026-08-19",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-59",
@@ -977,7 +1059,8 @@
    "started": "2026-08-11",
    "done": "2026-08-16",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-60",
@@ -990,7 +1073,8 @@
    "started": "2026-08-11",
    "done": "2026-08-16",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-61",
@@ -1003,7 +1087,8 @@
    "started": "2026-08-14",
    "done": "2026-08-23",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-62",
@@ -1016,7 +1101,8 @@
    "started": "2026-08-15",
    "done": "2026-08-22",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-63",
@@ -1029,7 +1115,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-64",
@@ -1042,7 +1129,8 @@
    "started": "2026-08-10",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-65",
@@ -1055,7 +1143,10 @@
    "started": "2026-08-15",
    "done": "2026-08-22",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "POL-66",
@@ -1068,7 +1159,8 @@
    "started": "2026-08-12",
    "done": "2026-08-13",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-67",
@@ -1081,7 +1173,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-68",
@@ -1094,7 +1187,8 @@
    "started": "2026-08-29",
    "done": "2026-09-02",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-69",
@@ -1107,7 +1201,8 @@
    "started": "2026-08-27",
    "done": "2026-08-29",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-70",
@@ -1120,7 +1215,8 @@
    "started": "2026-08-31",
    "done": "2026-09-06",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-71",
@@ -1133,7 +1229,8 @@
    "started": "2026-09-03",
    "done": "2026-09-08",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-72",
@@ -1146,7 +1243,8 @@
    "started": "2026-08-30",
    "done": "2026-09-01",
    "release": "R4",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "POL-73",
@@ -1159,7 +1257,8 @@
    "started": "2026-09-03",
    "done": "2026-09-07",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-74",
@@ -1172,7 +1271,8 @@
    "started": "2026-09-13",
    "done": "2026-09-19",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-75",
@@ -1185,7 +1285,8 @@
    "started": "2026-09-16",
    "done": "2026-09-22",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-76",
@@ -1198,7 +1299,8 @@
    "started": "2026-09-07",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-77",
@@ -1211,7 +1313,8 @@
    "started": "2026-09-08",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-78",
@@ -1224,7 +1327,8 @@
    "started": "2026-09-15",
    "done": "2026-09-17",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-79",
@@ -1237,7 +1341,8 @@
    "started": "2026-09-12",
    "done": "2026-09-14",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-80",
@@ -1250,7 +1355,8 @@
    "started": "2026-09-10",
    "done": "2026-09-11",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-81",
@@ -1263,7 +1369,8 @@
    "started": "2026-09-15",
    "done": "2026-09-21",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-82",
@@ -1276,7 +1383,8 @@
    "started": "2026-09-11",
    "done": "2026-09-15",
    "release": "R4",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "POL-83",
@@ -1289,7 +1397,8 @@
    "started": "2026-09-09",
    "done": "2026-09-10",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-84",
@@ -1302,7 +1411,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-85",
@@ -1315,7 +1425,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-86",
@@ -1328,7 +1439,8 @@
    "started": "2026-09-25",
    "done": "2026-09-29",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-87",
@@ -1341,7 +1453,8 @@
    "started": "2026-09-30",
    "done": "2026-10-04",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-88",
@@ -1354,7 +1467,8 @@
    "started": "2026-09-24",
    "done": "2026-09-28",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-89",
@@ -1367,7 +1481,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-90",
@@ -1380,7 +1495,8 @@
    "started": "2026-09-24",
    "done": "2026-09-26",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-91",
@@ -1393,7 +1509,8 @@
    "started": "2026-09-24",
    "done": "2026-09-25",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-92",
@@ -1406,7 +1523,8 @@
    "started": "2026-09-21",
    "done": "2026-09-22",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-93",
@@ -1419,7 +1537,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-94",
@@ -1432,7 +1551,8 @@
    "started": "2026-09-26",
    "done": "2026-09-28",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-95",
@@ -1445,7 +1565,8 @@
    "started": "2026-10-11",
    "done": "2026-10-15",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-96",
@@ -1458,7 +1579,8 @@
    "started": "2026-10-15",
    "done": "2026-10-19",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-97",
@@ -1471,7 +1593,10 @@
    "started": "2026-10-08",
    "done": "2026-10-10",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "POL-98",
@@ -1484,7 +1609,8 @@
    "started": "2026-10-16",
    "done": "2026-10-21",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-99",
@@ -1497,7 +1623,8 @@
    "started": "2026-10-09",
    "done": "2026-10-13",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-100",
@@ -1510,7 +1637,8 @@
    "started": "2026-10-08",
    "done": "2026-10-10",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-101",
@@ -1523,7 +1651,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-102",
@@ -1536,7 +1665,8 @@
    "started": "2026-10-14",
    "done": "2026-10-18",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-103",
@@ -1549,7 +1679,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-104",
@@ -1562,7 +1693,8 @@
    "started": "2026-10-05",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-105",
@@ -1575,7 +1707,8 @@
    "started": "2026-10-05",
    "done": "2026-10-06",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-106",
@@ -1588,7 +1721,8 @@
    "started": "2026-10-14",
    "done": "2026-10-20",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-107",
@@ -1601,7 +1735,8 @@
    "started": "2026-10-11",
    "done": "2026-10-13",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-108",
@@ -1614,7 +1749,8 @@
    "started": "2026-10-11",
    "done": "2026-10-13",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-109",
@@ -1627,7 +1763,8 @@
    "started": "2026-10-20",
    "done": "2026-10-21",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-110",
@@ -1640,7 +1777,8 @@
    "started": "2026-10-27",
    "done": "2026-11-02",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-111",
@@ -1653,7 +1791,8 @@
    "started": "2026-10-25",
    "done": "2026-10-31",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-112",
@@ -1666,7 +1805,8 @@
    "started": "2026-10-29",
    "done": "2026-11-02",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-113",
@@ -1679,7 +1819,8 @@
    "started": "2026-10-23",
    "done": "2026-10-25",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-114",
@@ -1692,7 +1833,8 @@
    "started": "2026-10-24",
    "done": "2026-10-28",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-115",
@@ -1705,7 +1847,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "POL-116",
@@ -1718,7 +1863,8 @@
    "started": "2026-10-20",
    "done": "2026-10-22",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-117",
@@ -1731,7 +1877,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-118",
@@ -1744,7 +1891,8 @@
    "started": "2026-10-27",
    "done": "2026-10-31",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-119",
@@ -1757,7 +1905,8 @@
    "started": "2026-11-07",
    "done": "2026-11-11",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-120",
@@ -1770,7 +1919,8 @@
    "started": "2026-11-07",
    "done": "2026-11-11",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-121",
@@ -1783,7 +1933,10 @@
    "started": "2026-11-07",
    "done": "2026-11-09",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "POL-122",
@@ -1796,7 +1949,8 @@
    "started": "2026-11-08",
    "done": "2026-11-14",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-123",
@@ -1809,7 +1963,8 @@
    "started": "2026-11-05",
    "done": "2026-11-07",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-124",
@@ -1822,7 +1977,8 @@
    "started": "2026-11-06",
    "done": "2026-11-07",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-125",
@@ -1835,7 +1991,8 @@
    "started": "2026-11-12",
    "done": "2026-11-17",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-126",
@@ -1848,7 +2005,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-127",
@@ -1861,7 +2019,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-128",
@@ -1874,7 +2033,8 @@
    "started": "2026-11-10",
    "done": "2026-11-12",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-129",
@@ -1887,7 +2047,8 @@
    "started": "2026-11-08",
    "done": "2026-11-12",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-130",
@@ -1900,7 +2061,8 @@
    "started": "2026-11-09",
    "done": "2026-11-11",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-131",
@@ -1913,7 +2075,8 @@
    "started": "2026-11-06",
    "done": "2026-11-10",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-132",
@@ -1926,7 +2089,8 @@
    "started": "2026-11-05",
    "done": "2026-11-09",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-133",
@@ -1939,7 +2103,8 @@
    "started": "2026-11-09",
    "done": "2026-11-13",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-134",
@@ -1952,7 +2117,8 @@
    "started": "2026-11-20",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-135",
@@ -1965,7 +2131,8 @@
    "started": "2026-11-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-136",
@@ -1978,7 +2145,8 @@
    "started": "2026-11-16",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-137",
@@ -1991,7 +2159,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-138",
@@ -2004,7 +2173,8 @@
    "started": "2026-11-22",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-139",
@@ -2017,7 +2187,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-140",
@@ -2030,7 +2201,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-141",
@@ -2043,7 +2215,8 @@
    "started": "2026-11-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-142",
@@ -2056,7 +2229,8 @@
    "started": "2026-11-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-143",
@@ -2069,7 +2243,8 @@
    "started": "2026-11-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-144",
@@ -2082,7 +2257,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-145",
@@ -2095,7 +2271,8 @@
    "started": "2026-11-18",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-146",
@@ -2108,7 +2285,8 @@
    "started": "2026-11-19",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-147",
@@ -2121,7 +2299,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-148",
@@ -2134,7 +2313,8 @@
    "started": "2026-11-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-149",
@@ -2147,7 +2327,8 @@
    "started": "2026-11-19",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-150",
@@ -2160,7 +2341,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-151",
@@ -2173,7 +2355,8 @@
    "started": "2026-11-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-152",
@@ -2186,7 +2369,8 @@
    "started": "2026-11-22",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-153",
@@ -2199,7 +2383,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-154",
@@ -2212,7 +2397,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-155",
@@ -2225,7 +2411,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-156",
@@ -2238,7 +2425,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-157",
@@ -2251,7 +2439,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-158",
@@ -2264,7 +2453,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-159",
@@ -2277,7 +2467,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-160",
@@ -2290,7 +2481,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-161",
@@ -2303,7 +2495,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-162",
@@ -2316,7 +2509,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-163",
@@ -2329,7 +2523,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-164",
@@ -2342,7 +2537,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-165",
@@ -2355,7 +2551,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-166",
@@ -2368,7 +2565,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-167",
@@ -2381,7 +2579,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-168",
@@ -2394,7 +2593,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-169",
@@ -2407,7 +2607,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-170",
@@ -2420,7 +2621,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-171",
@@ -2433,7 +2635,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-172",
@@ -2446,7 +2649,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-173",
@@ -2459,7 +2663,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-174",
@@ -2472,7 +2677,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-175",
@@ -2485,7 +2691,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-176",
@@ -2498,7 +2705,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-177",
@@ -2511,7 +2719,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-178",
@@ -2524,7 +2733,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-179",
@@ -2537,7 +2747,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-180",
@@ -2550,7 +2761,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-181",
@@ -2563,7 +2775,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-182",
@@ -2576,7 +2789,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-183",
@@ -2589,7 +2803,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-184",
@@ -2602,7 +2817,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "POL-185",
@@ -2615,7 +2833,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-186",
@@ -2628,7 +2847,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-187",
@@ -2641,7 +2861,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-188",
@@ -2654,7 +2875,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-189",
@@ -2667,7 +2889,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "POL-190",
@@ -2680,7 +2905,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-191",
@@ -2693,7 +2919,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-192",
@@ -2706,7 +2933,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-193",
@@ -2719,7 +2947,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-194",
@@ -2732,7 +2961,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-195",
@@ -2745,7 +2975,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-196",
@@ -2758,7 +2989,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-197",
@@ -2771,7 +3003,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-198",
@@ -2784,7 +3017,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-199",
@@ -2797,7 +3031,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-200",
@@ -2810,7 +3045,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-201",
@@ -2823,7 +3059,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-202",
@@ -2836,7 +3073,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-203",
@@ -2849,7 +3087,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-204",
@@ -2862,7 +3101,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-205",
@@ -2875,7 +3115,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-206",
@@ -2888,7 +3129,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-207",
@@ -2901,7 +3143,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-208",
@@ -2914,7 +3157,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-209",
@@ -2927,7 +3171,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-210",
@@ -2940,7 +3185,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-211",
@@ -2953,7 +3199,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-212",
@@ -2966,7 +3213,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "POL-213",
@@ -2979,7 +3229,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-214",
@@ -2992,7 +3243,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-215",
@@ -3005,7 +3257,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-216",
@@ -3018,7 +3271,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-217",
@@ -3031,7 +3285,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-218",
@@ -3044,7 +3299,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "POL-219",
@@ -3057,7 +3313,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-220",
@@ -3070,7 +3327,8 @@
    "started": "2026-06-06",
    "done": "2026-06-18",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-221",
@@ -3083,7 +3341,8 @@
    "started": "2026-06-04",
    "done": "2026-06-15",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-222",
@@ -3096,7 +3355,8 @@
    "started": "2026-06-02",
    "done": "2026-06-04",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-223",
@@ -3109,7 +3369,8 @@
    "started": "2026-06-06",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-224",
@@ -3122,7 +3383,8 @@
    "started": "2026-06-07",
    "done": "2026-06-18",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-225",
@@ -3135,7 +3397,8 @@
    "started": "2026-06-05",
    "done": "2026-06-17",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-226",
@@ -3148,7 +3411,8 @@
    "started": "2026-06-05",
    "done": "2026-06-07",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-227",
@@ -3161,7 +3425,8 @@
    "started": "2026-06-02",
    "done": "2026-06-08",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-228",
@@ -3174,7 +3439,8 @@
    "started": "2026-06-06",
    "done": "2026-06-17",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-229",
@@ -3187,7 +3453,8 @@
    "started": "2026-06-02",
    "done": "2026-06-11",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-230",
@@ -3200,7 +3467,8 @@
    "started": "2026-06-01",
    "done": "2026-06-02",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-231",
@@ -3213,7 +3481,8 @@
    "started": "2026-06-18",
    "done": "2026-06-20",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-232",
@@ -3226,7 +3495,8 @@
    "started": "2026-06-18",
    "done": "2026-06-23",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-233",
@@ -3239,7 +3509,8 @@
    "started": "2026-06-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-234",
@@ -3252,7 +3523,8 @@
    "started": "2026-06-21",
    "done": "2026-06-28",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-235",
@@ -3265,7 +3537,8 @@
    "started": "2026-06-15",
    "done": "2026-06-24",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-236",
@@ -3278,7 +3551,8 @@
    "started": "2026-06-16",
    "done": "2026-06-23",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-237",
@@ -3291,7 +3565,10 @@
    "started": "2026-06-18",
    "done": "2026-06-30",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "CLA-238",
@@ -3304,7 +3581,8 @@
    "started": "2026-06-16",
    "done": "2026-06-21",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-239",
@@ -3317,7 +3595,8 @@
    "started": "2026-06-20",
    "done": "2026-06-22",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-240",
@@ -3330,7 +3609,8 @@
    "started": "2026-06-17",
    "done": "2026-06-19",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-241",
@@ -3343,7 +3623,8 @@
    "started": "2026-06-16",
    "done": "2026-06-21",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-242",
@@ -3356,7 +3637,8 @@
    "started": "2026-06-20",
    "done": "2026-06-24",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-243",
@@ -3369,7 +3651,8 @@
    "started": "2026-06-19",
    "done": "2026-06-22",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-244",
@@ -3382,7 +3665,8 @@
    "started": "2026-07-04",
    "done": "2026-07-09",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-245",
@@ -3395,7 +3679,8 @@
    "started": "2026-07-01",
    "done": "2026-07-13",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-246",
@@ -3408,7 +3693,10 @@
    "started": "2026-07-03",
    "done": "2026-07-12",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "CLA-247",
@@ -3421,7 +3709,8 @@
    "started": "2026-07-04",
    "done": "2026-07-06",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-248",
@@ -3434,7 +3723,8 @@
    "started": "2026-06-30",
    "done": "2026-07-02",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-249",
@@ -3447,7 +3737,8 @@
    "started": "2026-07-02",
    "done": "2026-07-09",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-250",
@@ -3460,7 +3751,8 @@
    "started": "2026-07-01",
    "done": "2026-07-11",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-251",
@@ -3473,7 +3765,8 @@
    "started": "2026-07-04",
    "done": "2026-07-11",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-252",
@@ -3486,7 +3779,8 @@
    "started": "2026-07-04",
    "done": "2026-07-06",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-253",
@@ -3499,7 +3793,8 @@
    "started": "2026-07-04",
    "done": "2026-07-16",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-254",
@@ -3512,7 +3807,10 @@
    "started": "2026-07-05",
    "done": "2026-07-12",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "CLA-255",
@@ -3525,7 +3823,8 @@
    "started": "2026-07-16",
    "done": "2026-07-18",
    "release": "R2",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-256",
@@ -3538,7 +3837,10 @@
    "started": "2026-07-13",
    "done": "2026-07-23",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "CLA-257",
@@ -3551,7 +3853,8 @@
    "started": "2026-07-15",
    "done": "2026-07-24",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-258",
@@ -3564,7 +3867,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-259",
@@ -3577,7 +3881,8 @@
    "started": "2026-07-13",
    "done": "2026-07-18",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-260",
@@ -3590,7 +3895,10 @@
    "started": "2026-07-18",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "CLA-261",
@@ -3603,7 +3911,8 @@
    "started": "2026-07-16",
    "done": "2026-07-25",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-262",
@@ -3616,7 +3925,8 @@
    "started": "2026-07-14",
    "done": "2026-07-16",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-263",
@@ -3629,7 +3939,8 @@
    "started": "2026-07-14",
    "done": "2026-07-17",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-264",
@@ -3642,7 +3953,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-265",
@@ -3655,7 +3967,8 @@
    "started": "2026-07-30",
    "done": "2026-08-10",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-266",
@@ -3668,7 +3981,8 @@
    "started": "2026-08-02",
    "done": "2026-08-07",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-267",
@@ -3681,7 +3995,8 @@
    "started": "2026-07-31",
    "done": "2026-08-11",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-268",
@@ -3694,7 +4009,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-269",
@@ -3707,7 +4023,8 @@
    "started": "2026-07-29",
    "done": "2026-08-09",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-270",
@@ -3720,7 +4037,8 @@
    "started": "2026-07-29",
    "done": "2026-08-08",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-271",
@@ -3733,7 +4051,8 @@
    "started": "2026-07-28",
    "done": "2026-08-01",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-272",
@@ -3746,7 +4065,8 @@
    "started": "2026-07-31",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-273",
@@ -3759,7 +4079,8 @@
    "started": "2026-07-28",
    "done": "2026-08-06",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-274",
@@ -3772,7 +4093,8 @@
    "started": "2026-07-30",
    "done": "2026-08-03",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-275",
@@ -3785,7 +4107,8 @@
    "started": "2026-07-28",
    "done": "2026-08-09",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-276",
@@ -3798,7 +4121,8 @@
    "started": "2026-08-13",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-277",
@@ -3811,7 +4135,8 @@
    "started": "2026-08-15",
    "done": "2026-08-17",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-278",
@@ -3824,7 +4149,8 @@
    "started": "2026-08-15",
    "done": "2026-08-21",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-279",
@@ -3837,7 +4163,10 @@
    "started": "2026-08-15",
    "done": "2026-08-22",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "CLA-280",
@@ -3850,7 +4179,8 @@
    "started": "2026-08-14",
    "done": "2026-08-18",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-281",
@@ -3863,7 +4193,8 @@
    "started": "2026-08-16",
    "done": "2026-08-24",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-282",
@@ -3876,7 +4207,8 @@
    "started": "2026-08-11",
    "done": "2026-08-22",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-283",
@@ -3889,7 +4221,8 @@
    "started": "2026-08-15",
    "done": "2026-08-17",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-284",
@@ -3902,7 +4235,8 @@
    "started": "2026-08-13",
    "done": "2026-08-18",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-285",
@@ -3915,7 +4249,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-286",
@@ -3928,7 +4263,8 @@
    "started": "2026-08-29",
    "done": "2026-09-09",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-287",
@@ -3941,7 +4277,8 @@
    "started": "2026-08-27",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-288",
@@ -3954,7 +4291,8 @@
    "started": "2026-08-25",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-289",
@@ -3967,7 +4305,10 @@
    "started": "2026-08-24",
    "done": "2026-08-30",
    "release": "R4",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "CLA-290",
@@ -3980,7 +4321,8 @@
    "started": "2026-08-28",
    "done": "2026-08-29",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-291",
@@ -3993,7 +4335,8 @@
    "started": "2026-08-27",
    "done": "2026-09-04",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-292",
@@ -4006,7 +4349,8 @@
    "started": "2026-08-29",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-293",
@@ -4019,7 +4363,8 @@
    "started": "2026-09-08",
    "done": "2026-09-19",
    "release": "R4",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-294",
@@ -4032,7 +4377,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-295",
@@ -4045,7 +4391,8 @@
    "started": "2026-09-08",
    "done": "2026-09-09",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-296",
@@ -4058,7 +4405,8 @@
    "started": "2026-09-11",
    "done": "2026-09-23",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-297",
@@ -4071,7 +4419,8 @@
    "started": "2026-09-07",
    "done": "2026-09-08",
    "release": "R4",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-298",
@@ -4084,7 +4433,8 @@
    "started": "2026-09-09",
    "done": "2026-09-21",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-299",
@@ -4097,7 +4447,8 @@
    "started": "2026-09-09",
    "done": "2026-09-19",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-300",
@@ -4110,7 +4461,8 @@
    "started": "2026-09-12",
    "done": "2026-09-15",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-301",
@@ -4123,7 +4475,8 @@
    "started": "2026-09-11",
    "done": "2026-09-17",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-302",
@@ -4136,7 +4489,8 @@
    "started": "2026-09-26",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-303",
@@ -4149,7 +4503,8 @@
    "started": "2026-09-22",
    "done": "2026-09-29",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-304",
@@ -4162,7 +4517,8 @@
    "started": "2026-09-23",
    "done": "2026-09-28",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-305",
@@ -4175,7 +4531,8 @@
    "started": "2026-09-27",
    "done": "2026-10-07",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-306",
@@ -4188,7 +4545,8 @@
    "started": "2026-09-21",
    "done": "2026-09-30",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-307",
@@ -4201,7 +4559,8 @@
    "started": "2026-09-21",
    "done": "2026-10-02",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-308",
@@ -4214,7 +4573,8 @@
    "started": "2026-09-27",
    "done": "2026-10-04",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-309",
@@ -4227,7 +4587,8 @@
    "started": "2026-10-09",
    "done": "2026-10-14",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-310",
@@ -4240,7 +4601,8 @@
    "started": "2026-10-06",
    "done": "2026-10-10",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-311",
@@ -4253,7 +4615,8 @@
    "started": "2026-10-08",
    "done": "2026-10-17",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-312",
@@ -4266,7 +4629,10 @@
    "started": "2026-10-08",
    "done": "2026-10-10",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "CLA-313",
@@ -4279,7 +4645,8 @@
    "started": "2026-10-05",
    "done": "2026-10-07",
    "release": "R5",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-314",
@@ -4292,7 +4659,8 @@
    "started": "2026-10-06",
    "done": "2026-10-11",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-315",
@@ -4305,7 +4673,8 @@
    "started": "2026-10-06",
    "done": "2026-10-11",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-316",
@@ -4318,7 +4687,8 @@
    "started": "2026-10-05",
    "done": "2026-10-14",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-317",
@@ -4331,7 +4701,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-318",
@@ -4344,7 +4715,8 @@
    "started": "2026-10-24",
    "done": "2026-10-26",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-319",
@@ -4357,7 +4729,8 @@
    "started": "2026-10-20",
    "done": "2026-10-26",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-320",
@@ -4370,7 +4743,8 @@
    "started": "2026-10-21",
    "done": "2026-10-27",
    "release": "R6",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-321",
@@ -4383,7 +4757,8 @@
    "started": "2026-10-23",
    "done": "2026-11-04",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-322",
@@ -4396,7 +4771,8 @@
    "started": "2026-10-21",
    "done": "2026-10-22",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-323",
@@ -4409,7 +4785,8 @@
    "started": "2026-10-25",
    "done": "2026-11-05",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-324",
@@ -4422,7 +4799,8 @@
    "started": "2026-10-22",
    "done": "2026-10-25",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-325",
@@ -4435,7 +4813,8 @@
    "started": "2026-10-20",
    "done": "2026-10-21",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-326",
@@ -4448,7 +4827,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-327",
@@ -4461,7 +4841,10 @@
    "started": "2026-10-22",
    "done": "2026-10-28",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "CLA-328",
@@ -4474,7 +4857,8 @@
    "started": "2026-10-24",
    "done": "2026-10-25",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-329",
@@ -4487,7 +4871,8 @@
    "started": "2026-10-22",
    "done": "2026-10-26",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-330",
@@ -4500,7 +4885,8 @@
    "started": "2026-10-19",
    "done": "2026-10-25",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-331",
@@ -4513,7 +4899,8 @@
    "started": "2026-11-07",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-332",
@@ -4526,7 +4913,8 @@
    "started": "2026-11-03",
    "done": "2026-11-09",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-333",
@@ -4539,7 +4927,8 @@
    "started": "2026-11-05",
    "done": "2026-11-08",
    "release": "R6",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "CLA-334",
@@ -4552,7 +4941,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-335",
@@ -4565,7 +4955,10 @@
    "started": "2026-11-08",
    "done": "2026-11-17",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "CLA-336",
@@ -4578,7 +4971,10 @@
    "started": "2026-11-03",
    "done": "2026-11-06",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "CLA-337",
@@ -4591,7 +4987,8 @@
    "started": "2026-11-02",
    "done": "2026-11-04",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-338",
@@ -4604,7 +5001,10 @@
    "started": "2026-11-06",
    "done": "2026-11-17",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "CLA-339",
@@ -4617,7 +5017,8 @@
    "started": "2026-11-02",
    "done": "2026-11-14",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-340",
@@ -4630,7 +5031,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-341",
@@ -4643,7 +5045,8 @@
    "started": "2026-11-22",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-342",
@@ -4656,7 +5059,8 @@
    "started": "2026-11-18",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-343",
@@ -4669,7 +5073,10 @@
    "started": "2026-11-19",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "CLA-344",
@@ -4682,7 +5089,8 @@
    "started": "2026-11-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-345",
@@ -4695,7 +5103,8 @@
    "started": "2026-11-16",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-346",
@@ -4708,7 +5117,8 @@
    "started": "2026-11-20",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-347",
@@ -4721,7 +5131,8 @@
    "started": "2026-11-16",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-348",
@@ -4734,7 +5145,8 @@
    "started": "2026-11-20",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-349",
@@ -4747,7 +5159,10 @@
    "started": "2026-11-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "CLA-350",
@@ -4760,7 +5175,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-351",
@@ -4773,7 +5189,8 @@
    "started": "2026-11-19",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-352",
@@ -4786,7 +5203,8 @@
    "started": "2026-11-19",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-353",
@@ -4799,7 +5217,10 @@
    "started": "2026-11-19",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "CLA-354",
@@ -4812,7 +5233,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-355",
@@ -4825,7 +5247,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-356",
@@ -4838,7 +5261,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-357",
@@ -4851,7 +5275,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-358",
@@ -4864,7 +5289,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-359",
@@ -4877,7 +5303,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-360",
@@ -4890,7 +5317,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "CLA-361",
@@ -4903,7 +5333,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "CLA-362",
@@ -4916,7 +5349,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-363",
@@ -4929,7 +5363,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-364",
@@ -4942,7 +5377,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-365",
@@ -4955,7 +5391,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-366",
@@ -4968,7 +5405,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-367",
@@ -4981,7 +5419,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-368",
@@ -4994,7 +5433,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-369",
@@ -5007,7 +5447,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-370",
@@ -5020,7 +5461,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-371",
@@ -5033,7 +5475,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-372",
@@ -5046,7 +5489,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-373",
@@ -5059,7 +5503,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-374",
@@ -5072,7 +5517,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-375",
@@ -5085,7 +5531,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-376",
@@ -5098,7 +5545,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-377",
@@ -5111,7 +5559,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-378",
@@ -5124,7 +5573,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-379",
@@ -5137,7 +5587,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-380",
@@ -5150,7 +5601,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-381",
@@ -5163,7 +5615,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "CLA-382",
@@ -5176,7 +5631,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-383",
@@ -5189,7 +5645,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-384",
@@ -5202,7 +5659,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-385",
@@ -5215,7 +5673,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-386",
@@ -5228,7 +5687,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "CLA-387",
@@ -5241,7 +5703,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-388",
@@ -5254,7 +5717,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-389",
@@ -5267,7 +5731,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-390",
@@ -5280,7 +5745,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "CLA-391",
@@ -5293,7 +5761,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-392",
@@ -5306,7 +5775,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-393",
@@ -5319,7 +5789,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-394",
@@ -5332,7 +5803,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-395",
@@ -5345,7 +5817,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-396",
@@ -5358,7 +5831,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "CLA-397",
@@ -5371,7 +5847,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-398",
@@ -5384,7 +5861,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-399",
@@ -5397,7 +5875,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "CLA-400",
@@ -5410,7 +5891,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-401",
@@ -5423,7 +5905,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-402",
@@ -5436,7 +5919,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-403",
@@ -5449,7 +5933,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-404",
@@ -5462,7 +5947,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-405",
@@ -5475,7 +5961,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-406",
@@ -5488,7 +5975,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "CLA-407",
@@ -5501,7 +5991,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "CLA-408",
@@ -5514,7 +6005,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "CLA-409",
@@ -5527,7 +6021,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-410",
@@ -5540,7 +6035,8 @@
    "started": "2026-06-05",
    "done": "2026-06-09",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-411",
@@ -5553,7 +6049,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-412",
@@ -5566,7 +6063,8 @@
    "started": "2026-06-06",
    "done": "2026-06-08",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-413",
@@ -5579,7 +6077,8 @@
    "started": "2026-06-06",
    "done": "2026-06-11",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-414",
@@ -5592,7 +6091,8 @@
    "started": "2026-06-05",
    "done": "2026-06-10",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-415",
@@ -5605,7 +6105,10 @@
    "started": "2026-06-05",
    "done": "2026-06-15",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "BIL-416",
@@ -5618,7 +6121,8 @@
    "started": "2026-06-01",
    "done": "2026-06-06",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-417",
@@ -5631,7 +6135,8 @@
    "started": "2026-06-20",
    "done": "2026-06-21",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-418",
@@ -5644,7 +6149,8 @@
    "started": "2026-06-20",
    "done": "2026-06-29",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-419",
@@ -5657,7 +6163,8 @@
    "started": "2026-06-16",
    "done": "2026-06-25",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-420",
@@ -5670,7 +6177,8 @@
    "started": "2026-06-18",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-421",
@@ -5683,7 +6191,8 @@
    "started": "2026-06-21",
    "done": "2026-07-01",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-422",
@@ -5696,7 +6205,8 @@
    "started": "2026-06-17",
    "done": "2026-06-28",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-423",
@@ -5709,7 +6219,8 @@
    "started": "2026-06-18",
    "done": "2026-06-28",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-424",
@@ -5722,7 +6233,8 @@
    "started": "2026-06-16",
    "done": "2026-06-20",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-425",
@@ -5735,7 +6247,10 @@
    "started": "2026-07-05",
    "done": "2026-07-13",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "BIL-426",
@@ -5748,7 +6263,8 @@
    "started": "2026-07-02",
    "done": "2026-07-13",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-427",
@@ -5761,7 +6277,8 @@
    "started": "2026-07-05",
    "done": "2026-07-09",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-428",
@@ -5774,7 +6291,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-429",
@@ -5787,7 +6305,8 @@
    "started": "2026-06-29",
    "done": "2026-07-01",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-430",
@@ -5800,7 +6319,8 @@
    "started": "2026-07-02",
    "done": "2026-07-07",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-431",
@@ -5813,7 +6333,8 @@
    "started": "2026-07-14",
    "done": "2026-07-16",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-432",
@@ -5826,7 +6347,10 @@
    "started": "2026-07-19",
    "done": "2026-07-23",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "BIL-433",
@@ -5839,7 +6363,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-434",
@@ -5852,7 +6377,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-435",
@@ -5865,7 +6391,10 @@
    "started": "2026-07-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "BIL-436",
@@ -5878,7 +6407,8 @@
    "started": "2026-07-14",
    "done": "2026-07-16",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-437",
@@ -5891,7 +6421,8 @@
    "started": "2026-07-17",
    "done": "2026-07-20",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-438",
@@ -5904,7 +6435,8 @@
    "started": "2026-07-18",
    "done": "2026-07-20",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-439",
@@ -5917,7 +6449,8 @@
    "started": "2026-07-18",
    "done": "2026-07-23",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-440",
@@ -5930,7 +6463,10 @@
    "started": "2026-08-02",
    "done": "2026-08-10",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "BIL-441",
@@ -5943,7 +6479,8 @@
    "started": "2026-07-29",
    "done": "2026-08-09",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-442",
@@ -5956,7 +6493,10 @@
    "started": "2026-08-01",
    "done": "2026-08-09",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "BIL-443",
@@ -5969,7 +6509,8 @@
    "started": "2026-07-29",
    "done": "2026-07-31",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-444",
@@ -5982,7 +6523,8 @@
    "started": "2026-07-31",
    "done": "2026-08-03",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-445",
@@ -5995,7 +6537,8 @@
    "started": "2026-07-31",
    "done": "2026-08-05",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-446",
@@ -6008,7 +6551,10 @@
    "started": "2026-08-01",
    "done": "2026-08-10",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "BIL-447",
@@ -6021,7 +6567,8 @@
    "started": "2026-08-16",
    "done": "2026-08-27",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-448",
@@ -6034,7 +6581,8 @@
    "started": "2026-08-10",
    "done": "2026-08-16",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-449",
@@ -6047,7 +6595,8 @@
    "started": "2026-08-13",
    "done": "2026-08-25",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-450",
@@ -6060,7 +6609,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-451",
@@ -6073,7 +6623,8 @@
    "started": "2026-08-15",
    "done": "2026-08-19",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-452",
@@ -6086,7 +6637,8 @@
    "started": "2026-08-24",
    "done": "2026-09-05",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-453",
@@ -6099,7 +6651,8 @@
    "started": "2026-08-30",
    "done": "2026-09-10",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-454",
@@ -6112,7 +6665,8 @@
    "started": "2026-08-24",
    "done": "2026-08-28",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-455",
@@ -6125,7 +6679,8 @@
    "started": "2026-08-24",
    "done": "2026-09-02",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-456",
@@ -6138,7 +6693,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-457",
@@ -6151,7 +6707,8 @@
    "started": "2026-08-25",
    "done": "2026-09-04",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-458",
@@ -6164,7 +6721,8 @@
    "started": "2026-08-26",
    "done": "2026-08-27",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-459",
@@ -6177,7 +6735,8 @@
    "started": "2026-08-29",
    "done": "2026-09-03",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-460",
@@ -6190,7 +6749,8 @@
    "started": "2026-08-26",
    "done": "2026-08-29",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-461",
@@ -6203,7 +6763,10 @@
    "started": "2026-08-26",
    "done": "2026-09-07",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "BIL-462",
@@ -6216,7 +6779,8 @@
    "started": "2026-08-28",
    "done": "2026-09-03",
    "release": "R4",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "BIL-463",
@@ -6229,7 +6793,10 @@
    "started": "2026-09-12",
    "done": "2026-09-16",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "BIL-464",
@@ -6242,7 +6809,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-465",
@@ -6255,7 +6823,8 @@
    "started": "2026-09-12",
    "done": "2026-09-17",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-466",
@@ -6268,7 +6837,8 @@
    "started": "2026-09-08",
    "done": "2026-09-17",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-467",
@@ -6281,7 +6851,8 @@
    "started": "2026-09-07",
    "done": "2026-09-17",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-468",
@@ -6294,7 +6865,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-469",
@@ -6307,7 +6879,10 @@
    "started": "2026-09-07",
    "done": "2026-09-10",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "BIL-470",
@@ -6320,7 +6895,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-471",
@@ -6333,7 +6909,8 @@
    "started": "2026-09-27",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-472",
@@ -6346,7 +6923,8 @@
    "started": "2026-09-21",
    "done": "2026-09-30",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-473",
@@ -6359,7 +6937,8 @@
    "started": "2026-09-27",
    "done": "2026-09-30",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-474",
@@ -6372,7 +6951,8 @@
    "started": "2026-09-26",
    "done": "2026-10-02",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-475",
@@ -6385,7 +6965,8 @@
    "started": "2026-09-24",
    "done": "2026-10-03",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-476",
@@ -6398,7 +6979,8 @@
    "started": "2026-09-27",
    "done": "2026-09-28",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-477",
@@ -6411,7 +6993,8 @@
    "started": "2026-09-26",
    "done": "2026-09-29",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-478",
@@ -6424,7 +7007,8 @@
    "started": "2026-09-24",
    "done": "2026-10-06",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-479",
@@ -6437,7 +7021,8 @@
    "started": "2026-09-24",
    "done": "2026-09-30",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-480",
@@ -6450,7 +7035,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-481",
@@ -6463,7 +7049,8 @@
    "started": "2026-10-07",
    "done": "2026-10-19",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-482",
@@ -6476,7 +7063,8 @@
    "started": "2026-10-05",
    "done": "2026-10-17",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-483",
@@ -6489,7 +7077,8 @@
    "started": "2026-10-11",
    "done": "2026-10-19",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-484",
@@ -6502,7 +7091,8 @@
    "started": "2026-10-10",
    "done": "2026-10-19",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-485",
@@ -6515,7 +7105,8 @@
    "started": "2026-10-06",
    "done": "2026-10-16",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-486",
@@ -6528,7 +7119,10 @@
    "started": "2026-10-07",
    "done": "2026-10-08",
    "release": "R5",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "BIL-487",
@@ -6541,7 +7135,10 @@
    "started": "2026-10-10",
    "done": "2026-10-13",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "BIL-488",
@@ -6554,7 +7151,8 @@
    "started": "2026-10-10",
    "done": "2026-10-16",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-489",
@@ -6567,7 +7165,8 @@
    "started": "2026-10-23",
    "done": "2026-11-04",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-490",
@@ -6580,7 +7179,8 @@
    "started": "2026-10-21",
    "done": "2026-10-30",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-491",
@@ -6593,7 +7193,8 @@
    "started": "2026-10-20",
    "done": "2026-11-01",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-492",
@@ -6606,7 +7207,8 @@
    "started": "2026-10-19",
    "done": "2026-10-27",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-493",
@@ -6619,7 +7221,8 @@
    "started": "2026-10-21",
    "done": "2026-11-01",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-494",
@@ -6632,7 +7235,10 @@
    "started": "2026-10-24",
    "done": "2026-10-29",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "BIL-495",
@@ -6645,7 +7251,8 @@
    "started": "2026-10-25",
    "done": "2026-10-26",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-496",
@@ -6658,7 +7265,10 @@
    "started": "2026-10-24",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "BIL-497",
@@ -6671,7 +7281,8 @@
    "started": "2026-11-04",
    "done": "2026-11-13",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-498",
@@ -6684,7 +7295,10 @@
    "started": "2026-11-03",
    "done": "2026-11-09",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "BIL-499",
@@ -6697,7 +7311,8 @@
    "started": "2026-11-04",
    "done": "2026-11-14",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-500",
@@ -6710,7 +7325,8 @@
    "started": "2026-11-03",
    "done": "2026-11-15",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-501",
@@ -6723,7 +7339,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-502",
@@ -6736,7 +7353,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-503",
@@ -6749,7 +7367,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "BIL-504",
@@ -6762,7 +7383,10 @@
    "started": "2026-11-18",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "BIL-505",
@@ -6775,7 +7399,8 @@
    "started": "2026-11-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-506",
@@ -6788,7 +7413,8 @@
    "started": "2026-11-18",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-507",
@@ -6801,7 +7427,8 @@
    "started": "2026-11-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-508",
@@ -6814,7 +7441,8 @@
    "started": "2026-11-16",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-509",
@@ -6827,7 +7455,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-510",
@@ -6840,7 +7469,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-511",
@@ -6853,7 +7483,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-512",
@@ -6866,7 +7497,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-513",
@@ -6879,7 +7511,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-514",
@@ -6892,7 +7525,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-515",
@@ -6905,7 +7539,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-516",
@@ -6918,7 +7553,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-517",
@@ -6931,7 +7567,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-518",
@@ -6944,7 +7581,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-519",
@@ -6957,7 +7595,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-520",
@@ -6970,7 +7609,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-521",
@@ -6983,7 +7623,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-522",
@@ -6996,7 +7637,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-523",
@@ -7009,7 +7651,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-524",
@@ -7022,7 +7665,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-525",
@@ -7035,7 +7679,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-526",
@@ -7048,7 +7693,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-527",
@@ -7061,7 +7707,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-528",
@@ -7074,7 +7721,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-529",
@@ -7087,7 +7735,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-530",
@@ -7100,7 +7749,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-531",
@@ -7113,7 +7763,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-532",
@@ -7126,7 +7777,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-533",
@@ -7139,7 +7791,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-534",
@@ -7152,7 +7805,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-535",
@@ -7165,7 +7819,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-536",
@@ -7178,7 +7833,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-537",
@@ -7191,7 +7847,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-538",
@@ -7204,7 +7861,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-539",
@@ -7217,7 +7875,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-540",
@@ -7230,7 +7889,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-541",
@@ -7243,7 +7903,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-542",
@@ -7256,7 +7917,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "BIL-543",
@@ -7269,7 +7933,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-544",
@@ -7282,7 +7947,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-545",
@@ -7295,7 +7961,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-546",
@@ -7308,7 +7975,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-547",
@@ -7321,7 +7989,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-548",
@@ -7334,7 +8003,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-549",
@@ -7347,7 +8017,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-550",
@@ -7360,7 +8031,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-551",
@@ -7373,7 +8045,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "BIL-552",
@@ -7386,7 +8061,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-553",
@@ -7399,7 +8075,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-554",
@@ -7412,7 +8089,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-555",
@@ -7425,7 +8103,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-556",
@@ -7438,7 +8117,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-557",
@@ -7451,7 +8131,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-558",
@@ -7464,7 +8145,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-559",
@@ -7477,7 +8159,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "BIL-560",
@@ -7490,7 +8173,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -561",
@@ -7503,7 +8187,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -562",
@@ -7516,7 +8201,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -563",
@@ -7529,7 +8215,8 @@
    "started": "2026-06-05",
    "done": "2026-06-13",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -564",
@@ -7542,7 +8229,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "AI -565",
@@ -7555,7 +8245,8 @@
    "started": "2026-06-02",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -566",
@@ -7568,7 +8259,8 @@
    "started": "2026-06-01",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -567",
@@ -7581,7 +8273,8 @@
    "started": "2026-06-06",
    "done": "2026-06-18",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -568",
@@ -7594,7 +8287,8 @@
    "started": "2026-06-20",
    "done": "2026-07-02",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "AI -569",
@@ -7607,7 +8301,8 @@
    "started": "2026-06-15",
    "done": "2026-06-27",
    "release": "R1",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "AI -570",
@@ -7620,7 +8315,8 @@
    "started": "2026-06-15",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -571",
@@ -7633,7 +8329,8 @@
    "started": "2026-06-16",
    "done": "2026-06-27",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -572",
@@ -7646,7 +8343,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -573",
@@ -7659,7 +8357,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -574",
@@ -7672,7 +8371,8 @@
    "started": "2026-07-05",
    "done": "2026-07-14",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -575",
@@ -7685,7 +8385,10 @@
    "started": "2026-07-01",
    "done": "2026-07-10",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "AI -576",
@@ -7698,7 +8401,8 @@
    "started": "2026-07-02",
    "done": "2026-07-09",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -577",
@@ -7711,7 +8415,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -578",
@@ -7724,7 +8429,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -579",
@@ -7737,7 +8443,8 @@
    "started": "2026-07-03",
    "done": "2026-07-09",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -580",
@@ -7750,7 +8457,8 @@
    "started": "2026-07-04",
    "done": "2026-07-15",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -581",
@@ -7763,7 +8471,8 @@
    "started": "2026-07-05",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -582",
@@ -7776,7 +8485,8 @@
    "started": "2026-07-18",
    "done": "2026-07-29",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -583",
@@ -7789,7 +8499,8 @@
    "started": "2026-07-15",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -584",
@@ -7802,7 +8513,8 @@
    "started": "2026-07-14",
    "done": "2026-07-16",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -585",
@@ -7815,7 +8527,8 @@
    "started": "2026-07-15",
    "done": "2026-07-19",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -586",
@@ -7828,7 +8541,8 @@
    "started": "2026-08-02",
    "done": "2026-08-09",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -587",
@@ -7841,7 +8555,8 @@
    "started": "2026-08-01",
    "done": "2026-08-10",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -588",
@@ -7854,7 +8569,8 @@
    "started": "2026-07-30",
    "done": "2026-08-11",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -589",
@@ -7867,7 +8583,8 @@
    "started": "2026-07-29",
    "done": "2026-08-06",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -590",
@@ -7880,7 +8597,8 @@
    "started": "2026-07-31",
    "done": "2026-08-04",
    "release": "R3",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "AI -591",
@@ -7893,7 +8611,8 @@
    "started": "2026-07-29",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -592",
@@ -7906,7 +8625,8 @@
    "started": "2026-07-30",
    "done": "2026-08-01",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -593",
@@ -7919,7 +8639,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -594",
@@ -7932,7 +8653,8 @@
    "started": "2026-08-16",
    "done": "2026-08-21",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -595",
@@ -7945,7 +8667,8 @@
    "started": "2026-08-16",
    "done": "2026-08-28",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -596",
@@ -7958,7 +8681,8 @@
    "started": "2026-08-13",
    "done": "2026-08-20",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -597",
@@ -7971,7 +8695,8 @@
    "started": "2026-08-13",
    "done": "2026-08-25",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -598",
@@ -7984,7 +8709,8 @@
    "started": "2026-08-13",
    "done": "2026-08-16",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -599",
@@ -7997,7 +8723,8 @@
    "started": "2026-08-29",
    "done": "2026-09-03",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -600",
@@ -8010,7 +8737,8 @@
    "started": "2026-08-30",
    "done": "2026-09-01",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -601",
@@ -8023,7 +8751,8 @@
    "started": "2026-08-24",
    "done": "2026-09-04",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -602",
@@ -8036,7 +8765,8 @@
    "started": "2026-08-27",
    "done": "2026-08-28",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -603",
@@ -8049,7 +8779,8 @@
    "started": "2026-08-25",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -604",
@@ -8062,7 +8793,8 @@
    "started": "2026-08-29",
    "done": "2026-09-03",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -605",
@@ -8075,7 +8807,8 @@
    "started": "2026-08-30",
    "done": "2026-09-06",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -606",
@@ -8088,7 +8821,8 @@
    "started": "2026-08-24",
    "done": "2026-08-28",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -607",
@@ -8101,7 +8835,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -608",
@@ -8114,7 +8849,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -609",
@@ -8127,7 +8863,8 @@
    "started": "2026-09-13",
    "done": "2026-09-21",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -610",
@@ -8140,7 +8877,8 @@
    "started": "2026-09-12",
    "done": "2026-09-20",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -611",
@@ -8153,7 +8891,8 @@
    "started": "2026-09-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -612",
@@ -8166,7 +8905,8 @@
    "started": "2026-09-26",
    "done": "2026-10-07",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -613",
@@ -8179,7 +8919,8 @@
    "started": "2026-09-26",
    "done": "2026-09-30",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -614",
@@ -8192,7 +8933,8 @@
    "started": "2026-09-26",
    "done": "2026-10-01",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -615",
@@ -8205,7 +8947,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -616",
@@ -8218,7 +8961,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -617",
@@ -8231,7 +8975,8 @@
    "started": "2026-09-27",
    "done": "2026-10-01",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -618",
@@ -8244,7 +8989,8 @@
    "started": "2026-10-06",
    "done": "2026-10-17",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -619",
@@ -8257,7 +9003,10 @@
    "started": "2026-10-06",
    "done": "2026-10-13",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "AI -620",
@@ -8270,7 +9019,8 @@
    "started": "2026-10-06",
    "done": "2026-10-17",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -621",
@@ -8283,7 +9033,8 @@
    "started": "2026-10-11",
    "done": "2026-10-19",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -622",
@@ -8296,7 +9047,8 @@
    "started": "2026-10-07",
    "done": "2026-10-17",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -623",
@@ -8309,7 +9061,8 @@
    "started": "2026-10-11",
    "done": "2026-10-15",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -624",
@@ -8322,7 +9075,10 @@
    "started": "2026-10-06",
    "done": "2026-10-17",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "AI -625",
@@ -8335,7 +9091,8 @@
    "started": "2026-10-10",
    "done": "2026-10-16",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -626",
@@ -8348,7 +9105,8 @@
    "started": "2026-10-19",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -627",
@@ -8361,7 +9119,8 @@
    "started": "2026-10-23",
    "done": "2026-10-25",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -628",
@@ -8374,7 +9133,8 @@
    "started": "2026-10-24",
    "done": "2026-11-05",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -629",
@@ -8387,7 +9147,8 @@
    "started": "2026-10-25",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -630",
@@ -8400,7 +9161,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -631",
@@ -8413,7 +9175,8 @@
    "started": "2026-10-20",
    "done": "2026-10-30",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -632",
@@ -8426,7 +9189,10 @@
    "started": "2026-10-20",
    "done": "2026-10-23",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "AI -633",
@@ -8439,7 +9205,8 @@
    "started": "2026-11-02",
    "done": "2026-11-10",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -634",
@@ -8452,7 +9219,8 @@
    "started": "2026-11-03",
    "done": "2026-11-06",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -635",
@@ -8465,7 +9233,8 @@
    "started": "2026-11-02",
    "done": "2026-11-07",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -636",
@@ -8478,7 +9247,8 @@
    "started": "2026-11-08",
    "done": "2026-11-17",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -637",
@@ -8491,7 +9261,8 @@
    "started": "2026-11-02",
    "done": "2026-11-03",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -638",
@@ -8504,7 +9275,8 @@
    "started": "2026-11-08",
    "done": "2026-11-16",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -639",
@@ -8517,7 +9289,8 @@
    "started": "2026-11-08",
    "done": "2026-11-12",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -640",
@@ -8530,7 +9303,8 @@
    "started": "2026-11-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -641",
@@ -8543,7 +9317,8 @@
    "started": "2026-11-20",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -642",
@@ -8556,7 +9331,8 @@
    "started": "2026-11-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -643",
@@ -8569,7 +9345,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -644",
@@ -8582,7 +9359,8 @@
    "started": "2026-11-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -645",
@@ -8595,7 +9373,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -646",
@@ -8608,7 +9387,8 @@
    "started": "2026-11-22",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -647",
@@ -8621,7 +9401,8 @@
    "started": "2026-11-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -648",
@@ -8634,7 +9415,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -649",
@@ -8647,7 +9429,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -650",
@@ -8660,7 +9443,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -651",
@@ -8673,7 +9457,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -652",
@@ -8686,7 +9471,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -653",
@@ -8699,7 +9485,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -654",
@@ -8712,7 +9499,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -655",
@@ -8725,7 +9513,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -656",
@@ -8738,7 +9527,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -657",
@@ -8751,7 +9541,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -658",
@@ -8764,7 +9555,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -659",
@@ -8777,7 +9569,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -660",
@@ -8790,7 +9583,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -661",
@@ -8803,7 +9597,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -662",
@@ -8816,7 +9611,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -663",
@@ -8829,7 +9625,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -664",
@@ -8842,7 +9639,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -665",
@@ -8855,7 +9653,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -666",
@@ -8868,7 +9667,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -667",
@@ -8881,7 +9681,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -668",
@@ -8894,7 +9695,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -669",
@@ -8907,7 +9709,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -670",
@@ -8920,7 +9723,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -671",
@@ -8933,7 +9737,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -672",
@@ -8946,7 +9751,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -673",
@@ -8959,7 +9765,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "AI -674",
@@ -8972,7 +9781,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -675",
@@ -8985,7 +9795,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "AI -676",
@@ -8998,7 +9811,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "no estimate"
+   ]
   },
   {
    "key": "AI -677",
@@ -9011,7 +9827,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -678",
@@ -9024,7 +9841,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -679",
@@ -9037,7 +9855,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -680",
@@ -9050,7 +9869,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "AI -681",
@@ -9063,7 +9883,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-682",
@@ -9076,7 +9897,8 @@
    "started": "2026-06-01",
    "done": "2026-06-04",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-683",
@@ -9089,7 +9911,8 @@
    "started": "2026-06-04",
    "done": "2026-06-10",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-684",
@@ -9102,7 +9925,8 @@
    "started": "2026-06-04",
    "done": "2026-06-11",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-685",
@@ -9115,7 +9939,8 @@
    "started": "2026-06-04",
    "done": "2026-06-09",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-686",
@@ -9128,7 +9953,8 @@
    "started": "2026-06-04",
    "done": "2026-06-15",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-687",
@@ -9141,7 +9967,8 @@
    "started": "2026-06-05",
    "done": "2026-06-13",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-688",
@@ -9154,7 +9981,8 @@
    "started": "2026-06-18",
    "done": "2026-06-27",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-689",
@@ -9167,7 +9995,8 @@
    "started": "2026-06-15",
    "done": "2026-06-16",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-690",
@@ -9180,7 +10009,8 @@
    "started": "2026-06-17",
    "done": "2026-06-22",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-691",
@@ -9193,7 +10023,8 @@
    "started": "2026-06-20",
    "done": "2026-06-27",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-692",
@@ -9206,7 +10037,8 @@
    "started": "2026-06-20",
    "done": "2026-07-01",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-693",
@@ -9219,7 +10051,8 @@
    "started": "2026-06-18",
    "done": "2026-06-24",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-694",
@@ -9232,7 +10065,8 @@
    "started": "2026-06-17",
    "done": "2026-06-28",
    "release": "R1",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-695",
@@ -9245,7 +10079,8 @@
    "started": "2026-06-30",
    "done": "2026-07-10",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-696",
@@ -9258,7 +10093,8 @@
    "started": "2026-07-05",
    "done": "2026-07-09",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-697",
@@ -9271,7 +10107,8 @@
    "started": "2026-07-01",
    "done": "2026-07-04",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-698",
@@ -9284,7 +10121,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "DAT-699",
@@ -9297,7 +10137,8 @@
    "started": "2026-06-30",
    "done": "2026-07-05",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-700",
@@ -9310,7 +10151,8 @@
    "started": "2026-07-17",
    "done": "2026-07-19",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-701",
@@ -9323,7 +10165,8 @@
    "started": "2026-07-19",
    "done": "2026-07-22",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-702",
@@ -9336,7 +10179,8 @@
    "started": "2026-07-16",
    "done": "2026-07-18",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-703",
@@ -9349,7 +10193,8 @@
    "started": "2026-07-14",
    "done": "2026-07-23",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-704",
@@ -9362,7 +10207,8 @@
    "started": "2026-07-13",
    "done": "2026-07-22",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-705",
@@ -9375,7 +10221,8 @@
    "started": "2026-07-16",
    "done": "2026-07-25",
    "release": "R2",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-706",
@@ -9388,7 +10235,8 @@
    "started": "2026-07-29",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-707",
@@ -9401,7 +10249,8 @@
    "started": "2026-08-01",
    "done": "2026-08-13",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-708",
@@ -9414,7 +10263,8 @@
    "started": "2026-07-29",
    "done": "2026-08-02",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-709",
@@ -9427,7 +10277,8 @@
    "started": "2026-08-02",
    "done": "2026-08-14",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-710",
@@ -9440,7 +10291,8 @@
    "started": "2026-08-02",
    "done": "2026-08-07",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-711",
@@ -9453,7 +10305,8 @@
    "started": "2026-07-28",
    "done": "2026-08-04",
    "release": "R3",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "DAT-712",
@@ -9466,7 +10319,8 @@
    "started": "2026-08-15",
    "done": "2026-08-18",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-713",
@@ -9479,7 +10333,8 @@
    "started": "2026-08-11",
    "done": "2026-08-23",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-714",
@@ -9492,7 +10347,8 @@
    "started": "2026-08-16",
    "done": "2026-08-19",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-715",
@@ -9505,7 +10361,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-716",
@@ -9518,7 +10375,8 @@
    "started": "2026-08-12",
    "done": "2026-08-21",
    "release": "R3",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-717",
@@ -9531,7 +10389,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-718",
@@ -9544,7 +10403,8 @@
    "started": "2026-08-30",
    "done": "2026-09-06",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-719",
@@ -9557,7 +10417,8 @@
    "started": "2026-08-30",
    "done": "2026-09-01",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-720",
@@ -9570,7 +10431,8 @@
    "started": "2026-08-28",
    "done": "2026-09-05",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-721",
@@ -9583,7 +10445,8 @@
    "started": "2026-08-26",
    "done": "2026-09-02",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-722",
@@ -9596,7 +10459,8 @@
    "started": "2026-08-28",
    "done": "2026-09-08",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-723",
@@ -9609,7 +10473,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-724",
@@ -9622,7 +10487,8 @@
    "started": "2026-09-10",
    "done": "2026-09-20",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-725",
@@ -9635,7 +10501,8 @@
    "started": "2026-09-08",
    "done": "2026-09-12",
    "release": "R4",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "DAT-726",
@@ -9648,7 +10515,8 @@
    "started": "2026-09-08",
    "done": "2026-09-09",
    "release": "R4",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "DAT-727",
@@ -9661,7 +10529,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-728",
@@ -9674,7 +10543,8 @@
    "started": "2026-09-13",
    "done": "2026-09-15",
    "release": "R4",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-729",
@@ -9687,7 +10557,8 @@
    "started": "2026-09-21",
    "done": "2026-09-30",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-730",
@@ -9700,7 +10571,8 @@
    "started": "2026-09-25",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-731",
@@ -9713,7 +10585,8 @@
    "started": "2026-09-25",
    "done": "2026-09-30",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-732",
@@ -9726,7 +10599,8 @@
    "started": "2026-09-27",
    "done": "2026-10-06",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-733",
@@ -9739,7 +10613,8 @@
    "started": "2026-09-25",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-734",
@@ -9752,7 +10627,8 @@
    "started": "2026-09-27",
    "done": "2026-09-29",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-735",
@@ -9765,7 +10641,8 @@
    "started": "2026-10-07",
    "done": "2026-10-11",
    "release": "R5",
-   "escaped_defect": true
+   "escaped_defect": true,
+   "source_gaps": []
   },
   {
    "key": "DAT-736",
@@ -9778,7 +10655,8 @@
    "started": "2026-10-08",
    "done": "2026-10-18",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-737",
@@ -9791,7 +10669,8 @@
    "started": "2026-10-05",
    "done": "2026-10-16",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-738",
@@ -9804,7 +10683,8 @@
    "started": "2026-10-07",
    "done": "2026-10-15",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-739",
@@ -9817,7 +10697,8 @@
    "started": "2026-10-05",
    "done": "2026-10-08",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-740",
@@ -9830,7 +10711,10 @@
    "started": "2026-10-11",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "epic link missing"
+   ]
   },
   {
    "key": "DAT-741",
@@ -9843,7 +10727,8 @@
    "started": "2026-10-07",
    "done": "2026-10-11",
    "release": "R5",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-742",
@@ -9856,7 +10741,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-743",
@@ -9869,7 +10755,8 @@
    "started": "2026-10-21",
    "done": "2026-10-23",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-744",
@@ -9882,7 +10769,8 @@
    "started": "2026-10-24",
    "done": "2026-11-04",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-745",
@@ -9895,7 +10783,8 @@
    "started": "2026-10-24",
    "done": "2026-10-26",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-746",
@@ -9908,7 +10797,8 @@
    "started": "2026-10-20",
    "done": "2026-10-30",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-747",
@@ -9921,7 +10811,8 @@
    "started": "2026-10-21",
    "done": "2026-10-22",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-748",
@@ -9934,7 +10825,8 @@
    "started": "2026-10-24",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-749",
@@ -9947,7 +10839,8 @@
    "started": "2026-10-19",
    "done": "2026-10-31",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-750",
@@ -9960,7 +10853,8 @@
    "started": "2026-10-24",
    "done": "2026-11-01",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-751",
@@ -9973,7 +10867,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-752",
@@ -9986,7 +10881,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-753",
@@ -9999,7 +10895,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "DAT-754",
@@ -10012,7 +10911,8 @@
    "started": "2026-11-08",
    "done": "2026-11-12",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-755",
@@ -10025,7 +10925,8 @@
    "started": "2026-11-03",
    "done": "2026-11-11",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-756",
@@ -10038,7 +10939,8 @@
    "started": "2026-11-06",
    "done": "2026-11-16",
    "release": "R6",
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-757",
@@ -10051,7 +10953,8 @@
    "started": "2026-11-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-758",
@@ -10064,7 +10967,8 @@
    "started": "2026-11-21",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-759",
@@ -10077,7 +10981,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-760",
@@ -10090,7 +10995,8 @@
    "started": "2026-11-17",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-761",
@@ -10103,7 +11009,8 @@
    "started": "2026-11-19",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-762",
@@ -10116,7 +11023,8 @@
    "started": "2026-11-22",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-763",
@@ -10129,7 +11037,8 @@
    "started": "2026-11-16",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-764",
@@ -10142,7 +11051,8 @@
    "started": "2026-11-19",
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-765",
@@ -10155,7 +11065,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-766",
@@ -10168,7 +11079,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-767",
@@ -10181,7 +11093,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-768",
@@ -10194,7 +11107,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-769",
@@ -10207,7 +11121,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-770",
@@ -10220,7 +11135,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-771",
@@ -10233,7 +11149,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-772",
@@ -10246,7 +11163,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-773",
@@ -10259,7 +11177,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "work stream label missing"
+   ]
   },
   {
    "key": "DAT-774",
@@ -10272,7 +11193,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-775",
@@ -10285,7 +11207,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-776",
@@ -10298,7 +11221,10 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": [
+    "resolved without a start date"
+   ]
   },
   {
    "key": "DAT-777",
@@ -10311,7 +11237,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-778",
@@ -10324,7 +11251,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-779",
@@ -10337,7 +11265,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-780",
@@ -10350,7 +11279,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-781",
@@ -10363,7 +11293,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-782",
@@ -10376,7 +11307,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-783",
@@ -10389,7 +11321,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-784",
@@ -10402,7 +11335,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-785",
@@ -10415,7 +11349,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-786",
@@ -10428,7 +11363,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-787",
@@ -10441,7 +11377,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-788",
@@ -10454,7 +11391,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-789",
@@ -10467,7 +11405,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-790",
@@ -10480,7 +11419,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-791",
@@ -10493,7 +11433,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-792",
@@ -10506,7 +11447,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-793",
@@ -10519,7 +11461,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-794",
@@ -10532,7 +11475,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-795",
@@ -10545,7 +11489,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-796",
@@ -10558,7 +11503,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-797",
@@ -10571,7 +11517,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-798",
@@ -10584,7 +11531,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-799",
@@ -10597,7 +11545,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-800",
@@ -10610,7 +11559,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   },
   {
    "key": "DAT-801",
@@ -10623,7 +11573,8 @@
    "started": null,
    "done": null,
    "release": null,
-   "escaped_defect": false
+   "escaped_defect": false,
+   "source_gaps": []
   }
  ],
  "risks": [

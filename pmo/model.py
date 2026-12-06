@@ -35,6 +35,7 @@ class Team:
     skill: str
     people: int
     points_per_person_sprint: float
+    skills: dict = field(default_factory=dict)   # people by skill, e.g. {"backend": 4, "qa": 1}
 
 
 @dataclass
@@ -50,6 +51,7 @@ class Item:                 # a unit of delivered work, as exported from Jira
     done: Optional[date]
     release: Optional[str]
     escaped_defect: bool = False
+    source_gaps: list = field(default_factory=list)   # fields missing or inconsistent in the source system
 
 
 @dataclass

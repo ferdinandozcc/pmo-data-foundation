@@ -77,6 +77,18 @@ def build(seed: int = 7) -> Portfolio:
                 p.items.append(Item(f"{t.name[:3].upper()}-{k}", t.id, init, ws, pts, sp.number, created,
                                     started, done, f"R{(sp.number + 1) // 2}" if done else None,
                                     escaped_defect=bool(done) and rnd.random() < 0.06))
+    # skill mix per team (people by skill); used by the skill dimension of the capacity model
+    mix = {"T1": {"backend": 4, "frontend": 1, "qa": 2}, "T2": {"backend": 3, "frontend": 1, "qa": 1, "data": 1},
+           "T3": {"backend": 4, "qa": 1}, "T4": {"ml": 3, "backend": 1, "data": 1}, "T5": {"data": 3, "backend": 1}}
+    for t in p.teams:
+        t.skills = mix[t.id]
+    # source data quality: a separate seed so the delivery data above is unchanged
+    q = random.Random(seed + 100)
+    gap_rate = {"T1": 0.04, "T2": 0.12, "T3": 0.18, "T4": 0.08, "T5": 0.05}
+    for it in p.items:
+        if q.random() < gap_rate[it.team_id]:
+            it.source_gaps.append(q.choice(["work stream label missing", "no estimate", "epic link missing",
+                                            "resolved without a start date"]))
     p.risks = [
         Risk("R1", "dependency", "I3", "EM AI", "Document intake needs the lakehouse ingestion API from Data Platform",
              3, 5, date(2026, 9, 14), depends_on="I4"),

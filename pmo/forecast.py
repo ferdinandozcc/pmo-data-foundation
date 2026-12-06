@@ -22,7 +22,9 @@ def _team_throughput(p: Portfolio, team_id: str, initiative_id: str, sprints_bac
     return [h for h in hist if h > 0] or [1]
 
 
-def forecast(p: Portfolio, seed: int = 11):
+def forecast(p: Portfolio, seed: int = 11, throughput_factor: dict = None):
+    """throughput_factor: optional {team_id: multiplier} for trade-off scenarios (1.0 = as today)."""
+    throughput_factor = throughput_factor or {}
     rnd = random.Random(seed)
     cur = current_sprint(p)
     sprint_end = {s.number: s.end for s in p.sprints}
@@ -34,6 +36,8 @@ def forecast(p: Portfolio, seed: int = 11):
             continue
         team_id = remaining[0].team_id
         hist = _team_throughput(p, team_id, ini.id)
+        fct = throughput_factor.get(ini.id, throughput_factor.get(team_id, 1.0))
+        hist = [h * fct for h in hist]
         sprints_needed = []
         for _ in range(TRIALS):
             left, n = len(remaining), 0

@@ -1,7 +1,7 @@
 """Builds a single self-contained HTML dashboard from the steering facts. No external calls."""
 import html
 from datetime import date
-from . import plan
+from . import plan, dashboard_ext as dx
 
 STREAM_COLORS = {"strategic": "#2f5fd0", "support": "#7aa2f7", "tech_debt": "#e0a33a",
                  "training": "#59b38a", "unplanned": "#d65f5f"}
@@ -22,7 +22,7 @@ def _bar(pct, color="#2f5fd0", maxv=100, mark=None):
     return f'<div class="bar"><span style="width:{w:.1f}%;background:{color}"></span>{m}</div>'
 
 
-def render(pack, target_split):
+def render(pack, target_split, ext=None):
     f, chk = pack["facts"], pack["check"]
     fl, q, pr = f["flow"], f["quality"], f["predictability"]
     tiles = "".join([
@@ -83,7 +83,7 @@ def render(pack, target_split):
     d90 = "".join(
         f"<div class='card phase'><div class='lab'>{_e(x['window'])}</div><div class='ph'>{_e(x['goal'])}</div><ul>"
         + "".join(f"<li>{_e(d)}</li>" for d in x["deliverables"])
-        + f"</ul><div class='sub'><b>Starting point:</b> {_e(x['starting_point'])}</div></div>" for x in plan.first_90_days(f))
+        + f"</ul><div class='sub'><b>Agreed with:</b> {_e(x['with'])}</div><div class='sub'><b>Starting point:</b> {_e(x['starting_point'])}</div></div>" for x in plan.first_120_days(f))
     m12 = "".join(f"<tr><td><b>{_e(x['outcome'])}</b></td><td>{_e(x['measure'])}</td><td>{_e(x['baseline'])}</td><td>{_e(x['target'])}</td></tr>"
                   for x in plan.first_12_months(f))
     def _vchip(v):
@@ -125,11 +125,11 @@ nav.tabs{{display:flex;gap:6px;margin:16px 0 4px;flex-wrap:wrap}} nav.tabs a{{pa
 section{{display:none}} section.on{{display:block}}
 .lead{{color:#3b4458;max-width:820px}} .phases{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}} @media(max-width:800px){{.phases{{grid-template-columns:1fr}}}} .ph{{font-size:16px;font-weight:700;margin:2px 0 6px}} .phase ul{{margin:0 0 8px;padding-left:18px}} .phase li{{margin-bottom:4px;font-size:13px}}
 pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:#fff;border:1px solid #e3e6ee;border-radius:10px;padding:14px;margin:0}}
-</style></head><body><div class="wrap">
+{dx.EXT_CSS}</style></head><body><div class="wrap">
 <h1>Portfolio dashboard</h1>
 <div class="meta">As of {_e(f['as_of'])} · sprint {_e(f['sprint'])} · built automatically from the portfolio data model</div>
 <div class="banner">Synthetic data for a fictional core-insurance-platform vendor. Every number below is computed from the data model; nothing is typed by hand.</div>
-<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="ai">AI in the PMO</a><a data-t="plan">First 90 days and 12 months</a></nav>
+<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="ai">AI in the PMO</a><a data-t="plan">First 120 days and 12 months</a></nav>
 <section id="portfolio">
 <div class="tiles">{tiles}</div>
 <h2>Delivery forecast (Monte Carlo, 5,000 runs on each team's own throughput)</h2>
@@ -154,6 +154,9 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <pre>{_e(pack['narrative'])}</pre>
 <div class="note" style="margin-top:6px">{_e(pack['review'])}</div>
 </section>
+<section id="operating">{dx.operating_tab(f, ext)}</section>
+<section id="planning">{dx.planning_tab(f, ext)}</section>
+<section id="risk">{dx.risk_tab(f, ext)}</section>
 <section id="ai">
 <h2>AI in the PMO: identify, pilot, measure, scale</h2>
 <p class="lead">Each use case is scored, gets a baseline before anything is built, and runs a two-week pilot with human review. It scales only if it clears a threshold agreed up front. Thresholds below are set in advance; no outcome is recorded until a pilot has run.</p>
@@ -166,9 +169,9 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 
 </section>
 <section id="plan">
-<h2>First 90 days</h2>
-<p class="lead">A lean PMO built in three steps, each starting from something that already works in this repo.</p>
-<div class="phases">{d90}</div>
+<h2>First 120 days: 30, 60, 90, 120</h2>
+<p class="lead">A lean PMO built in four steps. Listen first, then one source of truth, then AI with control, then the first quarterly planning cycle run on measured capacity. Each step starts from something that already works in this repo.</p>
+<div class="phases4">{d90}</div>
 <h2>First 12 months: outcomes against the baseline</h2>
 <table><tr><th>Outcome</th><th>Measure</th><th>Baseline</th><th>Target</th></tr>{m12}</table>
 <div class="sub" style="margin-top:6px">Baselines are computed from the sample data on the Portfolio tab; in a real rollout they come from the first 30 days.</div>
@@ -179,6 +182,6 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 function go(id){{s.forEach(function(x){{x.classList.toggle('on',x.id===id)}});t.forEach(function(a){{a.classList.toggle('on',a.dataset.t===id)}});}}
 t.forEach(function(a){{a.onclick=function(){{location.hash=a.dataset.t;go(a.dataset.t)}}}});
 window.addEventListener('hashchange',function(){{go(location.hash.slice(1)||'portfolio')}});
-go(['portfolio','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
+go(['portfolio','operating','planning','risk','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
 </script>
 </body></html>"""

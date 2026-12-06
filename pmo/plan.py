@@ -29,13 +29,13 @@ AI_USE_CASES = [
      "baseline": "Days between a slip starting and it reaching the forum",
      "threshold": "Flags at least 2 sprints earlier, with no more than 1 false alarm in 4",
      "control": "Alerts go to the owner first, not straight to leadership",
-     "stage": "Next pilot"},
-    {"name": "RAID log updates from meeting notes", "kind": "Generative AI",
+     "stage": "Built (rules version)"},
+    {"name": "RAID log drafts from delivery signals", "kind": "Generative AI",
      "value": 3, "feasibility": 4, "risk": 3, "data": 3,
-     "baseline": "Actions and risks missing from the RAID log after reviews",
+     "baseline": "Risks that reach the forum before they are in the RAID log",
      "threshold": "Fewer than 1 missed item per review, owner confirms each draft",
      "control": "Drafts only; nothing enters the log without its owner",
-     "stage": "Later"},
+     "stage": "Built (drafts from delivery data)"},
 ]
 
 
@@ -48,25 +48,42 @@ def ai_roadmap():
     return sorted(({**u, "score": score(u)} for u in AI_USE_CASES), key=lambda u: -u["score"])
 
 
-def first_90_days(f):
-    """Each step names its deliverable and what already exists in this repo to start from."""
+def first_120_days(f):
+    """30-60-90-120: each step names its deliverable, who it is agreed with, and what already exists here."""
     return [
-        {"window": "Days 1 to 30", "goal": "Baseline",
-         "deliverables": ["Map tools, data sources, cadences and capacity by team and work stream",
-                          "Measure today's planned vs delivered, cycle time and work-stream split",
-                          "Agree the target PMO operating model with Product and Engineering leadership"],
-         "starting_point": "Data model and metric definitions in this repo, to adapt to the real sources"},
-        {"window": "Days 31 to 60", "goal": "First automated dashboard",
-         "deliverables": ["One dashboard on a few agreed KPIs, fed straight from Jira, Git and CI/CD",
-                          "Retire at least one manual reporting cycle",
-                          "Draft intake, prioritisation and capacity processes"],
-         "starting_point": "The dashboard in this repo, rebuilt on every push"},
-        {"window": "Days 61 to 90", "goal": "First AI pilot under way",
-         "deliverables": ["Pick the first AI use cases with the scoring on the AI tab",
-                          "Run a two-week pilot on generated status summaries, with human review",
-                          "Decide scale, fix or stop against the threshold agreed up front"],
-         "starting_point": "The grounded steering pack and its build check"},
+        {"window": "Days 1 to 30", "goal": "Listen and baseline",
+         "deliverables": ["One-to-ones with the CPTO, the Director of Product & Strategy, the Director of Engineering and every EM",
+                          "Map tools, sources and the playbook's cadences; measure predictability, flow and the work-stream split",
+                          "Data quality per team, published to the EMs before anything reaches leadership",
+                          "Agree decision rights and the PMO operating model with Product and Engineering"],
+         "with": "Director, Product & Strategy and Director of Engineering",
+         "starting_point": "Data model, data dictionary and decision-rights matrix in this repo"},
+        {"window": "Days 31 to 60", "goal": "One source of truth",
+         "deliverables": ["First automated dashboard fed from Jira, Git and CI/CD, retiring one manual report",
+                          "Intake, prioritisation and stage gates drafted with Product Owners",
+                          "Capacity model by team and work stream agreed with the EMs",
+                          "Portfolio review starts every sprint, decisions logged to closure"],
+         "with": "EMs and Product Owners",
+         "starting_point": "Portfolio tab and the operating model"},
+        {"window": "Days 61 to 90", "goal": "AI with control",
+         "deliverables": ["First AI pilot: steering pack and status summaries, two weeks, human review",
+                          "Early-warning rules switched on, alerts to owners first",
+                          "Release plan with dependency sequencing for the next core platform release",
+                          "Scale, fix or stop against the threshold agreed up front"],
+         "with": "Director of Engineering, Information Security",
+         "starting_point": "AI tab, early warning and release plan"},
+        {"window": "Days 91 to 120", "goal": "First planning cycle on the new foundation",
+         "deliverables": ["Quarterly planning run on measured capacity: objectives and OKRs into a capacity-aligned roadmap",
+                          "Trade-off scenarios taken to the forum; EMs assign people",
+                          "Skill dimension added to the capacity model with the EMs",
+                          "12-month targets proposed against the baseline; data and AI literacy playbook for teams"],
+         "with": "CPTO decides; Director, Product & Strategy owns",
+         "starting_point": "Planning and capacity tab: OKR roadmap, scenarios, skills"},
     ]
+
+
+def first_90_days(f):   # kept for backwards compatibility
+    return first_120_days(f)[:3]
 
 
 def first_12_months(f):
