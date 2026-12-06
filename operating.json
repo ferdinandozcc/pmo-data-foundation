@@ -1,0 +1,445 @@
+{
+ "okr": [
+  {
+   "objective": "Faster time to market for insurers",
+   "key_result": "Cut product configuration time by 50%",
+   "initiatives": [
+    {
+     "initiative": "Pricing rules engine upgrade",
+     "investment": "grow",
+     "target_quarter": "Q1 2027",
+     "p85_quarter": "Q1 2027",
+     "status": "at risk",
+     "on_time_pct": 56
+    },
+    {
+     "initiative": "Claims straight-through processing",
+     "investment": "grow",
+     "target_quarter": "Q1 2027",
+     "p85_quarter": "Q1 2027",
+     "status": "on track",
+     "on_time_pct": 93
+    }
+   ],
+   "confidence": "medium"
+  },
+  {
+   "objective": "Trusted AI inside the core platform",
+   "key_result": "3 AI capabilities live with human-in-the-loop",
+   "initiatives": [
+    {
+     "initiative": "Document intake automation for underwriting",
+     "investment": "transform",
+     "target_quarter": "Q1 2027",
+     "p85_quarter": "Q1 2027",
+     "status": "off track",
+     "on_time_pct": 23
+    },
+    {
+     "initiative": "Portfolio data platform (lakehouse)",
+     "investment": "transform",
+     "target_quarter": "Q1 2027",
+     "p85_quarter": "Q1 2027",
+     "status": "on track",
+     "on_time_pct": 80
+    }
+   ],
+   "confidence": "low"
+  },
+  {
+   "objective": "Predictable, high-quality releases",
+   "key_result": "90% of release scope delivered as planned",
+   "initiatives": [
+    {
+     "initiative": "Billing performance and scale",
+     "investment": "run",
+     "target_quarter": "Q1 2027",
+     "p85_quarter": "Q2 2027",
+     "status": "off track",
+     "on_time_pct": 0
+    },
+    {
+     "initiative": "Release automation and test coverage",
+     "investment": "run",
+     "target_quarter": "Q1 2027",
+     "p85_quarter": "Q1 2027",
+     "status": "on track",
+     "on_time_pct": 100
+    }
+   ],
+   "confidence": "low"
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "A. Hold support to the agreed 15% in Claims and Billing",
+   "change": "Support above 15% goes to a shared rota; the freed capacity returns to strategic work",
+   "cost": "Slower response on non-urgent support tickets; SLAs on urgent tickets unchanged",
+   "effects": [
+    {
+     "initiative": "Claims straight-through processing",
+     "before": 93,
+     "after": 100,
+     "delta": 7
+    }
+   ],
+   "factors": {
+    "T2": 1.5,
+    "T3": 1.24
+   }
+  },
+  {
+   "name": "B. Defer release automation (I6) one quarter",
+   "change": "Billing puts I6 capacity on Billing performance (I5)",
+   "cost": "Release automation moves to the next quarter; manual release effort stays for 3 more months",
+   "effects": [
+    {
+     "initiative": "Billing performance and scale",
+     "before": 0,
+     "after": 58,
+     "delta": 58
+    },
+    {
+     "initiative": "Release automation and test coverage",
+     "before": 100,
+     "after": 0,
+     "delta": -100
+    }
+   ],
+   "factors": {
+    "I5": 1.77,
+    "I6": 0.0001
+   }
+  },
+  {
+   "name": "C. Lend one data engineer from Data Platform to AI Platform",
+   "change": "Data Platform loses a quarter of its capacity; AI Platform gains a fifth",
+   "cost": "The lakehouse (I4) slows, and document intake (I3) depends on it",
+   "effects": [
+    {
+     "initiative": "Document intake automation for underwriting",
+     "before": 23,
+     "after": 83,
+     "delta": 60
+    },
+    {
+     "initiative": "Portfolio data platform (lakehouse)",
+     "before": 80,
+     "after": 16,
+     "delta": -64
+    }
+   ],
+   "factors": {
+    "T5": 0.75,
+    "T4": 1.2
+   }
+  }
+ ],
+ "skills": [
+  {
+   "skill": "data",
+   "demand_pts": 190,
+   "capacity_pts": 135,
+   "load_pct": 140.7
+  },
+  {
+   "skill": "qa",
+   "demand_pts": 158,
+   "capacity_pts": 120,
+   "load_pct": 131.6
+  },
+  {
+   "skill": "backend",
+   "demand_pts": 465,
+   "capacity_pts": 381,
+   "load_pct": 122.1
+  },
+  {
+   "skill": "frontend",
+   "demand_pts": 67,
+   "capacity_pts": 60,
+   "load_pct": 110.9
+  },
+  {
+   "skill": "ml",
+   "demand_pts": 66,
+   "capacity_pts": 72,
+   "load_pct": 91.9
+  }
+ ],
+ "releases": {
+  "releases": [
+   {
+    "name": "2027.1",
+    "code_freeze": "2027-02-12"
+   },
+   {
+    "name": "2027.2",
+    "code_freeze": "2027-03-12"
+   },
+   {
+    "name": "2027.3",
+    "code_freeze": "2027-04-09"
+   },
+   {
+    "name": "2027.4",
+    "code_freeze": "2027-05-07"
+   }
+  ],
+  "rows": [
+   {
+    "initiative": "Pricing rules engine upgrade",
+    "planned_release": "2027.3",
+    "likely_release": "2027.3",
+    "slips": false,
+    "sequencing": "",
+    "tell": "No change to communicate"
+   },
+   {
+    "initiative": "Claims straight-through processing",
+    "planned_release": "2027.3",
+    "likely_release": "2027.3",
+    "slips": false,
+    "sequencing": "",
+    "tell": "No change to communicate"
+   },
+   {
+    "initiative": "Document intake automation for underwriting",
+    "planned_release": "2027.2",
+    "likely_release": "2027.2",
+    "slips": false,
+    "sequencing": "Needs Portfolio data platform (lakehouse) first; it lands 2027-03-07 at P85, after this one needs it",
+    "tell": "No change to communicate"
+   },
+   {
+    "initiative": "Portfolio data platform (lakehouse)",
+    "planned_release": "2027.2",
+    "likely_release": "2027.2",
+    "slips": false,
+    "sequencing": "",
+    "tell": "No change to communicate"
+   },
+   {
+    "initiative": "Billing performance and scale",
+    "planned_release": "2027.1",
+    "likely_release": "2027.4",
+    "slips": true,
+    "sequencing": "",
+    "tell": "Customer success and implementation partners, the same week"
+   },
+   {
+    "initiative": "Release automation and test coverage",
+    "planned_release": "2027.3",
+    "likely_release": "2027.1",
+    "slips": false,
+    "sequencing": "",
+    "tell": "Option: pull into the earlier release"
+   }
+  ]
+ },
+ "data_quality": [
+  {
+   "team": "Policy",
+   "items": 167,
+   "complete_pct": 97.6,
+   "top_gap": "resolved without a start date",
+   "status": "ready"
+  },
+  {
+   "team": "Claims",
+   "items": 149,
+   "complete_pct": 88.6,
+   "top_gap": "no estimate",
+   "status": "watch"
+  },
+  {
+   "team": "Billing",
+   "items": 108,
+   "complete_pct": 84.3,
+   "top_gap": "epic link missing",
+   "status": "fix before reporting"
+  },
+  {
+   "team": "AI Platform",
+   "items": 91,
+   "complete_pct": 94.5,
+   "top_gap": "no estimate",
+   "status": "ready"
+  },
+  {
+   "team": "Data Platform",
+   "items": 89,
+   "complete_pct": 96.6,
+   "top_gap": "work stream label missing",
+   "status": "ready"
+  }
+ ],
+ "warnings": [
+  {
+   "initiative": "I3",
+   "name": "Document intake automation for underwriting",
+   "owner": "PM AI",
+   "signals": [
+    "Forecast: 23% chance of the target date 2027-02-19",
+    "Ageing work: 9 items in progress for more than 14 days",
+    "Dependency: Portfolio data platform (lakehouse) lands 2027-03-07 at P85, after this needs it (2027-02-21)"
+   ],
+   "weight": 6,
+   "level": "red",
+   "route": "Owner today; forum at next review if not resolved"
+  },
+  {
+   "initiative": "I5",
+   "name": "Billing performance and scale",
+   "owner": "PM Billing",
+   "signals": [
+    "Forecast: 0% chance of the target date 2027-02-05"
+   ],
+   "weight": 3,
+   "level": "red",
+   "route": "Owner today; forum at next review if not resolved"
+  },
+  {
+   "initiative": "I1",
+   "name": "Pricing rules engine upgrade",
+   "owner": "PM Policy",
+   "signals": [
+    "Forecast: 56% chance of the target date 2027-03-19",
+    "Ageing work: 5 items in progress for more than 14 days"
+   ],
+   "weight": 2,
+   "level": "amber",
+   "route": "Owner today; forum at next review if not resolved"
+  },
+  {
+   "initiative": "I2",
+   "name": "Claims straight-through processing",
+   "owner": "PM Claims",
+   "signals": [
+    "Ageing work: 4 items in progress for more than 14 days"
+   ],
+   "weight": 1,
+   "level": "watch",
+   "route": "No action"
+  },
+  {
+   "initiative": "I6",
+   "name": "Release automation and test coverage",
+   "owner": "EM Platform",
+   "signals": [
+    "Throughput falling: 3 items done in the last 3 sprints vs 8 in the 3 before"
+   ],
+   "weight": 1,
+   "level": "watch",
+   "route": "No action"
+  },
+  {
+   "initiative": "I4",
+   "name": "Portfolio data platform (lakehouse)",
+   "owner": "PM Data",
+   "signals": [],
+   "weight": 0,
+   "level": "green",
+   "route": "No action"
+  }
+ ],
+ "raid_drafts": [
+  {
+   "id": "R7",
+   "action": "New entry",
+   "kind": "risk",
+   "initiative": "Document intake automation for underwriting",
+   "owner": "PM AI",
+   "description": "Forecast: 23% chance of the target date 2027-02-19",
+   "status": "Draft, awaiting owner approval"
+  },
+  {
+   "id": "R1",
+   "action": "Update R1",
+   "kind": "dependency",
+   "initiative": "Document intake automation for underwriting",
+   "owner": "PM AI",
+   "description": "Dependency: Portfolio data platform (lakehouse) lands 2027-03-07 at P85, after this needs it (2027-02-21)",
+   "status": "Draft, awaiting owner approval"
+  },
+  {
+   "id": "R8",
+   "action": "New entry",
+   "kind": "risk",
+   "initiative": "Billing performance and scale",
+   "owner": "PM Billing",
+   "description": "Forecast: 0% chance of the target date 2027-02-05",
+   "status": "Draft, awaiting owner approval"
+  },
+  {
+   "id": "R2",
+   "action": "Update R2",
+   "kind": "risk",
+   "initiative": "Pricing rules engine upgrade",
+   "owner": "PM Policy",
+   "description": "Forecast: 56% chance of the target date 2027-03-19",
+   "status": "Draft, awaiting owner approval"
+  }
+ ],
+ "views": [
+  {
+   "who": "CPTO",
+   "question": "Progress, risk and investment, in one page",
+   "lines": [
+    "3 on track, 1 at risk, 2 off track",
+    "Top risks: R1 (EM AI); R5 (EM Data)",
+    "Investment split: grow 51.7%, run 12.3%, transform 36.0%",
+    "Decisions needed are in the steering pack, with options"
+   ]
+  },
+  {
+   "who": "Director, Product & Strategy",
+   "question": "Is the roadmap still achievable with the capacity we have?",
+   "lines": [
+    "Objectives at low confidence: 2 of 3",
+    "Highest load: Billing at 125.3% of net capacity",
+    "3 trade-off scenarios ready for the forum",
+    "Quarterly plan draft built on measured capacity"
+   ]
+  },
+  {
+   "who": "Director of Engineering",
+   "question": "Flow, releases and engineering health",
+   "lines": [
+    "Predictability 67.2%, cycle time P85 11 days",
+    "Escaped defects 6.9%",
+    "Releases with a slip at P85: 1",
+    "Skill constraint: data at 140.7%"
+   ]
+  },
+  {
+   "who": "Engineering Managers",
+   "question": "My team's capacity, data and planning inputs",
+   "lines": [
+    "Lowest strategic share: Claims at 25.7% vs 60% target",
+    "Teams to fix source data first: Claims, Billing",
+    "Ageing work routed to the EM, not the RAID log",
+    "Assignment of people stays with the EMs"
+   ]
+  },
+  {
+   "who": "Finance",
+   "question": "Investment and capitalisation",
+   "lines": [
+    "Capitalisable share 43.2%, expensed 56.8%",
+    "Policy owned by Finance; PMO supplies clean effort data",
+    "Investment split: grow 51.7%, run 12.3%, transform 36.0%"
+   ]
+  },
+  {
+   "who": "Information security and AI governance",
+   "question": "Is AI in the PMO used responsibly?",
+   "lines": [
+    "Only aggregated delivery data goes to models; no personal data",
+    "Every AI output reviewed by a person before it reaches leadership",
+    "Steering pack build fails on any number not in the data",
+    "Each AI use case has a control and a scale threshold"
+   ]
+  }
+ ]
+}

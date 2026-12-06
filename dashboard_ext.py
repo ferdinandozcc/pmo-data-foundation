@@ -1,0 +1,148 @@
+"""HTML for the v5 tabs: operating model, planning and capacity, risk and releases. Same style as dashboard.py."""
+import html
+from . import operating as op
+
+LEVEL = {"red": ("#fbebeb", "#b3261e"), "amber": ("#f9eeda", "#9a6200"), "watch": ("#eaf0fd", "#2f5fd0"),
+         "green": ("#e5f4e4", "#1f7a3d")}
+RIGHT = {"D": ("#1d2433", "#fff", "Decides"), "A": ("#2f5fd0", "#fff", "Runs it"), "C": ("#eaf0fd", "#2f5fd0", "Consulted"),
+         "I": ("#f0f2f8", "#5c667a", "Informed"), "R": ("#e5f4e4", "#1f7a3d", "Provides input")}
+
+
+def _e(x):
+    return html.escape(str(x))
+
+
+def _bar(pct, color="#2f5fd0", maxv=150, mark=100):
+    w = max(0, min(100, 100 * pct / maxv))
+    m = f'<i class="mark" style="left:{100 * mark / maxv:.1f}%"></i>' if mark else ""
+    return f'<div class="bar"><span style="width:{w:.1f}%;background:{color}"></span>{m}</div>'
+
+
+def _chip(text, bg, fg):
+    return f"<span class='chip' style='background:{bg};color:{fg}'>{_e(text)}</span>"
+
+
+def operating_tab(f, ext):
+    roles = [r[0] for r in op.ROLES]
+    head = "".join(f"<th title='{_e(n)}'>{_e(k)}</th>" for k, n, _ in op.ROLES)
+    rows = ""
+    for proc, rights in op.DECISION_RIGHTS:
+        cells = ""
+        for k in roles:
+            v = rights.get(k)
+            if v:
+                bg, fg, _ = RIGHT[v]
+                cells += f"<td style='text-align:center'><span class='chip' style='background:{bg};color:{fg}'>{v}</span></td>"
+            else:
+                cells += "<td></td>"
+        rows += f"<tr><td>{_e(proc)}</td>{cells}</tr>"
+    legend = " ".join(_chip(f"{k} = {lab}", bg, fg) for k, (bg, fg, lab) in RIGHT.items())
+    role_list = "".join(f"<div class='rolei'><b>{_e(k)}</b> {_e(n)}<div class='sub'>{_e(d)}</div></div>" for k, n, d in op.ROLES)
+    cad = "".join(
+        f"<tr><td><b>{_e(c['rhythm'])}</b></td><td>{_chip('exists today' if c['exists'] else 'PMO adds', '#f0f2f8' if c['exists'] else '#eaf0fd', '#5c667a' if c['exists'] else '#2f5fd0')}</td>"
+        f"<td>{_e(c['owner'])}</td><td>{_e(c['pmo_role'])}</td><td>{_e(c['artefact'])}</td></tr>" for c in op.CADENCE)
+    views = ext["views"]
+    vhtml = "".join(
+        f"<div class='card'><div class='lab'>{_e(v['who'])}</div><div class='ph'>{_e(v['question'])}</div><ul>"
+        + "".join(f"<li>{_e(x)}</li>" for x in v["lines"]) + "</ul></div>" for v in views)
+    src = "".join(f"<tr><td>{_e(a)}</td><td>{_e(b)}</td><td>{_e(c)}</td></tr>" for a, b, c in op.SOURCES)
+    dq = "".join(
+        f"<tr><td><b>{_e(d['team'])}</b></td><td>{_e(d['items'])}</td><td>{_bar(d['complete_pct'], '#1f7a3d' if d['status']=='ready' else '#9a6200' if d['status']=='watch' else '#b3261e', 100, 90)}"
+        f"<div class='sub'>{_e(d['complete_pct'])}% complete</div></td><td>{_e(d['top_gap'])}</td>"
+        f"<td>{_chip(d['status'], *(('#e5f4e4','#1f7a3d') if d['status']=='ready' else ('#f9eeda','#9a6200') if d['status']=='watch' else ('#fbebeb','#b3261e')))}</td></tr>"
+        for d in ext["data_quality"])
+    return f"""
+<h2>Built around the playbook that already exists</h2>
+<p class="lead">Teams keep their Kanban-inspired playbook, continuous planning and two-week sprints. The PMO adds no ceremony at team level: it reads the data those rhythms already produce, and runs three forums above them. In a matrix, the hard part is not the process, it is who decides what. That is the first thing to agree.</p>
+<h2>One view per stakeholder: what each one asks the PMO</h2>
+<div class="views">{vhtml}</div>
+<h2>Decision rights across the lifecycle</h2>
+<div style="overflow-x:auto"><table class="raci"><tr><th>Process</th>{head}</tr>{rows}</table></div>
+<div style="margin-top:8px">{legend}</div>
+<div class="sub" style="margin-top:6px">The forum decides allocation; Engineering Managers own the assignment of people. The PMO proposes, runs and records.</div>
+<div class="roles">{role_list}</div>
+<h2>Cadence: what exists and what the PMO adds</h2>
+<table><tr><th>Rhythm</th><th></th><th>Owner</th><th>PMO's role</th><th>What it produces</th></tr>{cad}</table>
+<h2>Data foundation: where every field comes from</h2>
+<table><tr><th>Data</th><th>Source system</th><th>Rule</th></tr>{src}</table>
+<h2>Data quality by team (published to the EMs first)</h2>
+<table><tr><th>Team</th><th>Items</th><th>Complete source data</th><th>Most common gap</th><th>Status</th></tr>{dq}</table>
+<div class="sub" style="margin-top:6px">Black line = 90%, the bar for a team's numbers to reach leadership. Below 85%, fix the source before reporting.</div>
+"""
+
+
+def planning_tab(f, ext):
+    okr = ""
+    for o in ext["okr"]:
+        conf = {"high": ("#e5f4e4", "#1f7a3d"), "medium": ("#f9eeda", "#9a6200"), "low": ("#fbebeb", "#b3261e")}[o["confidence"]]
+        inits = "".join(
+            f"<tr><td>{_e(r['initiative'])}</td><td>{_e(r['investment'])}</td><td>{_e(r['target_quarter'])}</td>"
+            f"<td>{_e(r['p85_quarter'])}</td><td>{_e(r['on_time_pct'])}%</td></tr>" for r in o["initiatives"])
+        okr += (f"<div class='card' style='margin-bottom:10px'><div style='display:flex;justify-content:space-between;gap:10px'>"
+                f"<div><div class='ph'>{_e(o['objective'])}</div><div class='sub'>Key result: {_e(o['key_result'])}</div></div>"
+                f"<div>{_chip('confidence ' + o['confidence'], *conf)}</div></div>"
+                f"<table class='inner'><tr><th>Initiative</th><th>Investment</th><th>Target</th><th>Lands at P85</th><th>Chance</th></tr>{inits}</table></div>")
+    sc = ""
+    for s in ext["scenarios"]:
+        eff = "".join(
+            f"<div class='row'><span class='rl'>{_e(e['initiative'])}</span>"
+            f"<div class='bar'><span style='width:{e['after']}%;background:{'#1f7a3d' if e['delta']>0 else '#b3261e'}'></span></div>"
+            f"<span class='rv'>{_e(e['before'])}% → <b>{_e(e['after'])}%</b></span></div>" for e in s["effects"]) or "<div class='sub'>No initiative moves by 5 points or more.</div>"
+        sc += (f"<div class='card'><div class='ph'>{_e(s['name'])}</div><div class='sub'>{_e(s['change'])}</div>"
+               f"<div style='margin:8px 0'>{eff}</div><div class='sub'><b>Cost:</b> {_e(s['cost'])}</div></div>")
+    sk = "".join(
+        f"<div class='row'><span class='rl'>{_e(r['skill'])}</span>{_bar(r['load_pct'], '#b3261e' if r['load_pct'] > 120 else '#9a6200' if r['load_pct'] > 100 else '#2f5fd0')}"
+        f"<span class='rv'>{_e(r['demand_pts'])} / {_e(r['capacity_pts'])} pts · {_e(r['load_pct'])}%</span></div>" for r in ext["skills"])
+    top = ext["skills"][0]
+    return f"""
+<h2>Quarterly planning: objectives and OKRs into a capacity-aligned roadmap</h2>
+<p class="lead">Each objective, the initiatives that serve it, and where they land at 85% confidence. Confidence is set by the weakest initiative: an objective is only as safe as its riskiest delivery.</p>
+{okr}
+<h2>Trade-off scenarios for the forum</h2>
+<p class="lead">Each scenario reruns the same Monte Carlo forecast with the capacity change applied. The PMO proposes; the forum decides; the Engineering Managers assign people.</p>
+<div class="phases">{sc}</div>
+<div class="sub" style="margin-top:6px">Scenario C shows why scenarios matter: it rescues document intake on paper, but slows the lakehouse that document intake depends on.</div>
+<h2>Capacity by skill, next 6 sprints</h2>
+<div class="card">{sk}<div class='sub'>Black line = 100% of net capacity. Strategic work uses each initiative's skill profile from discovery; support and tech debt use the team's own mix. The constraint is <b>{_e(top['skill'])}</b> at {_e(top['load_pct'])}%, across teams, which headcount by team hides.</div></div>
+"""
+
+
+def risk_tab(f, ext):
+    ew = ""
+    for w in ext["warnings"]:
+        bg, fg = LEVEL[w["level"]]
+        sig = "".join(f"<li>{_e(s)}</li>" for s in w["signals"]) or "<li class='sub'>No signals</li>"
+        ew += (f"<tr><td><b>{_e(w['name'])}</b><div class='sub'>Owner: {_e(w['owner'])}</div></td>"
+               f"<td>{_chip(w['level'], bg, fg)}</td><td><ul class='tight'>{sig}</ul></td><td>{_e(w['route'])}</td></tr>")
+    dr = "".join(
+        f"<tr><td>{_e(d['id'])}</td><td>{_chip(d['action'], '#eaf0fd', '#2f5fd0')}</td><td>{_e(d['kind'])}</td><td>{_e(d['initiative'])}</td>"
+        f"<td>{_e(d['description'])}</td><td>{_e(d['owner'])}</td><td>{_e(d['status'])}</td></tr>" for d in ext["raid_drafts"])
+    rel = ext["releases"]
+    freeze = " · ".join(f"{_e(r['name'])} freezes {_e(r['code_freeze'])}" for r in rel["releases"])
+    rr = "".join(
+        f"<tr><td><b>{_e(r['initiative'])}</b></td><td>{_e(r['planned_release'])}</td>"
+        f"<td>{_chip(r['likely_release'], *(('#fbebeb','#b3261e') if r['slips'] else ('#e5f4e4','#1f7a3d')))}</td>"
+        f"<td>{_e(r['sequencing']) or '–'}</td><td>{_e(r['tell'])}</td></tr>" for r in rel["rows"])
+    return f"""
+<h2>Early warning: schedule and dependency risk</h2>
+<p class="lead">Rules computed from delivery data every sprint, so every flag can be explained in one line: forecast odds, ageing work, falling throughput, and dependencies that land after they are needed. Alerts go to the owner first; the forum only hears about what the owner hasn't resolved.</p>
+<table><tr><th>Initiative</th><th>Level</th><th>Signals</th><th>Routing</th></tr>{ew}</table>
+<h2>RAID drafts from the signals (human approval required)</h2>
+<table><tr><th>ID</th><th>Action</th><th>Type</th><th>Initiative</th><th>Draft</th><th>Owner</th><th>Status</th></tr>{dr}</table>
+<div class="sub" style="margin-top:6px">Drafts update an existing entry when one exists, so the log doesn't fill with duplicates. Ageing work goes to the team's EM, not the RAID log.</div>
+<h2>Release plan: sequencing and communication</h2>
+<div class="sub" style="margin-bottom:6px">{freeze}</div>
+<table><tr><th>Initiative</th><th>Planned release</th><th>Likely release (P85)</th><th>Dependency sequencing</th><th>Who to tell</th></tr>{rr}</table>
+<div class="sub" style="margin-top:6px">Release go/no-go criteria (scope frozen, test coverage, open defects by severity, dependencies closed) are agreed with QA and the Director of Engineering before the freeze, not on the day.</div>
+"""
+
+
+EXT_CSS = """
+.chip{white-space:nowrap}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} @media(max-width:900px){.views{grid-template-columns:1fr}}
+.views ul,.tight{margin:4px 0 0;padding-left:18px} .views li,.tight li{font-size:13px;margin-bottom:3px}
+.raci td,.raci th{font-size:12px;padding:7px 6px} .roles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+@media(max-width:900px){.roles{grid-template-columns:repeat(2,1fr)}} .rolei{font-size:12.5px;background:#fff;border:1px solid #e3e6ee;border-radius:8px;padding:8px}
+table.inner{margin-top:8px;border:none} table.inner th,table.inner td{font-size:12.5px;padding:6px 8px}
+.phases4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} @media(max-width:900px){.phases4{grid-template-columns:1fr}}
+"""
