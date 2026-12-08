@@ -1,0 +1,4 @@
+{"issues": [
+  {"key": "PMO-1", "fields": {"summary": "I1 · Pricing rules engine upgrade", "labels": ["initiative-I1", "stage-in_delivery"]}},
+  {"key": "PMO-2", "fields": {"summary": "I2 · Something", "labels": ["initiative-I2"]}}
+], "isLast": true}

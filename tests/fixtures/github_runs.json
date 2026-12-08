@@ -1,0 +1,332 @@
+[
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 1,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-06T22:42:10+01:00",
+  "updated_at": "2026-12-06T22:43:00+01:00",
+  "head_commit": {
+   "id": "b086f1abcf83476c857e4d0afe64348c47718095",
+   "timestamp": "2026-12-06T22:42:05+01:00",
+   "message": "Move v5 files into their folders"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 2,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-06T22:31:28+01:00",
+  "updated_at": "2026-12-06T22:32:18+01:00",
+  "head_commit": {
+   "id": "188f6ceb5ee9ad5ae345f0894c05323cf5330eec",
+   "timestamp": "2026-12-06T22:31:23+01:00",
+   "message": "v5"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 3,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-06T21:00:12+01:00",
+  "updated_at": "2026-12-06T21:01:02+01:00",
+  "head_commit": {
+   "id": "fb69acfc1d8b1ce88bc8a13b68fee81d6d6654ee",
+   "timestamp": "2026-12-06T21:00:07+01:00",
+   "message": "Link to companion cockpit"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 4,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-04T09:38:44+01:00",
+  "updated_at": "2026-12-04T09:39:34+01:00",
+  "head_commit": {
+   "id": "1edf27a0cb94c2436a1ca6ee18fa3a6ed1d3ef76",
+   "timestamp": "2026-12-04T09:38:39+01:00",
+   "message": "Update ci.yml"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 5,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-04T09:37:28+01:00",
+  "updated_at": "2026-12-04T09:38:18+01:00",
+  "head_commit": {
+   "id": "b21091ebc63dedc85a29b9fd8b69b9b1cae28d3a",
+   "timestamp": "2026-12-04T09:37:23+01:00",
+   "message": "v4: agent-drafted packs and grounding check"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 6,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-03T21:17:00+01:00",
+  "updated_at": "2026-12-03T21:17:50+01:00",
+  "head_commit": {
+   "id": "007f7fb2429bab4d746a96c3a7f04c7e11e1e689",
+   "timestamp": "2026-12-03T21:16:55+01:00",
+   "message": "v3"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 7,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-03T14:04:17+01:00",
+  "updated_at": "2026-12-03T14:05:07+01:00",
+  "head_commit": {
+   "id": "27e91a0d13050ca6b7c5e5c16e08606df24a760c",
+   "timestamp": "2026-12-03T14:04:12+01:00",
+   "message": "Delete hero.png"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 8,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-03T14:01:10+01:00",
+  "updated_at": "2026-12-03T14:02:00+01:00",
+  "head_commit": {
+   "id": "9b25d4d1eba280736b737b33dd8cbf574cd901b9",
+   "timestamp": "2026-12-03T14:01:05+01:00",
+   "message": "v2header"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 9,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-03T14:00:07+01:00",
+  "updated_at": "2026-12-03T14:00:57+01:00",
+  "head_commit": {
+   "id": "5ac640010d5f0ab5d2883ddd53d4d922b446f48c",
+   "timestamp": "2026-12-03T14:00:02+01:00",
+   "message": "Add files via upload"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 10,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-03T13:56:00+01:00",
+  "updated_at": "2026-12-03T13:56:50+01:00",
+  "head_commit": {
+   "id": "3744488d1a45fbd7aedccdcd7b944e97607c9163",
+   "timestamp": "2026-12-03T13:55:55+01:00",
+   "message": "v2"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 11,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-11-30T10:28:46+01:00",
+  "updated_at": "2026-11-30T10:29:36+01:00",
+  "head_commit": {
+   "id": "df3c1096e5f5b6dca53b2726fb1c9856bdb85f5f",
+   "timestamp": "2026-11-30T10:28:41+01:00",
+   "message": "Add README header"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 12,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-11-26T20:22:11+01:00",
+  "updated_at": "2026-11-26T20:23:01+01:00",
+  "head_commit": {
+   "id": "e6cac18e3df6078c349de26ac97b0f2d4cf5ad46",
+   "timestamp": "2026-11-26T20:22:06+01:00",
+   "message": "Add files via upload"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 13,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-11-26T20:14:37+01:00",
+  "updated_at": "2026-11-26T20:15:27+01:00",
+  "head_commit": {
+   "id": "5bc8850126b5610c66b54786aeb2e9d7d5027692",
+   "timestamp": "2026-11-26T20:14:32+01:00",
+   "message": "Add files via upload"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 14,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-11-26T20:07:21+01:00",
+  "updated_at": "2026-11-26T20:08:11+01:00",
+  "head_commit": {
+   "id": "4ea9a019bf46abff1288a996ce8ad52bdecee059",
+   "timestamp": "2026-11-26T20:07:16+01:00",
+   "message": "Create ci.yml"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/pmo-data-foundation",
+  "id": 15,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-11-26T20:05:51+01:00",
+  "updated_at": "2026-11-26T20:06:41+01:00",
+  "head_commit": {
+   "id": "c58d26c7f9d346af4e96ee6411e503a65a116f01",
+   "timestamp": "2026-11-26T20:05:46+01:00",
+   "message": "Add files via upload"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/product-ops-cockpit",
+  "id": 16,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-06T22:47:18+01:00",
+  "updated_at": "2026-12-06T22:48:08+01:00",
+  "head_commit": {
+   "id": "0e9fdc720f530aee7d729fe1c7669b3401df6826",
+   "timestamp": "2026-12-06T22:47:13+01:00",
+   "message": "README: align with pmo-data-foundation v5"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/product-ops-cockpit",
+  "id": 17,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-06T20:58:37+01:00",
+  "updated_at": "2026-12-06T20:59:27+01:00",
+  "head_commit": {
+   "id": "0c8f2f172aa7e18a866ce46e4e91a7f79f24bab5",
+   "timestamp": "2026-12-06T20:58:32+01:00",
+   "message": "Deep links to tabs"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/product-ops-cockpit",
+  "id": 18,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-06T20:44:01+01:00",
+  "updated_at": "2026-12-06T20:44:51+01:00",
+  "head_commit": {
+   "id": "81cb7750dfd3452b477692781bfbffee132bd26e",
+   "timestamp": "2026-12-06T20:43:56+01:00",
+   "message": "README header"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/product-ops-cockpit",
+  "id": 19,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-12-06T20:41:00+01:00",
+  "updated_at": "2026-12-06T20:41:50+01:00",
+  "head_commit": {
+   "id": "83bb83f991d15042467204d6ccde17bbe066ea87",
+   "timestamp": "2026-12-06T20:40:55+01:00",
+   "message": "Add files via upload"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/product-ops-cockpit",
+  "id": 20,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-11-25T09:32:34+01:00",
+  "updated_at": "2026-11-25T09:33:24+01:00",
+  "head_commit": {
+   "id": "ba64b3474bd96c60839600b7bb63f2b898d8e443",
+   "timestamp": "2026-11-25T09:32:29+01:00",
+   "message": "Add files via upload"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/product-ops-cockpit",
+  "id": 21,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-11-25T08:16:46+01:00",
+  "updated_at": "2026-11-25T08:17:36+01:00",
+  "head_commit": {
+   "id": "e018894f46f0e9bac986fa4dcb8228735dec5aa5",
+   "timestamp": "2026-11-25T08:16:41+01:00",
+   "message": "Create README.md"
+  }
+ },
+ {
+  "repo": "ferdinandozcc/product-ops-cockpit",
+  "id": 22,
+  "name": "pages build and deployment",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "dynamic",
+  "created_at": "2026-11-25T08:12:52+01:00",
+  "updated_at": "2026-11-25T08:13:42+01:00",
+  "head_commit": {
+   "id": "912ac0af5cc8276885829138772b389bf1eb5a22",
+   "timestamp": "2026-11-25T08:12:47+01:00",
+   "message": "Add files via upload"
+  }
+ }
+]

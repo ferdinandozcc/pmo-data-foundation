@@ -1,0 +1,13 @@
+{
+  "items": [
+    {"date": 1764421200000, "key": "new-rating-engine", "name": "New rating engine",
+     "accesses": [{"action": "updateOn", "resource": "proj/core:env/production:flag/new-rating-engine"}],
+     "currentVersion": {"environments": {"production": {"on": false}}}},
+    {"date": 1764432000000, "key": "new-rating-engine", "name": "New rating engine",
+     "accesses": [{"action": "updateOn", "resource": "proj/core:env/production:flag/new-rating-engine"}],
+     "currentVersion": {"environments": {"production": {"on": true}}}},
+    {"date": 1764500000000, "key": "billing-batch-v2", "name": "Billing batch v2",
+     "accesses": [{"action": "updateRules", "resource": "proj/core:env/production:flag/billing-batch-v2"}],
+     "currentVersion": {"environments": {"production": {"on": true}}}}
+  ]
+}

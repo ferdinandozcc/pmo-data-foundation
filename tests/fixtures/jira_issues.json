@@ -1,0 +1,89 @@
+{
+ "pages": [
+  {
+   "issues": [
+    {
+     "key": "PMO-10",
+     "fields": {
+      "summary": "done in jira",
+      "labels": [
+       "src-POL-4",
+       "team-T1",
+       "stream-strategic",
+       "sprint-1"
+      ],
+      "status": {
+       "name": "Done",
+       "statusCategory": {
+        "key": "done"
+       }
+      },
+      "parent": {
+       "key": "PMO-1"
+      },
+      "customfield_10016": 5,
+      "created": "2026-12-01T09:00:00.000+0100",
+      "resolutiondate": "2026-12-05T16:20:00.000+0100",
+      "statuscategorychangedate": "2026-12-05T16:20:00.000+0100"
+     }
+    },
+    {
+     "key": "PMO-11",
+     "fields": {
+      "summary": "reopened",
+      "labels": [
+       "src-POL-32",
+       "team-T1",
+       "sprint-3",
+       "points-3"
+      ],
+      "status": {
+       "name": "To Do",
+       "statusCategory": {
+        "key": "new"
+       }
+      },
+      "parent": null,
+      "customfield_10016": null,
+      "created": "2026-12-01T09:00:00.000+0100",
+      "resolutiondate": null,
+      "statuscategorychangedate": "2026-12-06T10:00:00.000+0100"
+     }
+    }
+   ],
+   "nextPageToken": "abc",
+   "isLast": false
+  },
+  {
+   "issues": [
+    {
+     "key": "PMO-500",
+     "fields": {
+      "summary": "created by hand in Jira",
+      "labels": [
+       "team-T2",
+       "stream-support",
+       "sprint-14"
+      ],
+      "status": {
+       "name": "In Progress",
+       "statusCategory": {
+        "key": "indeterminate"
+       }
+      },
+      "parent": null,
+      "customfield_10016": null,
+      "created": "2026-12-07T09:00:00.000+0100",
+      "resolutiondate": null,
+      "statuscategorychangedate": "2026-12-07T11:00:00.000+0100"
+     }
+    }
+   ],
+   "isLast": true
+  }
+ ],
+ "mirrors": {
+  "done": "POL-4",
+  "reopened": "POL-32"
+ }
+}
