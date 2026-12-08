@@ -18,7 +18,7 @@
      "target_quarter": "Q1 2027",
      "p85_quarter": "Q1 2027",
      "status": "on track",
-     "on_time_pct": 93
+     "on_time_pct": 97
     }
    ],
    "confidence": "medium"
@@ -32,8 +32,8 @@
      "investment": "transform",
      "target_quarter": "Q1 2027",
      "p85_quarter": "Q1 2027",
-     "status": "off track",
-     "on_time_pct": 23
+     "status": "at risk",
+     "on_time_pct": 33
     },
     {
      "initiative": "Portfolio data platform (lakehouse)",
@@ -44,7 +44,7 @@
      "on_time_pct": 80
     }
    ],
-   "confidence": "low"
+   "confidence": "medium"
   },
   {
    "objective": "Predictable, high-quality releases",
@@ -75,14 +75,7 @@
    "name": "A. Hold support to the agreed 15% in Claims and Billing",
    "change": "Support above 15% goes to a shared rota; the freed capacity returns to strategic work",
    "cost": "Slower response on non-urgent support tickets; SLAs on urgent tickets unchanged",
-   "effects": [
-    {
-     "initiative": "Claims straight-through processing",
-     "before": 93,
-     "after": 100,
-     "delta": 7
-    }
-   ],
+   "effects": [],
    "factors": {
     "T2": 1.5,
     "T3": 1.24
@@ -107,7 +100,7 @@
     }
    ],
    "factors": {
-    "I5": 1.77,
+    "I5": 1.91,
     "I6": 0.0001
    }
   },
@@ -118,9 +111,9 @@
    "effects": [
     {
      "initiative": "Document intake automation for underwriting",
-     "before": 23,
-     "after": 83,
-     "delta": 60
+     "before": 33,
+     "after": 84,
+     "delta": 51
     },
     {
      "initiative": "Portfolio data platform (lakehouse)",
@@ -138,33 +131,33 @@
  "skills": [
   {
    "skill": "data",
-   "demand_pts": 190,
+   "demand_pts": 183,
    "capacity_pts": 135,
-   "load_pct": 140.7
+   "load_pct": 135.7
   },
   {
    "skill": "qa",
-   "demand_pts": 158,
+   "demand_pts": 153,
    "capacity_pts": 120,
-   "load_pct": 131.6
+   "load_pct": 127.6
   },
   {
    "skill": "backend",
-   "demand_pts": 465,
+   "demand_pts": 445,
    "capacity_pts": 381,
-   "load_pct": 122.1
+   "load_pct": 116.8
   },
   {
    "skill": "frontend",
-   "demand_pts": 67,
+   "demand_pts": 65,
    "capacity_pts": 60,
-   "load_pct": 110.9
+   "load_pct": 107.9
   },
   {
    "skill": "ml",
-   "demand_pts": 66,
+   "demand_pts": 62,
    "capacity_pts": 72,
-   "load_pct": 91.9
+   "load_pct": 85.8
   }
  ],
  "releases": {
@@ -198,10 +191,10 @@
    {
     "initiative": "Claims straight-through processing",
     "planned_release": "2027.3",
-    "likely_release": "2027.3",
+    "likely_release": "2027.2",
     "slips": false,
     "sequencing": "",
-    "tell": "No change to communicate"
+    "tell": "Option: pull into the earlier release"
    },
    {
     "initiative": "Document intake automation for underwriting",
@@ -248,16 +241,16 @@
   {
    "team": "Claims",
    "items": 149,
-   "complete_pct": 88.6,
+   "complete_pct": 89.3,
    "top_gap": "no estimate",
    "status": "watch"
   },
   {
    "team": "Billing",
    "items": 108,
-   "complete_pct": 84.3,
+   "complete_pct": 86.1,
    "top_gap": "epic link missing",
-   "status": "fix before reporting"
+   "status": "watch"
   },
   {
    "team": "AI Platform",
@@ -269,7 +262,7 @@
   {
    "team": "Data Platform",
    "items": 89,
-   "complete_pct": 96.6,
+   "complete_pct": 97.8,
    "top_gap": "work stream label missing",
    "status": "ready"
   }
@@ -280,11 +273,11 @@
    "name": "Document intake automation for underwriting",
    "owner": "PM AI",
    "signals": [
-    "Forecast: 23% chance of the target date 2027-02-19",
+    "Forecast: 33% chance of the target date 2027-02-19",
     "Ageing work: 9 items in progress for more than 14 days",
     "Dependency: Portfolio data platform (lakehouse) lands 2027-03-07 at P85, after this needs it (2027-02-21)"
    ],
-   "weight": 6,
+   "weight": 4,
    "level": "red",
    "route": "Owner today; forum at next review if not resolved"
   },
@@ -316,7 +309,7 @@
    "name": "Claims straight-through processing",
    "owner": "PM Claims",
    "signals": [
-    "Ageing work: 4 items in progress for more than 14 days"
+    "Ageing work: 3 items in progress for more than 14 days"
    ],
    "weight": 1,
    "level": "watch",
@@ -350,7 +343,7 @@
    "kind": "risk",
    "initiative": "Document intake automation for underwriting",
    "owner": "PM AI",
-   "description": "Forecast: 23% chance of the target date 2027-02-19",
+   "description": "Forecast: 33% chance of the target date 2027-02-19",
    "status": "Draft, awaiting owner approval"
   },
   {
@@ -386,7 +379,7 @@
    "who": "CPTO",
    "question": "Progress, risk and investment, in one page",
    "lines": [
-    "3 on track, 1 at risk, 2 off track",
+    "3 on track, 2 at risk, 1 off track",
     "Top risks: R1 (EM AI); R5 (EM Data)",
     "Investment split: grow 51.7%, run 12.3%, transform 36.0%",
     "Decisions needed are in the steering pack, with options"
@@ -396,8 +389,8 @@
    "who": "Director, Product & Strategy",
    "question": "Is the roadmap still achievable with the capacity we have?",
    "lines": [
-    "Objectives at low confidence: 2 of 3",
-    "Highest load: Billing at 125.3% of net capacity",
+    "Objectives at low confidence: 1 of 3",
+    "Highest load: Data Platform at 122.2% of net capacity",
     "3 trade-off scenarios ready for the forum",
     "Quarterly plan draft built on measured capacity"
    ]
@@ -406,10 +399,10 @@
    "who": "Director of Engineering",
    "question": "Flow, releases and engineering health",
    "lines": [
-    "Predictability 67.2%, cycle time P85 11 days",
+    "Predictability 67.9%, cycle time P85 11 days",
     "Escaped defects 6.9%",
     "Releases with a slip at P85: 1",
-    "Skill constraint: data at 140.7%"
+    "Skill constraint: data at 135.7%"
    ]
   },
   {
