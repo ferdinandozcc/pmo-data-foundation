@@ -6,7 +6,32 @@
 
 **In 30 seconds.** Most PMOs report status by hand, so leaders get opinions a week late. This builds the alternative: status computed from the source data, delivery dates given as odds instead of promises, and a steering pack drafted by AI that cannot state a number the data does not contain.
 
-The dashboard has six tabs, each with its own link:
+## If you have 5 minutes
+
+| Look at | Why it matters |
+|---|---|
+| [`.github/workflows/steering-pack.yml`](.github/workflows/steering-pack.yml) | The AI layer end to end: pull live Jira, recompute, **Claude Code drafts the pack in GitHub Actions** using this repo's MCP server, a grounding gate blocks any number not in the data, and a pull request waits for a human. Merging publishes to Confluence. |
+| [`pmo/steering.py`](pmo/steering.py) (`check`) | The rule: the model writes sentences, never numbers. Every number and date in a draft must exist in the computed facts ([ADR 2](docs/adr/0002-grounding-check-before-a-human-reads.md)). |
+| [`pmo_mcp/server.py`](pmo_mcp/server.py) | The portfolio as MCP tools: forecasts, what-if scenarios, data quality, DORA and the grounding check, for any MCP client. Tested over a real stdio connection. |
+| [`pmo/dora.py`](pmo/dora.py) + [`connectors/`](connectors) | DORA's four keys from GitHub Actions (live), Jenkins and LaunchDarkly; Jira and Confluence Cloud connectors. Standard library only ([ADR 1](docs/adr/0001-standard-library-core.md)). |
+
+The decisions behind it are in [`docs/adr/`](docs/adr), including the one an engineering leader should read first: [metrics describe teams and systems, never individuals](docs/adr/0004-metrics-never-judge-individuals.md).
+
+```
+ Jira Cloud ──(REST, live)──┐                                   ┌── Claude Code (claude-code-action)
+ GitHub Actions ─(live)─────┤                                   │     reads facts, calls pmo MCP tools,
+ Jenkins · LaunchDarkly ────┼──► connectors/ ──► pmo/ ──► facts ─┤     drafts packs/<date>.md
+ recorded history ──────────┘     (std lib)   metrics,          │
+                                              Monte Carlo,      ▼
+                                              DORA        grounding gate ──► pull request ──► human approves
+                                                │                                                │ merge
+                                                ▼                                                ▼
+                                      dashboard (GitHub Pages)                         Confluence page
+```
+
+**How it was built.** With Claude Code as a pair programmer, in the open: every change since v6 is a reviewed pull request. My part was the PMO design (what to measure, decision rights, the grounding rule, what a human must approve), the data model, the acceptance tests, and the review.
+
+The dashboard has seven tabs, each with its own link:
 
 | Tab | Answers | Link |
 |---|---|---|
@@ -15,6 +40,7 @@ The dashboard has six tabs, each with its own link:
 | **Planning and capacity** | Objectives and OKRs into a capacity-aligned roadmap, trade-off scenarios for the forum, capacity by skill | [#planning](https://ferdinandozcc.github.io/pmo-data-foundation/#planning) |
 | **Risk and releases** | Early warning on schedule and dependency risk, RAID drafts for owners to approve, release plan with sequencing and communication | [#risk](https://ferdinandozcc.github.io/pmo-data-foundation/#risk) |
 | **AI in the PMO** | Which use cases to pilot, the bar to scale, and whether AI is really making teams faster | [#ai](https://ferdinandozcc.github.io/pmo-data-foundation/#ai) |
+| **Engineering (DORA)** | Deploy frequency, lead time, change failure rate and time to restore, from live GitHub Actions data, and where each number on the page came from | [#engineering](https://ferdinandozcc.github.io/pmo-data-foundation/#engineering) |
 | **First 120 days and 12 months** | 30, 60, 90, 120 days, then outcomes against the baseline | [#plan](https://ferdinandozcc.github.io/pmo-data-foundation/#plan) |
 
 *Synthetic data for a fictional core-insurance software vendor. The method is the point.*
@@ -62,12 +88,21 @@ Six initiatives across five teams. Predictability is around two thirds of commit
 
 ## Run it
 ```
-pip install -r requirements.txt
-python -m pytest -q          # data model, metrics, forecast, operating model, early warning and grounding-check tests
-python build.py              # rebuilds data/, docs/index.html and docs/steering-pack.md
-PMO_MODE=llm ANTHROPIC_API_KEY=... python build.py   # narrative written by Claude, same check applies
+pip install -e ".[dev]"
+python -m pytest                       # 44 tests: model, metrics, forecast, connectors, DORA, MCP server, grounding
+python build.py                        # rebuilds data/, docs/index.html and docs/steering-pack.md (no keys, no network)
+PMO_DORA=live python build.py          # adds DORA from GitHub Actions
+PMO_SOURCE=jira python build.py        # overlays live Jira (JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN)
+PMO_MODE=llm python build.py           # narrative written by Claude, same check applies
+python -m pmo_mcp.server               # the MCP server (or open the folder in Claude Code: .mcp.json registers it)
 ```
-CI runs the tests and the build on every push; a steering pack that isn't grounded in the data fails the build.
+
+| Workflow | When | What it does |
+|---|---|---|
+| [CI](.github/workflows/ci.yml) | every push and PR | ruff, mypy, tests with an 80% coverage floor, rebuild, committed outputs match the code, grounding check on every pack |
+| [Weekly steering pack](.github/workflows/steering-pack.yml) | Mondays, or on demand | live Jira + DORA, Claude Code drafts, grounding gate, PR for human review |
+| [Publish to Confluence](.github/workflows/publish-confluence.yml) | a pack is merged | gate again, then create or update the Confluence page |
+| [Seed Jira sandbox](.github/workflows/seed-jira.yml) | once, on demand | loads the open work into a Jira Cloud project, idempotent |
 
 ## The first 120 days, the way I'd run it
 The **First 120 days and 12 months** tab has the full plan. In short:

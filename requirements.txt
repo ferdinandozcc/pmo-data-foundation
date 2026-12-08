@@ -1,2 +1,3 @@
+# The core needs nothing. Install with: pip install -e ".[dev]"   (see pyproject.toml)
 pytest
 anthropic  # only for PMO_MODE=llm

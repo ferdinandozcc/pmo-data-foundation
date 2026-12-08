@@ -5,6 +5,7 @@ the rules once there are enough past slips to learn from. Alerts go to the initi
 and no draft enters the RAID log without its owner.
 """
 from datetime import date
+
 from .metrics import current_sprint
 from .model import Portfolio
 
@@ -31,7 +32,7 @@ def early_warning(p: Portfolio, fc):
             sig.append(f"Ageing work: {len(ageing)} items in progress for more than 14 days")
             weight += 1
 
-        def done_in(a, b):
+        def done_in(a, b, items=items):
             return sum(1 for i in items if i.done and starts[a] <= i.done <= ends[b - 1])
         recent, prior = done_in(cur - 3, cur), done_in(cur - 6, cur - 3)
         if prior and recent < 0.75 * prior:

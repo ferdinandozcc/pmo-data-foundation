@@ -6,7 +6,10 @@ CI runs this on every pull request, so an agent-drafted pack can't be merged unl
 
   python check_packs.py            # checks every pack, exits 1 if any fails
 """
-import glob, json, sys
+import glob
+import json
+import sys
+
 from pmo.steering import check
 
 facts = json.load(open("data/facts.json"))

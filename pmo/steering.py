@@ -6,8 +6,9 @@ The rule: the model may write sentences, never numbers it did not get from the f
 import json
 import os
 import re
-from .forecast import forecast
+
 from . import metrics as m
+from .forecast import forecast
 
 
 def facts(p):

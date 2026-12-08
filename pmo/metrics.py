@@ -4,7 +4,8 @@ Families: predictability, flow, quality, investment allocation, capacity, risk, 
 """
 from collections import Counter, defaultdict
 from statistics import median
-from .model import Portfolio, WORK_STREAMS
+
+from .model import WORK_STREAMS, Portfolio
 
 
 def _pct(a, b):

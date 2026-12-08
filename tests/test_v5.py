@@ -1,7 +1,7 @@
 """v5: operating model, planning and capacity, early warning, release plan."""
-from pmo.generate import build
+from pmo import operating, plan, planning, signals
 from pmo.forecast import forecast
-from pmo import planning, signals, operating, plan
+from pmo.generate import build
 
 P = build()
 FC = forecast(P)

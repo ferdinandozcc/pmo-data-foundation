@@ -5,6 +5,7 @@ sprints the remaining items need. Report P50 and P85 dates and the chance of mee
 """
 import random
 from datetime import timedelta
+
 from .metrics import current_sprint
 from .model import Portfolio
 
@@ -52,7 +53,7 @@ def forecast(p: Portfolio, seed: int = 11, throughput_factor: dict = None):
             last = cur + k - 1
             return sprint_end.get(last, sprint_end[max(sprint_end)] + timedelta(days=14 * (last - max(sprint_end))))
 
-        def to_date(q):
+        def to_date(q, sprints_needed=sprints_needed):
             return finish(sprints_needed[min(len(sprints_needed) - 1, int(q * len(sprints_needed)))])
         p50, p85 = to_date(0.50), to_date(0.85)
         on_time = sum(1 for k in sprints_needed if finish(k) <= ini.target_date)

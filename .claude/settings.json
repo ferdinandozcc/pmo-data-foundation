@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": ["Bash(python -m pytest:*)", "Bash(python build.py)", "Bash(python check_packs.py)", "Bash(ruff check:*)", "Bash(mypy:*)"],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(**/*secret*)", "Bash(curl:*)", "Bash(git push --force:*)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit|MultiEdit|Write",
+        "hooks": [{ "type": "command", "command": "ruff check --quiet . && python check_packs.py >/dev/null || exit 2", "timeout": 60 }] }
+    ]
+  }
+}

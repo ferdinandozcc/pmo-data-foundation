@@ -4,7 +4,6 @@ Links: Objective -> Initiative -> Item; Item -> Team, Sprint, Release; Initiativ
 """
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Optional
 
 WORK_STREAMS = ["strategic", "support", "tech_debt", "training", "unplanned"]
 INVESTMENT_CATEGORIES = ["grow", "run", "transform"]
@@ -42,14 +41,14 @@ class Team:
 class Item:                 # a unit of delivered work, as exported from Jira
     key: str
     team_id: str
-    initiative_id: Optional[str]
+    initiative_id: str | None
     work_stream: str         # strategic | support | tech_debt | training | unplanned
     points: int
     sprint: int              # sprint it was committed to
     created: date
-    started: Optional[date]
-    done: Optional[date]
-    release: Optional[str]
+    started: date | None
+    done: date | None
+    release: str | None
     escaped_defect: bool = False
     source_gaps: list = field(default_factory=list)   # fields missing or inconsistent in the source system
 
@@ -71,8 +70,8 @@ class Risk:                 # RAID: risks, assumptions, issues, dependencies
     probability: int         # 1-5
     impact: int              # 1-5
     raised: date
-    closed: Optional[date] = None
-    depends_on: Optional[str] = None   # initiative id, for dependencies
+    closed: date | None = None
+    depends_on: str | None = None   # initiative id, for dependencies
 
 
 @dataclass
@@ -81,7 +80,7 @@ class Benefit:
     metric: str
     baseline: float
     target: float
-    actual: Optional[float] = None
+    actual: float | None = None
 
 
 @dataclass

@@ -5,6 +5,7 @@ The PMO proposes; the portfolio forum decides; Engineering Managers own the assi
 """
 from collections import defaultdict
 from datetime import date
+
 from .forecast import forecast
 from .metrics import capacity, current_sprint
 from .model import Portfolio
@@ -156,7 +157,8 @@ def release_plan(p: Portfolio, fc):
             else:
                 seq = f"Needs {names[deps[ini.id]]} first; sequencing holds"
         order = [n for n, _ in RELEASES]
-        idx = lambda r: order.index(r) if r in order else len(order)
+        def idx(r, order=order):
+            return order.index(r) if r in order else len(order)
         slips = idx(likely) > idx(planned)
         early = idx(likely) < idx(planned)
         rows.append({"initiative": ini.name, "planned_release": planned, "likely_release": likely,

@@ -5,6 +5,7 @@ two-week sprints) in a matrix of development teams, engineering leadership, lead
 The PMO adds no new ceremonies to the teams: it reads data from the ones that exist and owns three forums above them.
 """
 from collections import Counter
+
 from .model import Portfolio
 
 ROLES = [
