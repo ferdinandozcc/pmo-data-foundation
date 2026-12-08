@@ -184,6 +184,6 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 function go(id){{s.forEach(function(x){{x.classList.toggle('on',x.id===id)}});t.forEach(function(a){{a.classList.toggle('on',a.dataset.t===id)}});}}
 t.forEach(function(a){{a.onclick=function(){{location.hash=a.dataset.t;go(a.dataset.t)}}}});
 window.addEventListener('hashchange',function(){{go(location.hash.slice(1)||'portfolio')}});
-go(['portfolio','operating','planning','risk','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
+go(['portfolio','operating','planning','risk','engineering','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
 </script>
 </body></html>"""
