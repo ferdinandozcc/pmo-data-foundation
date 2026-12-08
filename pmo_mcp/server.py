@@ -22,7 +22,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from pmo import metrics as m
-from pmo import operating, planning
+from pmo import operating, planning, signals
 from pmo.forecast import forecast
 from pmo.generate import build
 from pmo.steering import check, facts
@@ -112,10 +112,33 @@ def dora() -> dict:
 
 
 @server.tool(description="Grounding check for any text that quotes portfolio numbers: lists numbers or dates "
-                         "not found in the data, off-track or at-risk initiatives it leaves out, and whether "
-                         "the top RAID item is covered.")
-def check_grounding(text: str) -> dict:
-    return check(text, _facts())
+                         "not found in the data. With full_pack=true (a steering pack) it also requires every "
+                         "off-track or at-risk initiative and the top RAID item; use full_pack=false for a short answer.")
+def check_grounding(text: str, full_pack: bool = True) -> dict:
+    return check(text, _facts(), full_pack=full_pack)
+
+
+@server.tool(description="Why an initiative is at risk: open RAID items ranked by score (owner, age, description) and "
+                         "the early-warning signals per initiative (forecast odds, ageing work, late dependencies).")
+def risks_and_signals(initiative: str | None = None) -> dict:
+    p = _portfolio()
+    raid = m.raid(p)
+    warnings = signals.early_warning(p, forecast(p))
+    if initiative:
+        q = initiative.lower()
+        ids = {i.id for i in p.initiatives if q in i.id.lower() or q in i.name.lower()}
+        if not ids:
+            raise ToolError(f"no initiative matches {initiative!r}")
+        raid = [r for r in raid if r["initiative"] in ids]
+        warnings = [w for w in warnings if w["initiative"] in ids]
+    return {"raid": raid, "early_warning": warnings}
+
+
+@server.tool(description="The trade-off scenarios prepared for the forum (support cap, deferring an initiative, "
+                         "lending a data engineer), each rerun through the same Monte Carlo, with the change in "
+                         "each affected initiative's chance of hitting its target.")
+def scenarios() -> list[dict]:
+    return json.loads(json.dumps(planning.scenarios(_portfolio()), default=str))
 
 
 @server.tool(description="Customer implementations that wait on a release: for each insurer, the release it needs "
