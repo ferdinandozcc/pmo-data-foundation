@@ -17,7 +17,9 @@ from pmo.generate import build
 from . import jira
 from .http import HttpError, JsonClient
 
-BATCH = 50   # Jira's bulk-create limit
+BATCH = 25          # Jira allows 50 per bulk call; 25 keeps each call well inside the timeout
+BULK_TIMEOUT = 120  # seconds; bulk creates are slow on a new site. A timed-out call may still have
+                    # succeeded server-side, which is why reruns skip issues that already exist.
 
 
 def plan(project: str) -> tuple[list[dict], list[dict]]:
@@ -44,10 +46,14 @@ def plan(project: str) -> tuple[list[dict], list[dict]]:
 
 
 def _bulk(c: JsonClient, updates: list[dict]) -> list[str]:
-    keys = []
+    keys: list[str] = []
     for i in range(0, len(updates), BATCH):
-        res = c.post("/rest/api/3/issue/bulk", {"issueUpdates": updates[i:i + BATCH]})
+        try:
+            res = c.post("/rest/api/3/issue/bulk", {"issueUpdates": updates[i:i + BATCH]}, timeout=BULK_TIMEOUT)
+        except TimeoutError:
+            raise SystemExit(f"Jira timed out after {len(keys)} issues. Run the workflow again: it skips what exists.") from None
         keys += [x["key"] for x in res.get("issues", [])]
+        print(f"  {len(keys)} of {len(updates)} created", flush=True)
         for err in res.get("errors", []):
             print("create error:", err)
     return keys
