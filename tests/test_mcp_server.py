@@ -36,7 +36,7 @@ def test_client_connects_over_stdio_and_sees_every_tool():
                 return tools, json.loads(res.content[0].text)
     tools, row = asyncio.run(go())
     assert tools == ["capacity", "check_grounding", "customer_impact", "data_quality", "dora", "forecast_initiative",
-                     "portfolio_health", "risks_and_signals", "scenarios", "what_if"]
+                     "portfolio_health", "premortem", "risks_and_signals", "scenarios", "what_if"]
     assert row["initiative"] == "I1" and row["p85"] >= row["p50"]
 
 
@@ -96,3 +96,12 @@ def test_answer_mode_checks_numbers_only_and_why_tools_explain_risk():
     assert why["raid"] and all(r["initiative"] == "I3" for r in why["raid"])
     assert any("Dependency" in s for w in why["early_warning"] for s in w["signals"])
     assert any("data engineer" in s["name"] for s in srv.scenarios())
+
+
+def test_premortem_lists_failure_modes_with_evidence_and_a_plan_item():
+    pm = srv.premortem("document intake")
+    assert pm["initiative"] == "I3" and pm["question"].startswith("It is ")
+    cats = {m["category"] for m in pm["from_the_data"]}
+    assert {"Schedule", "Dependency", "Known risk"} <= cats
+    assert all(m["evidence"] and m["plan_item"] for m in pm["from_the_data"])
+    assert "silence" in pm["for_the_room"]                       # the data prepares; people still decide

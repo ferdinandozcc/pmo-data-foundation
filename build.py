@@ -14,6 +14,7 @@ import sys
 from pmo import operating, planning, signals
 from pmo.dashboard import render
 from pmo.generate import build, to_json
+from pmo.premortem import premortem
 from pmo.steering import build_pack
 
 DORA_REPOS = os.getenv("DORA_REPOS", "ferdinandozcc/pmo-data-foundation,ferdinandozcc/product-ops-cockpit").split(",")
@@ -56,6 +57,8 @@ fc = pack["facts"]["forecast"]
 ext = {"okr": planning.okr_roadmap(p, fc), "scenarios": planning.scenarios(p), "skills": planning.skill_capacity(p),
        "releases": planning.release_plan(p, fc), "data_quality": operating.data_quality(p),
        "customers": planning.customer_impact(p, fc)}
+worst = min(fc, key=lambda x: x["on_time_probability_pct"])
+ext["premortem"] = premortem(p, fc, worst["initiative"])
 ext["warnings"] = signals.early_warning(p, fc)
 ext["raid_drafts"] = signals.raid_drafts(p, ext["warnings"])
 ext["views"] = operating.stakeholder_views(pack["facts"], ext)

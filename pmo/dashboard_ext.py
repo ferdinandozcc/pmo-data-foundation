@@ -135,7 +135,21 @@ def risk_tab(f, ext):
 <div class="sub" style="margin-bottom:6px">{freeze}</div>
 <table><tr><th>Initiative</th><th>Planned release</th><th>Likely release (P85)</th><th>Dependency sequencing</th><th>Who to tell</th></tr>{rr}</table>
 <div class="sub" style="margin-top:6px">Release go/no-go criteria (scope frozen, test coverage, open defects by severity, dependencies closed) are agreed with QA and the Director of Engineering before the freeze, not on the day.</div>
-{_customers(ext.get("customers"))}"""
+{_customers(ext.get("customers"))}{_premortem(ext.get("premortem"))}"""
+
+
+def _premortem(pm):
+    """The data-driven starter for a pre-mortem on the initiative least likely to make its date."""
+    if not pm:
+        return ""
+    rows = "".join(f"<tr><td>{_e(m['category'])}</td><td><b>{_e(m['failure'])}</b><div class='sub'>{_e(m['evidence'])}</div></td>"
+                   f"<td>{_e(m['plan_item'])}</td></tr>" for m in pm["from_the_data"])
+    return f"""
+<h2>Pre-mortem starter: {_e(pm['name'])}</h2>
+<p class="lead">"{_e(pm['question'])}" Before a date is committed, the team imagines it has already failed and lists why, then turns the top reasons into plan items. This is what the data already says, for the initiative least likely to make its date. {_e(pm['for_the_room'])}</p>
+<table><tr><th>Category</th><th>Failure mode and evidence</th><th>Suggested plan item</th></tr>{rows}</table>
+<div class="sub" style="margin-top:6px">How the meeting runs: <a href="https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/playbook/07-pre-mortem.md">playbook/07-pre-mortem.md</a>.</div>
+"""
 
 
 def _customers(c):

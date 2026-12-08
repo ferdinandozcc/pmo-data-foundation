@@ -42,13 +42,14 @@ jobs:
             - Use only the pmo MCP tools for facts. Never estimate or derive a number the tools did not return.
             - Quote numbers and dates exactly as the tools return them, and say which tool each comes from.
             - If the tools cannot answer, say so plainly and name the data that would be needed.
-            - For "why" questions use risks_and_signals; for trade-offs use scenarios first, then what_if.
+            - For "why" questions use risks_and_signals; for trade-offs use scenarios first, then what_if;
+              for "run a pre-mortem" or "how could this fail" use premortem.
             - Before answering, call check_grounding with full_pack=false on the sentences that quote current
               portfolio figures. Label numbers from scenarios or what_if as scenario results.
             - Answer in at most 150 words: the answer first, then the evidence, then one suggested decision.
           claude_args: >-
             --mcp-config .github/ci/mcp-ci.json
-            --allowedTools "mcp__pmo__portfolio_health,mcp__pmo__forecast_initiative,mcp__pmo__what_if,mcp__pmo__data_quality,mcp__pmo__dora,mcp__pmo__capacity,mcp__pmo__customer_impact,mcp__pmo__risks_and_signals,mcp__pmo__scenarios,mcp__pmo__check_grounding"
+            --allowedTools "mcp__pmo__portfolio_health,mcp__pmo__forecast_initiative,mcp__pmo__what_if,mcp__pmo__data_quality,mcp__pmo__dora,mcp__pmo__capacity,mcp__pmo__customer_impact,mcp__pmo__risks_and_signals,mcp__pmo__scenarios,mcp__pmo__premortem,mcp__pmo__check_grounding"
             --max-turns 12
 
       - name: Report (question, tool calls, answer, cost)
