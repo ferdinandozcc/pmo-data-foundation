@@ -8,6 +8,15 @@ Portfolio status computed from delivery data instead of collected by hand: forec
 
 <a href="https://ferdinandozcc.github.io/pmo-data-foundation/"><img src="docs/hero.png" alt="The live dashboard: predictability, cycle time, ageing work in progress, escaped defects and Monte Carlo forecasts per initiative" width="100%"></a>
 
+## See a real run
+
+On 8 December 2026 the weekly workflow ran on live data for the first time.
+
+- **The run:** [Actions log](https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47988813286). It pulled 401 issues from Jira Cloud, computed DORA from GitHub, and had Claude Code draft the pack in 13 turns for $0.24. The cost line is at the end of the drafting step.
+- **The review:** [pull request #9](https://github.com/ferdinandozcc/pmo-data-foundation/pull/9). The pack, the facts it was written from, the grounding check's result, and the approval.
+- **The publication:** [Confluence publish run](https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47992878548), triggered by the merge.
+- **What broke on the way:** [postmortem](docs/postmortems/2026-12-08-first-live-steering-pack.md). Five problems, two of them found by review rather than by a failure.
+
 ## If you have five minutes
 
 | File | What to look for |
