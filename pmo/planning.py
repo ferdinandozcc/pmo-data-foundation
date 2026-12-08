@@ -4,7 +4,7 @@ dimension of capacity, and the release plan with dependency sequencing.
 The PMO proposes; the portfolio forum decides; Engineering Managers own the assignment of people.
 """
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 
 from .forecast import forecast
 from .metrics import capacity, current_sprint
@@ -25,6 +25,18 @@ INITIATIVE_SKILLS = {
 # Core platform releases: code freeze dates
 RELEASES = [("2027.1", date(2027, 2, 12)), ("2027.2", date(2027, 3, 12)), ("2027.3", date(2027, 4, 9)),
             ("2027.4", date(2027, 5, 7))]
+
+# Customer implementations that wait on a release (fictional insurers). An implementation goes live a fixed
+# rollout window after the code freeze of the release it needs: UAT, migration and deployment at the insurer.
+ROLLOUT = timedelta(weeks=6)
+CUSTOMERS = [
+    # (insurer, market, planned go-live, initiatives it needs)
+    ("Nordhavn Mutual", "Denmark", date(2027, 5, 3), ["I5"]),
+    ("Alpenleben Versicherung", "Austria", date(2027, 6, 14), ["I3", "I4"]),
+    ("Seguros Mirador", "Spain", date(2027, 4, 26), ["I2"]),
+    ("Vistula Life", "Poland", date(2027, 3, 29), ["I5"]),
+    ("Carpathia General", "Romania", date(2027, 6, 21), ["I1"]),
+]
 
 
 def _quarter(d):
@@ -166,3 +178,36 @@ def release_plan(p: Portfolio, fc):
                      "tell": "Customer success and implementation partners, the same week" if slips
                      else "Option: pull into the earlier release" if early else "No change to communicate"})
     return {"releases": [{"name": n, "code_freeze": d.isoformat()} for n, d in RELEASES], "rows": rows}
+
+
+def customer_impact(p: Portfolio, fc):
+    """For each customer implementation: the release it needs at 85% confidence, the earliest go-live that
+    allows, and whether the planned go-live moves. A release slip becomes a list of insurers to call."""
+    by_id = {x["initiative"]: x for x in fc}
+    names = {i.id: i.name for i in p.initiatives}
+    freezes = dict(RELEASES)
+
+    def release_for(d):
+        for name, freeze in RELEASES:
+            if d <= freeze:
+                return name
+        return None
+
+    rows = []
+    for insurer, market, go_live, needs in CUSTOMERS:
+        dates = [date.fromisoformat(by_id[i]["p85"]) for i in needs if i in by_id]
+        if not dates:
+            continue
+        release = release_for(max(dates))
+        earliest = freezes[release] + ROLLOUT if release else None
+        weeks = None if earliest is None else max(0, -(-(earliest - go_live).days // 7))
+        status = ("beyond the release calendar" if earliest is None else
+                  "on track" if weeks == 0 else f"moves {weeks} week{'s' if weeks != 1 else ''}")
+        rows.append({"insurer": insurer, "market": market, "go_live": go_live.isoformat(),
+                     "needs": [names[i] for i in needs], "release_p85": release or "later than " + RELEASES[-1][0],
+                     "earliest_go_live": earliest.isoformat() if earliest else None, "weeks_late": weeks,
+                     "status": status,
+                     "action": "No change" if weeks == 0 else
+                               "Account owner calls the insurer this week, with a new date and options"})
+    return {"rollout_weeks": ROLLOUT.days // 7, "rows": rows,
+            "at_risk": sum(1 for r in rows if r["weeks_late"] != 0)}
