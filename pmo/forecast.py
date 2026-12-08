@@ -38,7 +38,11 @@ def forecast(p: Portfolio, seed: int = 11, throughput_factor: dict = None):
         team_id = remaining[0].team_id
         hist = _team_throughput(p, team_id, ini.id)
         fct = throughput_factor.get(ini.id, throughput_factor.get(team_id, 1.0))
+        if fct <= 0:
+            continue                                  # deferred in this scenario: nothing to forecast
         hist = [h * fct for h in hist]
+        if not any(hist):
+            continue                                  # no throughput history: a forecast would never finish
         sprints_needed = []
         for _ in range(TRIALS):
             left, n = len(remaining), 0
