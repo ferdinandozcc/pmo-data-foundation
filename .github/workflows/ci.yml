@@ -26,9 +26,9 @@ jobs:
         run: mypy
       - name: Tests (data model, metrics, forecast, connectors, DORA, MCP server over stdio, grounding check)
         run: python -m pytest --cov --cov-report=term-missing:skip-covered --cov-fail-under=80
-      - name: Rebuild dashboard and steering pack (fails if the narrative isn't grounded)
-        run: python build.py > /dev/null
-      - name: Committed outputs match the code
-        run: git diff --exit-code -- data/portfolio.json data/facts.json data/operating.json docs/steering-pack.md
+      - name: Offline build runs and its narrative is grounded (in a scratch copy; committed data comes from the weekly live run)
+        run: |
+          cp -r . /tmp/build && cd /tmp/build
+          python build.py > /dev/null
       - name: Grounding check on agent-drafted steering packs (packs/*.md)
         run: python check_packs.py
