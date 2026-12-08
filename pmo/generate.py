@@ -76,7 +76,7 @@ def build(seed: int = 7) -> Portfolio:
                     started, done = None, None
                 if started and started > p.as_of:
                     started = None
-                p.items.append(Item(f"{t.name[:3].upper()}-{k}", t.id, init, ws, pts, sp.number, created,
+                p.items.append(Item(f"{t.name[:3].upper().strip()}-{k}", t.id, init, ws, pts, sp.number, created,
                                     started, done, f"R{(sp.number + 1) // 2}" if done else None,
                                     escaped_defect=bool(done) and rnd.random() < 0.06))
     # skill mix per team (people by skill); used by the skill dimension of the capacity model
