@@ -74,3 +74,25 @@ def test_plan_has_four_windows_ending_in_planning_cycle():
 def test_deferred_work_is_not_forecast_and_the_forecast_always_finishes():
     ids = {r["initiative"] for r in forecast(P, throughput_factor={"I6": 0.0})}
     assert "I6" not in ids and "I5" in ids
+
+
+def test_customer_impact_turns_a_release_slip_into_insurers_to_call():
+    from pmo.planning import ROLLOUT, customer_impact
+    fc = forecast(P)
+    c = customer_impact(P, fc)
+    assert c["rows"] and c["at_risk"] == sum(1 for r in c["rows"] if r["weeks_late"] != 0)
+    for r in c["rows"]:
+        if r["weeks_late"] is None:
+            continue
+        if r["weeks_late"] == 0:
+            assert r["earliest_go_live"] <= r["go_live"] and r["action"] == "No change"
+        else:
+            assert r["earliest_go_live"] > r["go_live"] and "calls the insurer" in r["action"]
+    # an implementation needing a slipping initiative moves when that initiative slips further
+    slower = customer_impact(P, forecast(P, throughput_factor={"I5": 0.5}))
+    def weeks(r):  # None means the go-live is beyond the release calendar: worse than any number of weeks
+        return float("inf") if r["weeks_late"] is None else r["weeks_late"]
+    late = {r["insurer"]: weeks(r) for r in c["rows"]}
+    later = {r["insurer"]: weeks(r) for r in slower["rows"]}
+    assert later["Vistula Life"] >= late["Vistula Life"]
+    assert ROLLOUT.days == 42

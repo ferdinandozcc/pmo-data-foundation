@@ -135,6 +135,24 @@ def risk_tab(f, ext):
 <div class="sub" style="margin-bottom:6px">{freeze}</div>
 <table><tr><th>Initiative</th><th>Planned release</th><th>Likely release (P85)</th><th>Dependency sequencing</th><th>Who to tell</th></tr>{rr}</table>
 <div class="sub" style="margin-top:6px">Release go/no-go criteria (scope frozen, test coverage, open defects by severity, dependencies closed) are agreed with QA and the Director of Engineering before the freeze, not on the day.</div>
+{_customers(ext.get("customers"))}"""
+
+
+def _customers(c):
+    """Customer implementations waiting on a release: a slip becomes a list of insurers to call."""
+    if not c:
+        return ""
+    rows = "".join(
+        f"<tr><td><b>{_e(r['insurer'])}</b><div class='sub'>{_e(r['market'])}</div></td>"
+        f"<td>{_e(', '.join(r['needs']))}</td><td>{_e(r['go_live'])}</td><td>{_e(r['release_p85'])}</td>"
+        f"<td>{_e(r['earliest_go_live'] or 'n/a')}</td>"
+        f"<td>{_chip(r['status'], *(('#e5f4e4', '#1f7a3d') if r['weeks_late'] == 0 else ('#fbebeb', '#b3261e')))}</td>"
+        f"<td>{_e(r['action'])}</td></tr>" for r in c["rows"])
+    return f"""
+<h2>Customer impact: which insurers' go-lives move</h2>
+<p class="lead">A release slip is not an internal date. Each customer implementation needs certain initiatives, and goes live {c['rollout_weeks']} weeks after the code freeze of the release that carries them, for UAT, migration and deployment at the insurer. {c['at_risk']} of {len(c['rows'])} implementations move at the 85% confidence date, so their account owners call the insurer this week, before the insurer finds out from a missed date.</p>
+<table><tr><th>Insurer</th><th>Needs</th><th>Planned go-live</th><th>Release (P85)</th><th>Earliest go-live</th><th>Status</th><th>Action</th></tr>{rows}</table>
+<div class="sub" style="margin-top:6px">Fictional insurers. The rollout window is an assumption to replace with each implementation's own plan.</div>
 """
 
 

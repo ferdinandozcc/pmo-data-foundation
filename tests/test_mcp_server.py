@@ -35,7 +35,7 @@ def test_client_connects_over_stdio_and_sees_every_tool():
                 res = await session.call_tool("forecast_initiative", {"initiative": "I1"})
                 return tools, json.loads(res.content[0].text)
     tools, row = asyncio.run(go())
-    assert tools == ["capacity", "check_grounding", "data_quality", "dora", "forecast_initiative",
+    assert tools == ["capacity", "check_grounding", "customer_impact", "data_quality", "dora", "forecast_initiative",
                      "portfolio_health", "what_if"]
     assert row["initiative"] == "I1" and row["p85"] >= row["p50"]
 

@@ -21,7 +21,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from pmo import metrics as m
-from pmo import operating
+from pmo import operating, planning
 from pmo.forecast import forecast
 from pmo.generate import build
 from pmo.steering import check, facts
@@ -108,6 +108,12 @@ def dora() -> dict:
                          "the top RAID item is covered.")
 def check_grounding(text: str) -> dict:
     return check(text, _facts())
+
+
+@server.tool(description="Customer implementations that wait on a release: for each insurer, the release it needs "
+                         "at 85% confidence, the earliest go-live that allows, and whether its planned go-live moves.")
+def customer_impact() -> dict:
+    return planning.customer_impact(_portfolio(), forecast(_portfolio()))
 
 
 @server.tool(description="Capacity by team over recent sprints, split by work stream, against the agreed target.")

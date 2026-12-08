@@ -54,7 +54,8 @@ if dora:
     json.dump(dora, open("data/dora.json", "w"), indent=1)
 fc = pack["facts"]["forecast"]
 ext = {"okr": planning.okr_roadmap(p, fc), "scenarios": planning.scenarios(p), "skills": planning.skill_capacity(p),
-       "releases": planning.release_plan(p, fc), "data_quality": operating.data_quality(p)}
+       "releases": planning.release_plan(p, fc), "data_quality": operating.data_quality(p),
+       "customers": planning.customer_impact(p, fc)}
 ext["warnings"] = signals.early_warning(p, fc)
 ext["raid_drafts"] = signals.raid_drafts(p, ext["warnings"])
 ext["views"] = operating.stakeholder_views(pack["facts"], ext)
