@@ -201,3 +201,17 @@ def test_every_seed_label_is_a_valid_jira_label():
     _, stories = seed_jira.plan("PMO")
     bad = [lab for s in stories for lab in s["fields"]["labels"] if " " in lab]
     assert not bad, bad[:3]
+
+
+def test_each_pack_is_checked_against_its_own_facts(tmp_path, monkeypatch):
+    import check_packs
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "data").mkdir()
+    (tmp_path / "packs").mkdir()
+    facts = {"forecast": [], "raid": [{"id": "R1", "description": "Vendor delay"}], "x": 41}
+    (tmp_path / "data" / "facts.json").write_text(json.dumps({**facts, "x": 99}))
+    (tmp_path / "packs" / "old.md").write_text("R1 vendor delay. Value 41.")
+    (tmp_path / "packs" / "old.facts.json").write_text(json.dumps(facts))
+    assert check_packs.main([]) == 0                         # old pack passes against its snapshot
+    (tmp_path / "packs" / "old.facts.json").unlink()
+    assert check_packs.main([]) == 1                         # same pack fails against today's facts

@@ -33,7 +33,9 @@ jobs:
       - run: pip install -e ".[mcp]"
 
       - name: Pull live data and rebuild (Jira overlay if configured, DORA from GitHub Actions)
-        run: PMO_SOURCE=jira PMO_DORA=live python build.py | tee build.log
+        run: |
+          set -o pipefail
+          PMO_SOURCE=jira PMO_DORA=live python build.py | tee build.log
 
       - name: Pack date
         id: d
@@ -60,8 +62,13 @@ jobs:
           { echo "# Weekly steering pack, sprint $(python -c 'import json;print(json.load(open("data/facts.json"))["sprint"])')"; echo;
             sed -n '3,/^Grounding check:/p' docs/steering-pack.md | sed '$d'; } > packs/${{ steps.d.outputs.date }}.md
 
+      - name: Snapshot the facts this pack was written from
+        run: cp data/facts.json packs/${{ steps.d.outputs.date }}.facts.json
+
       - name: Grounding gate (blocks the PR if any number is not in the data)
-        run: python check_packs.py | tee check.log
+        run: |
+          set -o pipefail
+          python check_packs.py packs/${{ steps.d.outputs.date }}.md | tee check.log
 
       - name: Pull request description
         env:
@@ -88,6 +95,7 @@ jobs:
           body-path: pr-body.md
           add-paths: |
             packs/*.md
+            packs/*.facts.json
             data/*.json
             docs/index.html
             docs/steering-pack.md

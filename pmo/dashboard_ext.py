@@ -158,18 +158,22 @@ def engineering_tab(ext):
         body = "<div class='card'>DORA metrics appear here when the build can reach the GitHub API (CI does).</div>"
     else:
         lt, ttr = d["lead_time_hours"], d["time_to_restore_hours"]
+
+        def dur(h):
+            return "n/a" if h is None else f"{round(h * 60)} min" if h < 1 else f"{h:.1f} h"
         cfr = "n/a" if d["change_failure_rate_pct"] is None else f"{d['change_failure_rate_pct']}%"
         tiles = "".join(
             f"<div class='tile'><div class='lab'>{_e(a)}</div><div class='val'>{_e(b)}</div><div class='note'>{_e(c)}</div></div>"
             for a, b, c in [
                 ("Deployment frequency", f"{d['deploys_per_week']} / week", f"{d['deploys']} successful deploys"),
-                ("Lead time for changes", f"{lt['p50']} h", f"P85 {lt['p85']} h · commit to production"),
+                ("Lead time for changes", dur(lt["p50"]), f"P85 {dur(lt['p85'])} · commit to production"),
                 ("Change failure rate", cfr, f"{d['failures']} failures in the window"),
-                ("Time to restore", f"{ttr['p50'] if ttr['p50'] is not None else 'n/a'} h", f"{ttr['open']} still open"),
+                ("Time to restore", dur(ttr["p50"]), f"{ttr['open']} still open"),
             ])
         body = (f"<div class='tiles'>{tiles}</div><div class='sub' style='margin-top:6px'>Window {_e(d['window']['from'])} "
                 f"to {_e(d['window']['to'])} · services: {_e(', '.join(d['services']))} · sources: "
-                f"{_e(', '.join(d['sources']))}</div>")
+                f"{_e(', '.join(d['sources']))}. These are GitHub Pages deploys of two small demo repos, so lead time is "
+                f"minutes; on a product team the same code reads Jenkins and LaunchDarkly.</div>")
     return (f"<h2>Engineering delivery: DORA four keys</h2>{body}"
             "<div class='card' style='margin-top:12px'><b>How these are used.</b> Team and system measures for "
             "conversations about flow, never targets and never broken down by person "

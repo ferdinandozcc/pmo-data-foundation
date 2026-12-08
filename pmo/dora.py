@@ -36,7 +36,7 @@ class Failure:                   # something that broke production and needed a 
 
 
 def _hours(td: timedelta) -> float:
-    return round(td.total_seconds() / 3600, 1)
+    return round(td.total_seconds() / 3600, 2)
 
 
 def _p(values: list[float], q: float) -> float | None:
