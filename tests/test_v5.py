@@ -30,9 +30,22 @@ def test_cadence_adds_no_team_ceremony():
 def test_scenarios_recompute_with_same_forecast():
     sc = planning.scenarios(P)
     assert len(sc) == 3 and all(s["effects"] for s in sc[1:])
-    # scenario C trades one initiative for another
-    deltas = [e["delta"] for e in sc[2]["effects"]]
-    assert min(deltas) < 0 < max(deltas)
+    # scenario C: lending a data engineer to AI Platform looks like it helps document intake, but document
+    # intake waits for the lakehouse, which slows; with the dependency in the forecast, both get worse
+    effects = {e["initiative"]: e["delta"] for e in sc[2]["effects"]}
+    assert effects["Portfolio data platform (lakehouse)"] < 0
+    assert effects.get("Document intake automation for underwriting", 0) <= 0
+
+
+def test_an_initiative_never_finishes_before_what_it_waits_for():
+    from datetime import date as d
+    fc = {x["initiative"]: x for x in forecast(P)}
+    waiting = [x for x in fc.values() if "waits_for" in x]
+    assert waiting
+    for x in waiting:
+        up = fc[x["waits_for"]]
+        assert d.fromisoformat(x["p50"]) >= d.fromisoformat(up["p50"])
+        assert d.fromisoformat(x["p85"]) >= d.fromisoformat(up["p85"])
 
 
 def test_skill_capacity_finds_a_constraint_over_100pct():
