@@ -13,6 +13,7 @@ a chat match the numbers in the forum. Tools are read-only.
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -40,7 +41,14 @@ server = MCPServer(
 
 @lru_cache(maxsize=1)
 def _portfolio():
-    return build()
+    """Recorded history, overlaid with live Jira state when PMO_SOURCE=jira and Jira is configured,
+    so answers match the dashboard and the steering pack built in the same run."""
+    p = build()
+    if os.getenv("PMO_SOURCE") == "jira":
+        from connectors import jira
+        if jira.configured():
+            jira.pull(p)
+    return p
 
 
 @lru_cache(maxsize=1)
