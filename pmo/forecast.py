@@ -29,7 +29,8 @@ def forecast(p: Portfolio, seed: int = 11, throughput_factor: dict = None):
     rnd = random.Random(seed)
     cur = current_sprint(p)
     sprint_end = {s.number: s.end for s in p.sprints}
-    out = []
+    samples: dict = {}
+    meta: dict = {}
     for ini in p.initiatives:
         # committed release scope: everything planned for this initiative up to two sprints ahead
         remaining = [i for i in p.items if i.initiative_id == ini.id and not i.done and i.sprint <= cur + 2]
@@ -43,27 +44,41 @@ def forecast(p: Portfolio, seed: int = 11, throughput_factor: dict = None):
         hist = [h * fct for h in hist]
         if not any(hist):
             continue                                  # no throughput history: a forecast would never finish
-        sprints_needed = []
+        runs = []
         for _ in range(TRIALS):
             left, n = len(remaining), 0
             while left > 0:
                 left -= rnd.choice(hist)
                 n += 1
-            sprints_needed.append(n)
-        sprints_needed.sort()
+            runs.append(n)
+        samples[ini.id] = runs
+        meta[ini.id] = (ini, len(remaining))
 
-        def finish(k):
-            # end date of the sprint in which the work completes; past the planned calendar, extend in 14-day sprints
-            last = cur + k - 1
-            return sprint_end.get(last, sprint_end[max(sprint_end)] + timedelta(days=14 * (last - max(sprint_end))))
+    # An open dependency means the work can't finish before what it waits for: in each simulated future the
+    # initiative ends no earlier than its dependency, so a slower dependency moves the dependent's dates too.
+    waits_for = {r.initiative_id: r.depends_on for r in p.risks
+                 if r.kind == "dependency" and r.depends_on and not r.closed}
+    for iid, up in waits_for.items():
+        if iid in samples and up in samples:
+            samples[iid] = [max(a, b) for a, b in zip(samples[iid], samples[up], strict=True)]
 
-        def to_date(q, sprints_needed=sprints_needed):
-            return finish(sprints_needed[min(len(sprints_needed) - 1, int(q * len(sprints_needed)))])
-        p50, p85 = to_date(0.50), to_date(0.85)
-        on_time = sum(1 for k in sprints_needed if finish(k) <= ini.target_date)
-        prob = round(100 * on_time / TRIALS)
-        out.append({"initiative": ini.id, "name": ini.name, "remaining_items": len(remaining),
-                    "target": ini.target_date.isoformat(), "p50": p50.isoformat(), "p85": p85.isoformat(),
-                    "on_time_probability_pct": prob,
-                    "status": "on track" if prob >= 70 else ("at risk" if prob >= 30 else "off track")})
+    def finish(k):
+        # end date of the sprint in which the work completes; past the planned calendar, extend in 14-day sprints
+        last = cur + k - 1
+        return sprint_end.get(last, sprint_end[max(sprint_end)] + timedelta(days=14 * (last - max(sprint_end))))
+
+    out = []
+    for iid, runs in samples.items():
+        ini, n_left = meta[iid]
+        ranked = sorted(runs)
+        p50 = finish(ranked[min(len(ranked) - 1, int(0.50 * len(ranked)))])
+        p85 = finish(ranked[min(len(ranked) - 1, int(0.85 * len(ranked)))])
+        prob = round(100 * sum(1 for k in runs if finish(k) <= ini.target_date) / TRIALS)
+        row = {"initiative": iid, "name": ini.name, "remaining_items": n_left,
+               "target": ini.target_date.isoformat(), "p50": p50.isoformat(), "p85": p85.isoformat(),
+               "on_time_probability_pct": prob,
+               "status": "on track" if prob >= 70 else ("at risk" if prob >= 30 else "off track")}
+        if waits_for.get(iid) in samples:
+            row["waits_for"] = waits_for[iid]
+        out.append(row)
     return out

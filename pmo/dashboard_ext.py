@@ -102,7 +102,7 @@ def planning_tab(f, ext):
 <h2>Trade-off scenarios for the forum</h2>
 <p class="lead">Each scenario reruns the same Monte Carlo forecast with the capacity change applied. The PMO proposes; the forum decides; the Engineering Managers assign people.</p>
 <div class="phases">{sc}</div>
-<div class="sub" style="margin-top:6px">Scenario C shows why scenarios matter: it rescues document intake on paper, but slows the lakehouse that document intake depends on.</div>
+<div class="sub" style="margin-top:6px">Scenario C shows why dependencies belong in the forecast: lending a data engineer to AI Platform looks like it helps document intake, but document intake waits for the lakehouse, which slows, so both get worse.</div>
 <h2>Capacity by skill, next 6 sprints</h2>
 <div class="card">{sk}<div class='sub'>Black line = 100% of net capacity. Strategic work uses each initiative's skill profile from discovery; support and tech debt use the team's own mix. The constraint is <b>{_e(top['skill'])}</b> at {_e(top['load_pct'])}%, across teams, which headcount by team hides.</div></div>
 """
