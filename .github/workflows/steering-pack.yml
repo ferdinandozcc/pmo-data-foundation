@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write        # claude-code-action authenticates with OIDC
 
 concurrency:
   group: steering-pack
@@ -43,6 +44,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Follow packs/AGENT_PROMPT.md, steps 1 to 4 only (do not open a pull request; the workflow does that).
             Save the pack as packs/${{ steps.d.outputs.date }}.md.
