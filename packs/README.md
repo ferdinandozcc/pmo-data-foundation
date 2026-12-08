@@ -1,13 +1,12 @@
-# Agent-drafted steering packs
+# Steering packs
 
-Weekly steering packs drafted by an AI agent on a schedule land here as pull requests.
+Each weekly pack arrives here as a pull request from the [Weekly steering pack](../.github/workflows/steering-pack.yml) workflow.
 
-**The flow, with two human gates and one automatic one**
-1. **Schedule.** Every Monday an agent (OpenWorker in this repo's setup) reads `data/facts.json` and drafts the pack, following `AGENT_PROMPT.md`.
-2. **Gate 1, the agent's approval.** The agent asks before it writes to GitHub. Unattended runs never approve themselves; the request waits until a person answers.
-3. **Gate 2, the grounding check.** The pull request runs `check_packs.py`: a number or date that isn't in the facts, a missing off-track initiative or a missing top risk fails the check.
-4. **Gate 3, the PMO lead.** A person reads the pack and merges it. Nothing reaches leadership before that.
+1. **Draft.** Claude Code runs in GitHub Actions, reads `data/facts.json` and drafts the pack following [`AGENT_PROMPT.md`](AGENT_PROMPT.md). Before saving, it checks its own draft through the repo's MCP server.
+2. **Check.** `check_packs.py` fails the run if the pack quotes a number or date that isn't in the facts, leaves out an off-track or at-risk initiative, or misses the top risk.
+3. **Approve.** The workflow opens a pull request. A person reviews it and merges it; CODEOWNERS makes that approval required.
+4. **Publish.** Merging publishes the pack to Confluence and refreshes the dashboard.
 
-Every tool call the agent makes is logged with who approved it, which is the record the EU AI Act expects for human oversight.
+Without an API key the workflow uses the deterministic template instead of Claude, and the same check applies.
 
 `2026-11-27-example.md` is a sample pack that passes the check.

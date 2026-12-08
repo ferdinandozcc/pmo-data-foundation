@@ -1,0 +1,13 @@
+{
+  "_class": "hudson.model.FreeStyleProject",
+  "builds": [
+    {"number": 41, "result": "SUCCESS", "timestamp": 1764316800000, "duration": 420000,
+     "changeSets": [{"items": [{"timestamp": 1764295200000}, {"timestamp": 1764302400000}]}]},
+    {"number": 42, "result": "FAILURE", "timestamp": 1764403200000, "duration": 300000,
+     "changeSets": [{"items": [{"timestamp": 1764388800000}]}]},
+    {"number": 43, "result": "SUCCESS", "timestamp": 1764410400000, "duration": 360000,
+     "changeSets": [{"items": [{"timestamp": 1764406800000}]}]},
+    {"number": 44, "result": "ABORTED", "timestamp": 1764496800000, "duration": 10000, "changeSets": []},
+    {"number": 45, "result": null, "timestamp": 1764583200000, "duration": 0, "changeSets": []}
+  ]
+}

@@ -1,8 +1,8 @@
 """Tests for the parts leadership decisions rest on."""
-from pmo.generate import build
 from pmo import metrics as m
 from pmo.forecast import forecast
-from pmo.steering import facts, check, template_narrative
+from pmo.generate import build
+from pmo.steering import check, facts, template_narrative
 
 P = build()
 F = facts(P)
@@ -61,8 +61,9 @@ def test_check_catches_dropped_initiative():
 
 def test_forecast_is_internally_consistent():
     from datetime import date
-    from pmo.generate import build
+
     from pmo.forecast import forecast
+    from pmo.generate import build
     for f in forecast(build()):
         target, p50, p85 = (date.fromisoformat(f[k]) for k in ("target", "p50", "p85"))
         prob = f["on_time_probability_pct"]
@@ -118,6 +119,7 @@ def test_ai_impact_only_confirms_significant_gains():
 
 def test_check_packs_rejects_invented_numbers():
     import json
+
     from pmo.steering import check
     f = json.load(open("data/facts.json"))
     good = open("packs/2026-11-27-example.md").read()

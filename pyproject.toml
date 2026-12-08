@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pmo-data-foundation"
+version = "6.0.0"
+description = "Portfolio data model, forecasts, DORA, connectors and a grounded AI steering pack"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = []            # the core is standard library only (docs/adr/0001)
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]
+mcp = ["mcp>=2.3,<3"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10", "mcp>=2.3,<3"]
+
+[tool.setuptools]
+packages = ["pmo", "pmo_mcp", "connectors"]
+
+[tool.ruff]
+line-length = 125
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["E501", "S311"]     # S311: random is for Monte Carlo sampling, not security
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"build.py" = ["SIM115"]
+"connectors/http.py" = ["S310"]   # urlopen on a URL built from configured https base URLs
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+follow_imports = "silent"
+files = ["connectors", "pmo/dora.py", "pmo_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["pmo", "connectors", "pmo_mcp"]
+omit = ["pmo/dashboard*.py"]

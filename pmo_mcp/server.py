@@ -1,0 +1,119 @@
+"""MCP server: the PMO's numbers as tools, so an engineering or product lead can ask their own AI client.
+
+    pip install "mcp>=2.3,<3" && python -m pmo_mcp.server      # stdio
+
+Example questions in Claude Code or Claude Desktop, with this server connected:
+  "Which initiatives are off track, and what is the 85% confidence date for each?"
+  "If the Claims team's throughput drops 20%, does the claims portal still make its target?"
+  "Check this steering summary before I send it."  -> check_grounding
+
+Every answer is computed from the same model as the dashboard and the steering pack, so the numbers in
+a chat match the numbers in the forum. Tools are read-only.
+"""
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+
+from pmo import metrics as m
+from pmo import operating
+from pmo.forecast import forecast
+from pmo.generate import build
+from pmo.steering import check, facts
+
+ROOT = Path(__file__).resolve().parent.parent
+
+server = MCPServer(
+    name="pmo",
+    instructions=(
+        "Portfolio data for a software delivery organisation: forecasts (P50/P85 dates and the chance of "
+        "meeting the target), predictability, flow, capacity, data quality, DORA metrics, and a grounding check "
+        "for any text that quotes these numbers. Quote numbers exactly as returned."
+    ),
+)
+
+
+@lru_cache(maxsize=1)
+def _portfolio():
+    return build()
+
+
+@lru_cache(maxsize=1)
+def _facts() -> dict[str, Any]:
+    return json.loads(json.dumps(facts(_portfolio()), default=str))
+
+
+@server.tool(description="Headline health: predictability, flow (cycle time, ageing WIP), quality and each "
+                         "initiative's forecast status.")
+def portfolio_health() -> dict:
+    f = _facts()
+    return {"as_of": f["as_of"], "sprint": f["sprint"],
+            "predictability_pct": f["predictability"]["average_pct"],
+            "flow": {k: f["flow"][k] for k in ("cycle_time_p50", "cycle_time_p85", "wip_items", "wip_older_than_14d")},
+            "escape_rate_pct": f["quality"]["escape_rate_pct"],
+            "initiatives": [{k: x[k] for k in ("initiative", "name", "status", "p85", "target")} for x in f["forecast"]]}
+
+
+@server.tool(description="Monte Carlo forecast for one initiative (id like I3 or part of its name), or all: "
+                         "P50 and P85 dates and the chance of meeting the target date.")
+def forecast_initiative(initiative: str | None = None) -> list[dict]:
+    rows = _facts()["forecast"]
+    if initiative:
+        q = initiative.lower()
+        rows = [r for r in rows if r["initiative"].lower() == q or q in r["name"].lower()]
+        if not rows:
+            raise ToolError(f"no initiative matches '{initiative}'")
+    return rows
+
+
+@server.tool(description="What-if: rerun the forecast with one team's or initiative's throughput scaled "
+                         "(factor 0.8 = 20% slower, 1.25 = 25% faster). Returns the forecast for every initiative.")
+def what_if(team_or_initiative: str, factor: float) -> list[dict]:
+    if not 0.1 <= factor <= 3:
+        raise ToolError("factor must be between 0.1 and 3")
+    p = _portfolio()
+    ids = {t.id for t in p.teams} | {i.id for i in p.initiatives}
+    if team_or_initiative not in ids:
+        raise ToolError(f"unknown id '{team_or_initiative}'. Teams and initiatives: {', '.join(sorted(ids))}")
+    base = {r["initiative"]: r for r in _facts()["forecast"]}
+    out = []
+    for r in forecast(p, throughput_factor={team_or_initiative: factor}):
+        b = base[r["initiative"]]
+        out.append({**r, "p85_before": b["p85"], "on_time_probability_pct_before": b["on_time_probability_pct"]})
+    return out
+
+
+@server.tool(description="Share of work items per team with complete source data, and the most common gap. "
+                         "Metrics from a team below 85% should not go to leadership yet.")
+def data_quality() -> list[dict]:
+    return operating.data_quality(_portfolio())
+
+
+@server.tool(description="DORA four keys (deploy frequency, lead time, change failure rate, time to restore) "
+                         "from the last live pull of GitHub Actions.")
+def dora() -> dict:
+    path = ROOT / "data" / "dora.json"
+    if not path.exists():
+        raise ToolError("no DORA pull yet; run `PMO_DORA=live python build.py`")
+    return json.loads(path.read_text())
+
+
+@server.tool(description="Grounding check for any text that quotes portfolio numbers: lists numbers or dates "
+                         "not found in the data, off-track or at-risk initiatives it leaves out, and whether "
+                         "the top RAID item is covered.")
+def check_grounding(text: str) -> dict:
+    return check(text, _facts())
+
+
+@server.tool(description="Capacity by team over recent sprints, split by work stream, against the agreed target.")
+def capacity() -> dict:
+    return m.capacity(_portfolio())
+
+
+if __name__ == "__main__":
+    server.run("stdio")

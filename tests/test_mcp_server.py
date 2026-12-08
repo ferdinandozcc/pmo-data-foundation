@@ -1,0 +1,62 @@
+"""The PMO MCP server over a real stdio connection, and its answers against the model it wraps."""
+import asyncio
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+mcp = pytest.importorskip("mcp")   # optional dependency: the core build stays standard-library only
+
+from mcp import ClientSession  # noqa: E402
+from mcp.client.stdio import StdioServerParameters, stdio_client  # noqa: E402
+from mcp.server.mcpserver.exceptions import ToolError  # noqa: E402
+
+from pmo_mcp import server as srv  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def call(name, args=None):
+    res = asyncio.run(srv.server.call_tool(name, args or {}))
+    return [json.loads(c.text) for c in res.content]
+
+
+def test_client_connects_over_stdio_and_sees_every_tool():
+    async def go():
+        params = StdioServerParameters(command=sys.executable, args=["-m", "pmo_mcp.server"], cwd=str(ROOT),
+                                       env=dict(os.environ))
+        async with stdio_client(params) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                tools = sorted(t.name for t in (await session.list_tools()).tools)
+                res = await session.call_tool("forecast_initiative", {"initiative": "I1"})
+                return tools, json.loads(res.content[0].text)
+    tools, row = asyncio.run(go())
+    assert tools == ["capacity", "check_grounding", "data_quality", "dora", "forecast_initiative",
+                     "portfolio_health", "what_if"]
+    assert row["initiative"] == "I1" and row["p85"] >= row["p50"]
+
+
+def test_health_matches_the_steering_facts():
+    h = call("portfolio_health")[0]
+    assert h["predictability_pct"] == srv._facts()["predictability"]["average_pct"]
+
+
+def test_slower_team_never_makes_a_forecast_earlier():
+    rows = call("what_if", {"team_or_initiative": "T1", "factor": 0.5})
+    assert rows and all(r["p85"] >= r["p85_before"] for r in rows)
+
+
+def test_what_if_rejects_unknown_ids_and_silly_factors():
+    with pytest.raises(ToolError):
+        asyncio.run(srv.server.call_tool("what_if", {"team_or_initiative": "nope", "factor": 1.0}))
+    with pytest.raises(ToolError):
+        asyncio.run(srv.server.call_tool("what_if", {"team_or_initiative": "T1", "factor": 50}))
+
+
+def test_grounding_check_catches_an_invented_number():
+    ok = call("check_grounding", {"text": open(ROOT / "docs" / "steering-pack.md").read().split("Grounding check:")[0]})[0]
+    bad = call("check_grounding", {"text": "Predictability is 97.3% and everything ships 2031-01-01."})[0]
+    assert ok["passed"] and not bad["passed"] and "2031-01-01" in bad["ungrounded_numbers"]

@@ -1,6 +1,6 @@
 # Task for the weekly steering-pack agent
 
-Paste this as the task in the agent (for example OpenWorker), scheduled weekly.
+The task the weekly workflow gives Claude Code. It can also be run by hand in any agent with access to this repository.
 
 ---
 

@@ -1,9 +1,11 @@
 """Synthetic portfolio for a fictional core-insurance-platform vendor. Seeded, so every run is identical.
 Nothing here is real company data."""
-import json, random
+import json
+import random
 from dataclasses import asdict
 from datetime import date, timedelta
-from .model import (Objective, Initiative, Team, Item, Sprint, Risk, Benefit, Portfolio, AiAdoption)
+
+from .model import AiAdoption, Benefit, Initiative, Item, Objective, Portfolio, Risk, Sprint, Team
 
 SPRINT_DAYS = 14
 FIRST_SPRINT = date(2026, 6, 1)

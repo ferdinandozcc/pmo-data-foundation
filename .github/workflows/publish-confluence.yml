@@ -1,0 +1,36 @@
+# Runs only after a steering-pack PR is merged, i.e. after a person approved it.
+name: Publish approved pack to Confluence
+on:
+  push:
+    branches: [main]
+    paths: ["packs/2*.md"]
+  workflow_dispatch:
+    inputs:
+      pack: { description: "Path of the pack to publish, e.g. packs/2026-12-08.md", required: true }
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Skip cleanly when Atlassian isn't configured
+        if: env.JIRA_API_TOKEN == ''
+        run: echo "Atlassian secrets not set; nothing published." >> "$GITHUB_STEP_SUMMARY"
+      - name: Gate again, then publish
+        if: env.JIRA_API_TOKEN != ''
+        run: |
+          python check_packs.py
+          packs="${{ inputs.pack }}"
+          [ -z "$packs" ] && packs=$(git diff --name-only HEAD~1 HEAD -- 'packs/2*.md')
+          for p in $packs; do python -m connectors.confluence "$p" | tee -a "$GITHUB_STEP_SUMMARY"; done
