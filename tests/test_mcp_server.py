@@ -13,6 +13,7 @@ from mcp import ClientSession  # noqa: E402
 from mcp.client.stdio import StdioServerParameters, stdio_client  # noqa: E402
 from mcp.server.mcpserver.exceptions import ToolError  # noqa: E402
 
+from pmo.steering import template_narrative  # noqa: E402
 from pmo_mcp import server as srv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,6 +58,8 @@ def test_what_if_rejects_unknown_ids_and_silly_factors():
 
 
 def test_grounding_check_catches_an_invented_number():
-    ok = call("check_grounding", {"text": open(ROOT / "docs" / "steering-pack.md").read().split("Grounding check:")[0]})[0]
+    # The server computes facts offline; docs/steering-pack.md now comes from the weekly live run,
+    # so check the narrative the server's own facts produce instead of the committed file.
+    ok = call("check_grounding", {"text": template_narrative(srv._facts())})[0]
     bad = call("check_grounding", {"text": "Predictability is 97.3% and everything ships 2031-01-01."})[0]
     assert ok["passed"] and not bad["passed"] and "2031-01-01" in bad["ungrounded_numbers"]

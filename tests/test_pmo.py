@@ -121,7 +121,7 @@ def test_check_packs_rejects_invented_numbers():
     import json
 
     from pmo.steering import check
-    f = json.load(open("data/facts.json"))
+    f = json.load(open("packs/2026-11-27-example.facts.json"))   # each pack is checked against its own snapshot
     good = open("packs/2026-11-27-example.md").read()
     assert check(good, f)["passed"]
     assert not check(good + "\nPredictability will reach 97.3% next sprint.", f)["passed"]
