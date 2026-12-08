@@ -96,3 +96,7 @@ def test_customer_impact_turns_a_release_slip_into_insurers_to_call():
     later = {r["insurer"]: weeks(r) for r in slower["rows"]}
     assert later["Vistula Life"] >= late["Vistula Life"]
     assert ROLLOUT.days == 42
+def test_playbook_matches_the_operating_model():
+    from pmo.playbook import FILES, ROOT
+    for name, fn in FILES.items():
+        assert (ROOT / name).read_text() == fn(), f"playbook/{name} is stale: run python -m pmo.playbook"
