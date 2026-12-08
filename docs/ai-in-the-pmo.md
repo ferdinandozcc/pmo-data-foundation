@@ -21,7 +21,7 @@ The live version, with scores, baselines and controls, is the **AI in the PMO** 
 ## Controls (non-negotiable)
 - **The model writes sentences, not numbers.** Every number and date in a draft must exist in the facts, or the build fails (`pmo/steering.py`, `check`).
 - **Human review:** nothing is sent until the PMO lead approves it.
-- **Approval by default, logged.** An agent acting on the PMO's behalf asks before every action; irreversible actions always need a person, even when routine ones are auto-approved; unattended runs never approve themselves; and every tool call is logged with who approved it. This is the pattern open-source agent harnesses such as OpenWorker use, and it gives the record of human oversight the EU AI Act asks for.
+- **Approval by default, logged.** An agent acting on the PMO's behalf asks before every action; irreversible actions always need a person, even when routine ones are auto-approved; unattended runs never approve themselves; and every tool call is logged with who approved it. It gives the record of human oversight the EU AI Act asks for.
 - **Agent output goes through the same gate as everything else.** Steering packs drafted by an agent on a schedule arrive as pull requests in `packs/`, and `check_packs.py` blocks any pack with a number that isn't in the facts (see `packs/README.md`).
 - **Data protection:** only aggregated delivery data goes to the model; no personal data; GDPR and the company's AI and information-security policies apply.
 - **Measured impact:** each pilot is judged on hours saved and forecast accuracy against the baseline, then scaled or stopped.

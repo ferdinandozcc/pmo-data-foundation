@@ -8,7 +8,7 @@ Engineering metrics turned into individual targets get gamed and destroy the tru
 ## Decision
 - No metric in this repo is computed per person. The data model has teams, not assignees.
 - DORA and flow metrics are for conversations about the system: where work waits, what breaks, what to fix. They are never targets in a performance review.
-- People assignment stays with Engineering Managers (`pmo/operating.py`, decision rights; tested in `tests/test_v5.py`).
+- People assignment stays with Engineering Managers (`pmo/operating.py`, decision rights; tested in `tests/test_v5.py`, which covers the v5 operating model).
 - Data quality is published to the Engineering Managers first, before any metric reaches leadership.
 
 ## Consequences
