@@ -69,3 +69,8 @@ def test_data_quality_gates_reporting():
 def test_plan_has_four_windows_ending_in_planning_cycle():
     w = plan.first_120_days(None)
     assert [x["window"] for x in w][-1] == "Days 91 to 120" and "planning" in w[-1]["goal"].lower()
+
+
+def test_deferred_work_is_not_forecast_and_the_forecast_always_finishes():
+    ids = {r["initiative"] for r in forecast(P, throughput_factor={"I6": 0.0})}
+    assert "I6" not in ids and "I5" in ids

@@ -77,7 +77,7 @@ def scenarios(p: Portfolio):
          "cost": "Slower response on non-urgent support tickets; SLAs on urgent tickets unchanged"},
         {"name": "B. Defer release automation (I6) one quarter",
          "change": "Billing puts I6 capacity on Billing performance (I5)",
-         "factors": {"I5": defer_factor, "I6": 0.0001},
+         "factors": {"I5": defer_factor, "I6": 0.0},
          "cost": "Release automation moves to the next quarter; manual release effort stays for 3 more months"},
         {"name": "C. Lend one data engineer from Data Platform to AI Platform",
          "change": "Data Platform loses a quarter of its capacity; AI Platform gains a fifth",
