@@ -29,13 +29,13 @@ class JsonClient:
         self.timeout, self.retries = timeout, retries
         self._open = opener or urllib.request.urlopen   # injectable, so tests never touch the network
 
-    def request(self, method: str, path: str, body: Any = None) -> Any:
+    def request(self, method: str, path: str, body: Any = None, timeout: float | None = None) -> Any:
         url = path if path.startswith("http") else self.base_url + path
         data = json.dumps(body).encode() if body is not None else None
         for attempt in range(self.retries + 1):
             req = urllib.request.Request(url, data=data, method=method, headers=self.headers)
             try:
-                with self._open(req, timeout=self.timeout) as resp:
+                with self._open(req, timeout=timeout or self.timeout) as resp:
                     raw = resp.read()
                     return json.loads(raw) if raw else None
             except urllib.error.HTTPError as e:
@@ -49,8 +49,8 @@ class JsonClient:
     def get(self, path: str) -> Any:
         return self.request("GET", path)
 
-    def post(self, path: str, body: Any) -> Any:
-        return self.request("POST", path, body)
+    def post(self, path: str, body: Any, timeout: float | None = None) -> Any:
+        return self.request("POST", path, body, timeout)
 
     def put(self, path: str, body: Any) -> Any:
         return self.request("PUT", path, body)
