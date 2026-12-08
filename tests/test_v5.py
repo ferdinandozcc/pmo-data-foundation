@@ -74,3 +74,9 @@ def test_plan_has_four_windows_ending_in_planning_cycle():
 def test_deferred_work_is_not_forecast_and_the_forecast_always_finishes():
     ids = {r["initiative"] for r in forecast(P, throughput_factor={"I6": 0.0})}
     assert "I6" not in ids and "I5" in ids
+
+
+def test_playbook_matches_the_operating_model():
+    from pmo.playbook import FILES, ROOT
+    for name, fn in FILES.items():
+        assert (ROOT / name).read_text() == fn(), f"playbook/{name} is stale: run python -m pmo.playbook"

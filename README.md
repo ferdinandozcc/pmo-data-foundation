@@ -55,7 +55,7 @@ The dashboard's Engineering tab shows which sources each build used.
 | [AI in the PMO](https://ferdinandozcc.github.io/pmo-data-foundation/#ai) | Which AI use cases to pilot, the bar to scale, and a test of whether AI made teams faster |
 | [First 120 days](https://ferdinandozcc.github.io/pmo-data-foundation/#plan) | The plan, then 12-month outcomes against the baseline |
 
-How the PMO fits an existing playbook, and the 120-day plan, are in [docs/operating-model.md](docs/operating-model.md). Each responsibility of a Product PMO lead, mapped to the code, is in [docs/responsibility-map.md](docs/responsibility-map.md).
+How the PMO fits an existing playbook, and the 120-day plan, are in [docs/operating-model.md](docs/operating-model.md). The templates to start running it on day one, from the intake form to the AI use case register, are in [playbook/](playbook/README.md). Each responsibility of a Product PMO lead, mapped to the code, is in [docs/responsibility-map.md](docs/responsibility-map.md).
 
 The companion [Product Ops Cockpit](https://github.com/ferdinandozcc/product-ops-cockpit) ([live](https://ferdinandozcc.github.io/product-ops-cockpit/)) runs the weekly forum on top of these numbers.
 
