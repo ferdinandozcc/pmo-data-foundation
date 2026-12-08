@@ -1,0 +1,91 @@
+# Weekly: pull live Jira, recompute everything, have Claude Code draft the steering pack, gate it on the
+# grounding check, and open a pull request. A person approves the PR (CODEOWNERS); merging publishes
+# the pack to Confluence (publish-confluence.yml) and the refreshed dashboard to GitHub Pages.
+name: Weekly steering pack
+on:
+  schedule:
+    - cron: "17 6 * * 1"        # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: steering-pack
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[mcp]"
+
+      - name: Pull live data and rebuild (Jira overlay if configured, DORA from GitHub Actions)
+        run: PMO_SOURCE=jira PMO_DORA=live python build.py | tee build.log
+
+      - name: Pack date
+        id: d
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Draft with Claude Code (reads facts, self-checks through the pmo MCP server)
+        if: env.ANTHROPIC_API_KEY != ''
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Follow packs/AGENT_PROMPT.md, steps 1 to 4 only (do not open a pull request; the workflow does that).
+            Save the pack as packs/${{ steps.d.outputs.date }}.md.
+            Before saving, call the pmo MCP server's check_grounding tool on your draft and fix anything it flags.
+          claude_args: >-
+            --mcp-config .github/ci/mcp-ci.json
+            --allowedTools "Read,Write,mcp__pmo__check_grounding,mcp__pmo__portfolio_health,mcp__pmo__forecast_initiative"
+            --max-turns 12
+
+      - name: Fallback draft without a key (deterministic template, same gate)
+        if: env.ANTHROPIC_API_KEY == ''
+        run: |
+          { echo "# Weekly steering pack, sprint $(python -c 'import json;print(json.load(open("data/facts.json"))["sprint"])')"; echo;
+            sed -n '3,/^Grounding check:/p' docs/steering-pack.md | sed '$d'; } > packs/${{ steps.d.outputs.date }}.md
+
+      - name: Grounding gate (blocks the PR if any number is not in the data)
+        run: python check_packs.py | tee check.log
+
+      - name: Pull request description
+        env:
+          DRAFTER: ${{ env.ANTHROPIC_API_KEY != '' && 'Claude Code (claude-code-action) with the pmo MCP server' || 'the deterministic template (no API key configured)' }}
+        run: |
+          {
+            echo "Drafted by $DRAFTER."
+            echo
+            echo "**Review before merging.** Merging publishes the pack to Confluence and the refreshed dashboard to GitHub Pages."
+            echo
+            echo "### Grounding check"
+            echo '```'; cat check.log; echo '```'
+            echo "### Data pulled in this run"
+            echo '```'; grep -E "^(jira|check):" build.log || true; echo '```'
+          } > pr-body.md
+
+      - name: Open the pull request for human review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: steering-pack/${{ steps.d.outputs.date }}
+          title: "Weekly steering pack ${{ steps.d.outputs.date }}"
+          commit-message: "Weekly steering pack ${{ steps.d.outputs.date }}"
+          labels: steering-pack
+          body-path: pr-body.md
+          add-paths: |
+            packs/*.md
+            data/*.json
+            docs/index.html
+            docs/steering-pack.md

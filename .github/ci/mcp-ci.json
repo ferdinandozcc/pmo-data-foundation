@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "pmo": { "command": "python", "args": ["-m", "pmo_mcp.server"] }
+  }
+}

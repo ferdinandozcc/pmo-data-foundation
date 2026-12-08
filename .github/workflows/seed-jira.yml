@@ -1,0 +1,27 @@
+# One-off: load the portfolio's open work into the Jira sandbox. Idempotent; safe to rerun.
+name: Seed Jira sandbox
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: "Only print the plan", type: boolean, default: true }
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - run: python -m connectors.seed_jira ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Read it back through the connector
+        if: ${{ !inputs.dry_run }}
+        run: python -m connectors.jira

@@ -1,7 +1,8 @@
 """Builds a single self-contained HTML dashboard from the steering facts. No external calls."""
 import html
-from datetime import date
-from . import plan, dashboard_ext as dx
+
+from . import dashboard_ext as dx
+from . import plan
 
 STREAM_COLORS = {"strategic": "#2f5fd0", "support": "#7aa2f7", "tech_debt": "#e0a33a",
                  "training": "#59b38a", "unplanned": "#d65f5f"}
@@ -129,7 +130,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <h1>Portfolio dashboard</h1>
 <div class="meta">As of {_e(f['as_of'])} · sprint {_e(f['sprint'])} · built automatically from the portfolio data model</div>
 <div class="banner">Synthetic data for a fictional core-insurance-platform vendor. Every number below is computed from the data model; nothing is typed by hand.</div>
-<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="ai">AI in the PMO</a><a data-t="plan">First 120 days and 12 months</a></nav>
+<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="engineering">Engineering (DORA)</a><a data-t="ai">AI in the PMO</a><a data-t="plan">First 120 days and 12 months</a></nav>
 <section id="portfolio">
 <div class="tiles">{tiles}</div>
 <h2>Delivery forecast (Monte Carlo, 5,000 runs on each team's own throughput)</h2>
@@ -157,6 +158,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <section id="operating">{dx.operating_tab(f, ext)}</section>
 <section id="planning">{dx.planning_tab(f, ext)}</section>
 <section id="risk">{dx.risk_tab(f, ext)}</section>
+<section id="engineering">{dx.engineering_tab(ext)}</section>
 <section id="ai">
 <h2>AI in the PMO: identify, pilot, measure, scale</h2>
 <p class="lead">Each use case is scored, gets a baseline before anything is built, and runs a two-week pilot with human review. It scales only if it clears a threshold agreed up front. Thresholds below are set in advance; no outcome is recorded until a pilot has run.</p>

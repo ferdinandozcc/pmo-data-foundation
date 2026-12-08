@@ -1,5 +1,6 @@
 """HTML for the v5 tabs: operating model, planning and capacity, risk and releases. Same style as dashboard.py."""
 import html
+
 from . import operating as op
 
 LEVEL = {"red": ("#fbebeb", "#b3261e"), "amber": ("#f9eeda", "#9a6200"), "watch": ("#eaf0fd", "#2f5fd0"),
@@ -146,3 +147,33 @@ EXT_CSS = """
 table.inner{margin-top:8px;border:none} table.inner th,table.inner td{font-size:12.5px;padding:6px 8px}
 .phases4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} @media(max-width:900px){.phases4{grid-template-columns:1fr}}
 """
+
+
+def engineering_tab(ext):
+    """DORA four keys and data provenance: the view an engineering leader checks first."""
+    d = ext.get("dora")
+    src = ext.get("sources", {})
+    prov = "".join(f"<tr><td><b>{_e(k)}</b></td><td>{_e(v)}</td></tr>" for k, v in src.items())
+    if not d:
+        body = "<div class='card'>DORA metrics appear here when the build can reach the GitHub API (CI does).</div>"
+    else:
+        lt, ttr = d["lead_time_hours"], d["time_to_restore_hours"]
+        cfr = "n/a" if d["change_failure_rate_pct"] is None else f"{d['change_failure_rate_pct']}%"
+        tiles = "".join(
+            f"<div class='tile'><div class='lab'>{_e(a)}</div><div class='val'>{_e(b)}</div><div class='note'>{_e(c)}</div></div>"
+            for a, b, c in [
+                ("Deployment frequency", f"{d['deploys_per_week']} / week", f"{d['deploys']} successful deploys"),
+                ("Lead time for changes", f"{lt['p50']} h", f"P85 {lt['p85']} h · commit to production"),
+                ("Change failure rate", cfr, f"{d['failures']} failures in the window"),
+                ("Time to restore", f"{ttr['p50'] if ttr['p50'] is not None else 'n/a'} h", f"{ttr['open']} still open"),
+            ])
+        body = (f"<div class='tiles'>{tiles}</div><div class='sub' style='margin-top:6px'>Window {_e(d['window']['from'])} "
+                f"to {_e(d['window']['to'])} · services: {_e(', '.join(d['services']))} · sources: "
+                f"{_e(', '.join(d['sources']))}</div>")
+    return (f"<h2>Engineering delivery: DORA four keys</h2>{body}"
+            "<div class='card' style='margin-top:12px'><b>How these are used.</b> Team and system measures for "
+            "conversations about flow, never targets and never broken down by person "
+            "(<a href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/docs/adr/0004-metrics-never-judge-individuals.md'>ADR 4</a>). "
+            "Definitions are in <code>pmo/dora.py</code>; deploys and failures come from GitHub Actions (live), "
+            "Jenkins builds and LaunchDarkly kill switches (adapters in <code>connectors/</code>).</div>"
+            f"<h2>Where this page's data comes from</h2><table><tr><th>Source</th><th>Status</th></tr>{prov}</table>")
