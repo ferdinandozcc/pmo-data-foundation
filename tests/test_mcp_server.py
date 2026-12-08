@@ -35,7 +35,7 @@ def test_client_connects_over_stdio_and_sees_every_tool():
                 res = await session.call_tool("forecast_initiative", {"initiative": "I1"})
                 return tools, json.loads(res.content[0].text)
     tools, row = asyncio.run(go())
-    assert tools == ["capacity", "check_grounding", "data_quality", "dora", "forecast_initiative",
+    assert tools == ["capacity", "check_grounding", "customer_impact", "data_quality", "dora", "forecast_initiative",
                      "portfolio_health", "what_if"]
     assert row["initiative"] == "I1" and row["p85"] >= row["p50"]
 
@@ -63,3 +63,23 @@ def test_grounding_check_catches_an_invented_number():
     ok = call("check_grounding", {"text": template_narrative(srv._facts())})[0]
     bad = call("check_grounding", {"text": "Predictability is 97.3% and everything ships 2031-01-01."})[0]
     assert ok["passed"] and not bad["passed"] and "2031-01-01" in bad["ungrounded_numbers"]
+
+
+def test_ask_report_lists_tool_calls_answer_and_cost():
+    from pmo_mcp.ask_report import report
+    log = [
+        {"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "mcp__pmo__forecast_initiative", "input": {"initiative": "I3"}},
+            {"type": "tool_use", "name": "Read", "input": {"file_path": "x"}}]}},
+        {"type": "result", "result": "Document intake is at risk.", "num_turns": 4, "total_cost_usd": 0.0712},
+    ]
+    out = report(log, "What is at risk?")
+    assert '1. `forecast_initiative` {"initiative": "I3"}' in out
+    assert "Read" not in out.split("### Answer")[0]          # only portfolio tools are listed
+    assert "Document intake is at risk." in out and "4 turns, $0.07" in out
+
+
+def test_ask_report_flags_an_answer_without_tool_calls():
+    from pmo_mcp.ask_report import report
+    out = report([{"type": "result", "result": "Probably fine.", "num_turns": 1, "total_cost_usd": 0.01}], "q")
+    assert "Treat the answer as unsupported" in out

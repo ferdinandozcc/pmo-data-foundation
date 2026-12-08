@@ -13,6 +13,7 @@ a chat match the numbers in the forum. Tools are read-only.
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -21,7 +22,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from pmo import metrics as m
-from pmo import operating
+from pmo import operating, planning
 from pmo.forecast import forecast
 from pmo.generate import build
 from pmo.steering import check, facts
@@ -40,7 +41,14 @@ server = MCPServer(
 
 @lru_cache(maxsize=1)
 def _portfolio():
-    return build()
+    """Recorded history, overlaid with live Jira state when PMO_SOURCE=jira and Jira is configured,
+    so answers match the dashboard and the steering pack built in the same run."""
+    p = build()
+    if os.getenv("PMO_SOURCE") == "jira":
+        from connectors import jira
+        if jira.configured():
+            jira.pull(p)
+    return p
 
 
 @lru_cache(maxsize=1)
@@ -108,6 +116,12 @@ def dora() -> dict:
                          "the top RAID item is covered.")
 def check_grounding(text: str) -> dict:
     return check(text, _facts())
+
+
+@server.tool(description="Customer implementations that wait on a release: for each insurer, the release it needs "
+                         "at 85% confidence, the earliest go-live that allows, and whether its planned go-live moves.")
+def customer_impact() -> dict:
+    return planning.customer_impact(_portfolio(), forecast(_portfolio()))
 
 
 @server.tool(description="Capacity by team over recent sprints, split by work stream, against the agreed target.")
