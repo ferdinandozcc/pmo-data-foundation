@@ -52,7 +52,7 @@ jobs:
           claude_args: >-
             --mcp-config .github/ci/mcp-ci.json
             --allowedTools "Read,Write,mcp__pmo__check_grounding,mcp__pmo__portfolio_health,mcp__pmo__forecast_initiative"
-            --max-turns 12
+            --max-turns 25
 
       - name: Fallback draft without a key (deterministic template, same gate)
         if: env.ANTHROPIC_API_KEY == ''
