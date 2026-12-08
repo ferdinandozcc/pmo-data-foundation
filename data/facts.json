@@ -178,9 +178,10 @@
    "remaining_items": 29,
    "target": "2027-02-19",
    "p50": "2027-02-21",
-   "p85": "2027-02-21",
-   "on_time_probability_pct": 33,
-   "status": "at risk"
+   "p85": "2027-03-07",
+   "on_time_probability_pct": 16,
+   "status": "off track",
+   "waits_for": "I4"
   },
   {
    "initiative": "I4",
