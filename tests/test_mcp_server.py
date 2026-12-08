@@ -36,7 +36,7 @@ def test_client_connects_over_stdio_and_sees_every_tool():
                 return tools, json.loads(res.content[0].text)
     tools, row = asyncio.run(go())
     assert tools == ["capacity", "check_grounding", "customer_impact", "data_quality", "dora", "forecast_initiative",
-                     "portfolio_health", "what_if"]
+                     "portfolio_health", "risks_and_signals", "scenarios", "what_if"]
     assert row["initiative"] == "I1" and row["p85"] >= row["p50"]
 
 
@@ -83,3 +83,16 @@ def test_ask_report_flags_an_answer_without_tool_calls():
     from pmo_mcp.ask_report import report
     out = report([{"type": "result", "result": "Probably fine.", "num_turns": 1, "total_cost_usd": 0.01}], "q")
     assert "Treat the answer as unsupported" in out
+
+
+def test_answer_mode_checks_numbers_only_and_why_tools_explain_risk():
+    f = srv._facts()
+    top = f["forecast"][0]
+    answer = f"{top['name']} has a {top['p85']} date at 85% confidence."
+    assert srv.check_grounding(answer, full_pack=False)["passed"]
+    assert not srv.check_grounding(answer)["passed"]                      # a pack must cover more
+    assert not srv.check_grounding("It is 99.9% done.", full_pack=False)["passed"]
+    why = srv.risks_and_signals("document intake")
+    assert why["raid"] and all(r["initiative"] == "I3" for r in why["raid"])
+    assert any("Dependency" in s for w in why["early_warning"] for s in w["signals"])
+    assert any("data engineer" in s["name"] for s in srv.scenarios())

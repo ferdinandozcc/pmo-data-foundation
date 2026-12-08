@@ -81,8 +81,9 @@ def _numbers_in(obj):
     return set(re.findall(r"\d+(?:\.\d+)?", s))
 
 
-def check(narrative, f):
-    """Grounding eval: no number that isn't in the facts; every off-track/at-risk initiative and the top risk covered."""
+def check(narrative, f, full_pack=True):
+    """Grounding eval: no number that isn't in the facts. For a full steering pack (the default), every off-track or
+    at-risk initiative and the top RAID item must also be covered; a short answer is only checked for its numbers."""
     fact_text = json.dumps(f)
     dates = re.findall(r"\d{4}-\d{2}-\d{2}", narrative)
     bad_dates = [d for d in dates if d not in fact_text]
@@ -91,6 +92,8 @@ def check(narrative, f):
     allowed = _numbers_in(f) | {"85", "6", "180"}
     found = set(re.findall(r"\d+(?:\.\d+)?", rest))
     ungrounded = sorted(set(bad_dates) | {n for n in found if n not in allowed})
+    if not full_pack:
+        return {"passed": not ungrounded, "ungrounded_numbers": ungrounded}
     must = [x["name"] for x in f["forecast"] if x["status"] in ("off track", "at risk")]
     missing = [n for n in must if n.lower() not in narrative.lower()]
     top_missing = f["raid"][0]["id"] not in narrative and f["raid"][0]["description"][:30].lower() not in narrative.lower()
