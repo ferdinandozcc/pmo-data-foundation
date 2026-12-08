@@ -32,8 +32,8 @@
      "investment": "transform",
      "target_quarter": "Q1 2027",
      "p85_quarter": "Q1 2027",
-     "status": "at risk",
-     "on_time_pct": 33
+     "status": "off track",
+     "on_time_pct": 16
     },
     {
      "initiative": "Portfolio data platform (lakehouse)",
@@ -44,7 +44,7 @@
      "on_time_pct": 80
     }
    ],
-   "confidence": "medium"
+   "confidence": "low"
   },
   {
    "objective": "Predictable, high-quality releases",
@@ -91,17 +91,11 @@
      "before": 0,
      "after": 58,
      "delta": 58
-    },
-    {
-     "initiative": "Release automation and test coverage",
-     "before": 100,
-     "after": 0,
-     "delta": -100
     }
    ],
    "factors": {
     "I5": 1.91,
-    "I6": 0.0001
+    "I6": 0.0
    }
   },
   {
@@ -111,9 +105,9 @@
    "effects": [
     {
      "initiative": "Document intake automation for underwriting",
-     "before": 33,
-     "after": 84,
-     "delta": 51
+     "before": 16,
+     "after": 2,
+     "delta": -14
     },
     {
      "initiative": "Portfolio data platform (lakehouse)",
@@ -267,17 +261,89 @@
    "status": "ready"
   }
  ],
+ "customers": {
+  "rollout_weeks": 6,
+  "rows": [
+   {
+    "insurer": "Nordhavn Mutual",
+    "market": "Denmark",
+    "go_live": "2027-05-03",
+    "needs": [
+     "Billing performance and scale"
+    ],
+    "release_p85": "2027.4",
+    "earliest_go_live": "2027-06-18",
+    "weeks_late": 7,
+    "status": "moves 7 weeks",
+    "action": "Account owner calls the insurer this week, with a new date and options"
+   },
+   {
+    "insurer": "Alpenleben Versicherung",
+    "market": "Austria",
+    "go_live": "2027-06-14",
+    "needs": [
+     "Document intake automation for underwriting",
+     "Portfolio data platform (lakehouse)"
+    ],
+    "release_p85": "2027.2",
+    "earliest_go_live": "2027-04-23",
+    "weeks_late": 0,
+    "status": "on track",
+    "action": "No change"
+   },
+   {
+    "insurer": "Seguros Mirador",
+    "market": "Spain",
+    "go_live": "2027-04-26",
+    "needs": [
+     "Claims straight-through processing"
+    ],
+    "release_p85": "2027.2",
+    "earliest_go_live": "2027-04-23",
+    "weeks_late": 0,
+    "status": "on track",
+    "action": "No change"
+   },
+   {
+    "insurer": "Vistula Life",
+    "market": "Poland",
+    "go_live": "2027-03-29",
+    "needs": [
+     "Billing performance and scale"
+    ],
+    "release_p85": "2027.4",
+    "earliest_go_live": "2027-06-18",
+    "weeks_late": 12,
+    "status": "moves 12 weeks",
+    "action": "Account owner calls the insurer this week, with a new date and options"
+   },
+   {
+    "insurer": "Carpathia General",
+    "market": "Romania",
+    "go_live": "2027-06-21",
+    "needs": [
+     "Pricing rules engine upgrade"
+    ],
+    "release_p85": "2027.3",
+    "earliest_go_live": "2027-05-21",
+    "weeks_late": 0,
+    "status": "on track",
+    "action": "No change"
+   }
+  ],
+  "at_risk": 2
+ },
  "warnings": [
   {
    "initiative": "I3",
    "name": "Document intake automation for underwriting",
    "owner": "PM AI",
    "signals": [
-    "Forecast: 33% chance of the target date 2027-02-19",
+    "Forecast: 16% chance of the target date 2027-02-19",
     "Ageing work: 9 items in progress for more than 14 days",
     "Dependency: Portfolio data platform (lakehouse) lands 2027-03-07 at P85, after this needs it (2027-02-21)"
    ],
-   "weight": 4,
+   "weight": 6,
    "level": "red",
    "route": "Owner today; forum at next review if not resolved"
   },
@@ -343,7 +409,7 @@
    "kind": "risk",
    "initiative": "Document intake automation for underwriting",
    "owner": "PM AI",
-   "description": "Forecast: 33% chance of the target date 2027-02-19",
+   "description": "Forecast: 16% chance of the target date 2027-02-19",
    "status": "Draft, awaiting owner approval"
   },
   {
@@ -379,7 +445,7 @@
    "who": "CPTO",
    "question": "Progress, risk and investment, in one page",
    "lines": [
-    "3 on track, 2 at risk, 1 off track",
+    "3 on track, 1 at risk, 2 off track",
     "Top risks: R1 (EM AI); R5 (EM Data)",
     "Investment split: grow 51.7%, run 12.3%, transform 36.0%",
     "Decisions needed are in the steering pack, with options"
@@ -389,7 +455,7 @@
    "who": "Director, Product & Strategy",
    "question": "Is the roadmap still achievable with the capacity we have?",
    "lines": [
-    "Objectives at low confidence: 1 of 3",
+    "Objectives at low confidence: 2 of 3",
     "Highest load: Data Platform at 122.2% of net capacity",
     "3 trade-off scenarios ready for the forum",
     "Quarterly plan draft built on measured capacity"
