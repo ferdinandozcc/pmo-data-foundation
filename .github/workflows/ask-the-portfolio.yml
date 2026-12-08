@@ -1,0 +1,55 @@
+# Ask the portfolio a question in plain English. Claude Code answers using only the pmo MCP server's
+# read-only tools, on live Jira data, and the run summary shows the question, every tool call and the answer.
+name: Ask the portfolio
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: "Your question, e.g. Which initiatives are at risk and why?"
+        required: true
+        default: "Which initiatives are at risk of missing their target date, and why?"
+
+permissions:
+  contents: read
+  id-token: write        # claude-code-action authenticates with OIDC
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PMO_SOURCE: jira
+      JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[mcp]"
+
+      - name: Answer with Claude Code through the pmo MCP server
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            You are answering a question from a product or engineering leader about the delivery portfolio.
+            Question: ${{ inputs.question }}
+
+            Rules:
+            - Use only the pmo MCP tools for facts. Never estimate or derive a number the tools did not return.
+            - Quote numbers and dates exactly as the tools return them, and say which tool each comes from.
+            - If the tools cannot answer, say so plainly and name the data that would be needed.
+            - Answer in at most 150 words: the answer first, then the evidence, then one suggested decision.
+          claude_args: >-
+            --mcp-config .github/ci/mcp-ci.json
+            --allowedTools "mcp__pmo__portfolio_health,mcp__pmo__forecast_initiative,mcp__pmo__what_if,mcp__pmo__data_quality,mcp__pmo__dora,mcp__pmo__capacity,mcp__pmo__check_grounding"
+            --max-turns 12
+
+      - name: Report (question, tool calls, answer, cost)
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          QUESTION: ${{ inputs.question }}
+        run: python -m pmo_mcp.ask_report "${{ steps.claude.outputs.execution_file }}" "$QUESTION" >> "$GITHUB_STEP_SUMMARY"
