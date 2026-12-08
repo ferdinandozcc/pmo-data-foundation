@@ -1,0 +1,26 @@
+{
+ "window": {
+  "from": "2026-11-10",
+  "to": "2026-12-08"
+ },
+ "services": [
+  "pmo-data-foundation",
+  "product-ops-cockpit"
+ ],
+ "deploys": 28,
+ "deploys_per_week": 7.0,
+ "lead_time_hours": {
+  "p50": 0.01,
+  "p85": 0.01,
+  "n": 28
+ },
+ "change_failure_rate_pct": 0.0,
+ "failures": 0,
+ "time_to_restore_hours": {
+  "p50": null,
+  "open": 0
+ },
+ "sources": [
+  "github-actions"
+ ]
+}

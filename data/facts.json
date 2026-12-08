@@ -29,9 +29,9 @@
    },
    {
     "sprint": 11,
-    "planned": 153,
+    "planned": 145,
     "delivered": 110,
-    "pct": 71.9
+    "pct": 75.9
    },
    {
     "sprint": 12,
@@ -40,7 +40,7 @@
     "pct": 63.6
    }
   ],
-  "average_pct": 67.2
+  "average_pct": 67.9
  },
  "flow": {
   "cycle_time_p50": 6.0,
@@ -54,7 +54,7 @@
    38,
    35
   ],
-  "wip_items": 78,
+  "wip_items": 80,
   "wip_older_than_14d": 35
  },
  "quality": {
@@ -131,19 +131,19 @@
    "load_pct": 120.5
   },
   "Claims": {
-   "demand_pts": 224,
+   "demand_pts": 210,
    "capacity_pts": 180,
-   "load_pct": 124.4
+   "load_pct": 116.7
   },
   "Billing": {
-   "demand_pts": 188,
+   "demand_pts": 175,
    "capacity_pts": 150,
-   "load_pct": 125.3
+   "load_pct": 116.7
   },
   "AI Platform": {
-   "demand_pts": 149,
+   "demand_pts": 138,
    "capacity_pts": 120,
-   "load_pct": 124.2
+   "load_pct": 115.0
   },
   "Data Platform": {
    "demand_pts": 132,
@@ -165,22 +165,22 @@
   {
    "initiative": "I2",
    "name": "Claims straight-through processing",
-   "remaining_items": 24,
+   "remaining_items": 22,
    "target": "2027-03-26",
    "p50": "2027-02-21",
-   "p85": "2027-03-21",
-   "on_time_probability_pct": 93,
+   "p85": "2027-03-07",
+   "on_time_probability_pct": 97,
    "status": "on track"
   },
   {
    "initiative": "I3",
    "name": "Document intake automation for underwriting",
-   "remaining_items": 30,
+   "remaining_items": 29,
    "target": "2027-02-19",
    "p50": "2027-02-21",
-   "p85": "2027-03-07",
-   "on_time_probability_pct": 23,
-   "status": "off track"
+   "p85": "2027-02-21",
+   "on_time_probability_pct": 33,
+   "status": "at risk"
   },
   {
    "initiative": "I4",
