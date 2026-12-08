@@ -194,3 +194,10 @@ def test_a_run_of_failed_deploys_counts_once():
     ds = [Deploy("a", _t(1), False, None, "x"), Deploy("a", _t(2), False, None, "x"), Deploy("a", _t(5), True, None, "x")]
     fs = failures_from_deploys(ds)
     assert len(fs) == 1 and fs[0].restored_at == _t(5)
+
+
+def test_every_seed_label_is_a_valid_jira_label():
+    # Jira rejects labels with spaces; "AI Platform" once produced item keys like "AI -561".
+    _, stories = seed_jira.plan("PMO")
+    bad = [lab for s in stories for lab in s["fields"]["labels"] if " " in lab]
+    assert not bad, bad[:3]

@@ -8177,7 +8177,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -561",
+   "key": "AI-561",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "training",
@@ -8191,7 +8191,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -562",
+   "key": "AI-562",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "training",
@@ -8205,7 +8205,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -563",
+   "key": "AI-563",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8219,7 +8219,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -564",
+   "key": "AI-564",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8235,7 +8235,7 @@
    ]
   },
   {
-   "key": "AI -565",
+   "key": "AI-565",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8249,7 +8249,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -566",
+   "key": "AI-566",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8263,7 +8263,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -567",
+   "key": "AI-567",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8277,7 +8277,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -568",
+   "key": "AI-568",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "training",
@@ -8291,7 +8291,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -569",
+   "key": "AI-569",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8305,7 +8305,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -570",
+   "key": "AI-570",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "unplanned",
@@ -8319,7 +8319,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -571",
+   "key": "AI-571",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "unplanned",
@@ -8333,7 +8333,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -572",
+   "key": "AI-572",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8347,7 +8347,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -573",
+   "key": "AI-573",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8361,7 +8361,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -574",
+   "key": "AI-574",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8375,7 +8375,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -575",
+   "key": "AI-575",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8391,7 +8391,7 @@
    ]
   },
   {
-   "key": "AI -576",
+   "key": "AI-576",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8405,7 +8405,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -577",
+   "key": "AI-577",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8419,7 +8419,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -578",
+   "key": "AI-578",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8433,7 +8433,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -579",
+   "key": "AI-579",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "tech_debt",
@@ -8447,7 +8447,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -580",
+   "key": "AI-580",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8461,7 +8461,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -581",
+   "key": "AI-581",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8475,7 +8475,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -582",
+   "key": "AI-582",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "support",
@@ -8489,7 +8489,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -583",
+   "key": "AI-583",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8503,7 +8503,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -584",
+   "key": "AI-584",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8517,7 +8517,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -585",
+   "key": "AI-585",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8531,7 +8531,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -586",
+   "key": "AI-586",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8545,7 +8545,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -587",
+   "key": "AI-587",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8559,7 +8559,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -588",
+   "key": "AI-588",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8573,7 +8573,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -589",
+   "key": "AI-589",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8587,7 +8587,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -590",
+   "key": "AI-590",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8601,7 +8601,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -591",
+   "key": "AI-591",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8615,7 +8615,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -592",
+   "key": "AI-592",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8629,7 +8629,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -593",
+   "key": "AI-593",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "tech_debt",
@@ -8643,7 +8643,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -594",
+   "key": "AI-594",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8657,7 +8657,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -595",
+   "key": "AI-595",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8671,7 +8671,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -596",
+   "key": "AI-596",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8685,7 +8685,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -597",
+   "key": "AI-597",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8699,7 +8699,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -598",
+   "key": "AI-598",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8713,7 +8713,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -599",
+   "key": "AI-599",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8727,7 +8727,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -600",
+   "key": "AI-600",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "tech_debt",
@@ -8741,7 +8741,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -601",
+   "key": "AI-601",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8755,7 +8755,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -602",
+   "key": "AI-602",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8769,7 +8769,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -603",
+   "key": "AI-603",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8783,7 +8783,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -604",
+   "key": "AI-604",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8797,7 +8797,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -605",
+   "key": "AI-605",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8811,7 +8811,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -606",
+   "key": "AI-606",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "training",
@@ -8825,7 +8825,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -607",
+   "key": "AI-607",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8839,7 +8839,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -608",
+   "key": "AI-608",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "training",
@@ -8853,7 +8853,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -609",
+   "key": "AI-609",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8867,7 +8867,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -610",
+   "key": "AI-610",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "support",
@@ -8881,7 +8881,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -611",
+   "key": "AI-611",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8895,7 +8895,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -612",
+   "key": "AI-612",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8909,7 +8909,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -613",
+   "key": "AI-613",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "tech_debt",
@@ -8923,7 +8923,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -614",
+   "key": "AI-614",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8937,7 +8937,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -615",
+   "key": "AI-615",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8951,7 +8951,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -616",
+   "key": "AI-616",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "tech_debt",
@@ -8965,7 +8965,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -617",
+   "key": "AI-617",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -8979,7 +8979,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -618",
+   "key": "AI-618",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "unplanned",
@@ -8993,7 +8993,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -619",
+   "key": "AI-619",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9009,7 +9009,7 @@
    ]
   },
   {
-   "key": "AI -620",
+   "key": "AI-620",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9023,7 +9023,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -621",
+   "key": "AI-621",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9037,7 +9037,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -622",
+   "key": "AI-622",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "training",
@@ -9051,7 +9051,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -623",
+   "key": "AI-623",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "tech_debt",
@@ -9065,7 +9065,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -624",
+   "key": "AI-624",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9081,7 +9081,7 @@
    ]
   },
   {
-   "key": "AI -625",
+   "key": "AI-625",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9095,7 +9095,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -626",
+   "key": "AI-626",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9109,7 +9109,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -627",
+   "key": "AI-627",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9123,7 +9123,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -628",
+   "key": "AI-628",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9137,7 +9137,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -629",
+   "key": "AI-629",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9151,7 +9151,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -630",
+   "key": "AI-630",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9165,7 +9165,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -631",
+   "key": "AI-631",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9179,7 +9179,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -632",
+   "key": "AI-632",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9195,7 +9195,7 @@
    ]
   },
   {
-   "key": "AI -633",
+   "key": "AI-633",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9209,7 +9209,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -634",
+   "key": "AI-634",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "support",
@@ -9223,7 +9223,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -635",
+   "key": "AI-635",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "unplanned",
@@ -9237,7 +9237,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -636",
+   "key": "AI-636",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9251,7 +9251,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -637",
+   "key": "AI-637",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9265,7 +9265,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -638",
+   "key": "AI-638",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "tech_debt",
@@ -9279,7 +9279,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -639",
+   "key": "AI-639",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9293,7 +9293,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -640",
+   "key": "AI-640",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9307,7 +9307,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -641",
+   "key": "AI-641",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9321,7 +9321,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -642",
+   "key": "AI-642",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "tech_debt",
@@ -9335,7 +9335,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -643",
+   "key": "AI-643",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "training",
@@ -9349,7 +9349,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -644",
+   "key": "AI-644",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9363,7 +9363,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -645",
+   "key": "AI-645",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9377,7 +9377,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -646",
+   "key": "AI-646",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "tech_debt",
@@ -9391,7 +9391,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -647",
+   "key": "AI-647",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9405,7 +9405,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -648",
+   "key": "AI-648",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "unplanned",
@@ -9419,7 +9419,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -649",
+   "key": "AI-649",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9433,7 +9433,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -650",
+   "key": "AI-650",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9447,7 +9447,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -651",
+   "key": "AI-651",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9461,7 +9461,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -652",
+   "key": "AI-652",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9475,7 +9475,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -653",
+   "key": "AI-653",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9489,7 +9489,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -654",
+   "key": "AI-654",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "training",
@@ -9503,7 +9503,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -655",
+   "key": "AI-655",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9517,7 +9517,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -656",
+   "key": "AI-656",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9531,7 +9531,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -657",
+   "key": "AI-657",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9545,7 +9545,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -658",
+   "key": "AI-658",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "unplanned",
@@ -9559,7 +9559,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -659",
+   "key": "AI-659",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9573,7 +9573,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -660",
+   "key": "AI-660",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9587,7 +9587,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -661",
+   "key": "AI-661",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9601,7 +9601,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -662",
+   "key": "AI-662",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9615,7 +9615,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -663",
+   "key": "AI-663",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9629,7 +9629,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -664",
+   "key": "AI-664",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9643,7 +9643,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -665",
+   "key": "AI-665",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9657,7 +9657,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -666",
+   "key": "AI-666",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "unplanned",
@@ -9671,7 +9671,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -667",
+   "key": "AI-667",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9685,7 +9685,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -668",
+   "key": "AI-668",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9699,7 +9699,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -669",
+   "key": "AI-669",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "unplanned",
@@ -9713,7 +9713,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -670",
+   "key": "AI-670",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9727,7 +9727,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -671",
+   "key": "AI-671",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9741,7 +9741,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -672",
+   "key": "AI-672",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "training",
@@ -9755,7 +9755,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -673",
+   "key": "AI-673",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9771,7 +9771,7 @@
    ]
   },
   {
-   "key": "AI -674",
+   "key": "AI-674",
    "team_id": "T4",
    "initiative_id": null,
    "work_stream": "support",
@@ -9785,7 +9785,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -675",
+   "key": "AI-675",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9801,7 +9801,7 @@
    ]
   },
   {
-   "key": "AI -676",
+   "key": "AI-676",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9817,7 +9817,7 @@
    ]
   },
   {
-   "key": "AI -677",
+   "key": "AI-677",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9831,7 +9831,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -678",
+   "key": "AI-678",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9845,7 +9845,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -679",
+   "key": "AI-679",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9859,7 +9859,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -680",
+   "key": "AI-680",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
@@ -9873,7 +9873,7 @@
    "source_gaps": []
   },
   {
-   "key": "AI -681",
+   "key": "AI-681",
    "team_id": "T4",
    "initiative_id": "I3",
    "work_stream": "strategic",
