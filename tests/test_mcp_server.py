@@ -105,3 +105,11 @@ def test_premortem_lists_failure_modes_with_evidence_and_a_plan_item():
     assert {"Schedule", "Dependency", "Known risk"} <= cats
     assert all(m["evidence"] and m["plan_item"] for m in pm["from_the_data"])
     assert "silence" in pm["for_the_room"]                       # the data prepares; people still decide
+
+
+def test_premortem_figures_pass_the_grounding_check():
+    # found live: an answer quoting the pre-mortem's go-live dates and data completeness failed the check,
+    # because those figures were not in the facts the check reads
+    pm = srv.premortem("billing")
+    text = " ".join(m["evidence"] for m in pm["from_the_data"])
+    assert srv.check_grounding(text, full_pack=False)["passed"], srv.check_grounding(text, full_pack=False)

@@ -12,6 +12,9 @@ from .forecast import forecast
 
 
 def facts(p):
+    from .operating import data_quality
+    from .planning import customer_impact
+    fc = forecast(p)
     return {
         "as_of": p.as_of.isoformat(),
         "sprint": m.current_sprint(p),
@@ -21,11 +24,13 @@ def facts(p):
         "investment": m.investment_allocation(p),
         "capacity": m.capacity(p),
         "demand_vs_capacity": m.demand_vs_capacity(p),
-        "forecast": forecast(p),
+        "forecast": fc,
         "raid": m.raid(p),
         "benefits": m.benefits(p),
         "alignment": m.strategic_alignment(p),
         "capitalisation": m.capitalisation(p), "ai_impact": m.ai_impact(p),
+        # so an answer quoting a customer's go-live or a team's data completeness can be checked too
+        "customers": customer_impact(p, fc), "data_quality": data_quality(p),
     }
 
 
