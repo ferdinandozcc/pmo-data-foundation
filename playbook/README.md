@@ -10,6 +10,7 @@ What I would bring on day one: the templates a Product PMO needs to start runnin
 | [04 Steering pack template](04-steering-pack.md) | One page per forum, every number from the data | Every forum |
 | [05 Jira setup](05-jira-setup.md) | The fields, labels and queries the metrics need | Weeks 2 to 6 |
 | [06 AI use case register](06-ai-use-case-register.md) | Every AI use in the PMO, with its tier, owner and control | Before the first AI pilot |
+| [07 Pre-mortem](07-pre-mortem.md) | Plan ahead of the issues: imagine the date has failed, ask why, and turn the top reasons into plan items | Before every commitment and release go/no-go |
 | [Data dictionary](../docs/data-dictionary.md) | One definition per field, so two dashboards never disagree | Week 2 |
 
 **Principles.** The PMO proposes; the right person decides. No number reaches leadership without a source. Each template replaces something, never adds to it.

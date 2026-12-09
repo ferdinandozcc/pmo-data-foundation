@@ -25,6 +25,7 @@ from pmo import metrics as m
 from pmo import operating, planning, signals
 from pmo.forecast import forecast
 from pmo.generate import build
+from pmo.premortem import premortem as run_premortem
 from pmo.steering import check, facts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -132,6 +133,18 @@ def risks_and_signals(initiative: str | None = None) -> dict:
         raid = [r for r in raid if r["initiative"] in ids]
         warnings = [w for w in warnings if w["initiative"] in ids]
     return {"raid": raid, "early_warning": warnings}
+
+
+@server.tool(description="Pre-mortem starter for one initiative (id like I3 or part of its name): 'it is the target "
+                         "date and this has failed; why?' answered first by the data, with evidence and a suggested "
+                         "plan item for each failure mode. The team adds what the data can't see.")
+def premortem(initiative: str) -> dict:
+    p = _portfolio()
+    q = initiative.lower()
+    match = next((i for i in p.initiatives if q == i.id.lower() or q in i.name.lower()), None)
+    if match is None:
+        raise ToolError(f"no initiative matches {initiative!r}")
+    return json.loads(json.dumps(run_premortem(p, forecast(p), match.id), default=str))
 
 
 @server.tool(description="The trade-off scenarios prepared for the forum (support cap, deferring an initiative, "
