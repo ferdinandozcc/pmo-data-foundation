@@ -1,0 +1,89 @@
+{
+ "initiative": "I5",
+ "name": "Billing performance and scale",
+ "owner": "PM Billing",
+ "as_of": "2026-11-27",
+ "baseline": {
+  "target": "2027-02-05",
+  "on_time_pct": 0,
+  "p85": "2027-04-18",
+  "remaining_items": 14,
+  "customers": [
+   {
+    "insurer": "Nordhavn Mutual",
+    "weeks_late": 7,
+    "earliest_go_live": "2027-06-18"
+   },
+   {
+    "insurer": "Vistula Life",
+    "weeks_late": 12,
+    "earliest_go_live": "2027-06-18"
+   }
+  ]
+ },
+ "options": [
+  {
+   "name": "Re-date to the P85",
+   "change": "Target moves from 2027-02-05 to 2027-04-18",
+   "on_time_pct": 85,
+   "p85": "2027-04-18",
+   "cost": "The date moves 11 weeks",
+   "customers": [
+    {
+     "insurer": "Nordhavn Mutual",
+     "weeks_late": 7,
+     "earliest_go_live": "2027-06-18"
+    },
+    {
+     "insurer": "Vistula Life",
+     "weeks_late": 12,
+     "earliest_go_live": "2027-06-18"
+    }
+   ]
+  },
+  {
+   "name": "Cut scope to keep the date",
+   "change": "8 of the 14 committed items move to a later release",
+   "on_time_pct": 92,
+   "p85": "2027-01-24",
+   "cost": "8 of 14 items, 14 of 45 points, leave this release; the product owner chooses which",
+   "customers": [
+    {
+     "insurer": "Nordhavn Mutual",
+     "weeks_late": 0,
+     "earliest_go_live": "2027-03-26"
+    },
+    {
+     "insurer": "Vistula Life",
+     "weeks_late": 0,
+     "earliest_go_live": "2027-03-26"
+    }
+   ],
+   "items_cut": 8
+  },
+  {
+   "name": "Defer Release automation and test coverage one quarter",
+   "change": "The team moves Release automation and test coverage (I6) to the next quarter and puts its capacity on Billing performance and scale",
+   "on_time_pct": 58,
+   "p85": "2027-02-07",
+   "cost": "10 committed items of Release automation and test coverage wait one quarter",
+   "customers": [
+    {
+     "insurer": "Nordhavn Mutual",
+     "weeks_late": 0,
+     "earliest_go_live": "2027-03-26"
+    },
+    {
+     "insurer": "Vistula Life",
+     "weeks_late": 0,
+     "earliest_go_live": "2027-03-26"
+    }
+   ],
+   "deferred": "I6"
+  }
+ ],
+ "recommended": "Defer Release automation and test coverage one quarter",
+ "recommended_on_time_pct": 58,
+ "recommended_p85": "2027-02-07",
+ "rule": "Fewest customer weeks lost, then no scope cut from what customers were promised, then the highest chance of the date"
+}
