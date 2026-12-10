@@ -1,5 +1,6 @@
 """Builds a single self-contained HTML dashboard from the steering facts. No external calls."""
 import html
+from pathlib import Path
 
 from . import dashboard_ext as dx
 from . import plan
@@ -31,6 +32,12 @@ def _decision_flag(ext):
     return (f"<div class='sub' style='margin-top:14px;color:{tone}'>Decision log: {_e(lg['open'])} open actions, "
             f"{_e(lg['overdue'])} overdue, {_e(lg['reviews_due'])} decisions due for review. "
             f"<a href='#decisions'>See the Decisions tab</a>.</div>")
+
+
+def _ui(part):
+    """The shared visual layer (typeface, palette and the start-here guide), kept in pmo/ui so it stays one copy."""
+    f = Path(__file__).parent / "ui" / f"{part}.html"
+    return f.read_text(encoding="utf-8") if f.exists() else ""
 
 
 def render(pack, target_split, ext=None):
@@ -137,7 +144,7 @@ nav.tabs{{display:flex;gap:6px;margin:16px 0 4px;flex-wrap:wrap}} nav.tabs a{{pa
 section{{display:none}} section.on{{display:block}}
 .lead{{color:#3b4458;max-width:820px}} .phases{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}} @media(max-width:800px){{.phases{{grid-template-columns:1fr}}}} .ph{{font-size:16px;font-weight:700;margin:2px 0 6px}} .phase ul{{margin:0 0 8px;padding-left:18px}} .phase li{{margin-bottom:4px;font-size:13px}}
 pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:#fff;border:1px solid #e3e6ee;border-radius:10px;padding:14px;margin:0}}
-{dx.EXT_CSS}</style></head><body><div class="wrap">
+{dx.EXT_CSS}</style>{_ui("head")}</head><body><div class="wrap">
 <h1>Portfolio dashboard</h1>
 <div class="meta">As of {_e(f['as_of'])} · sprint {_e(f['sprint'])} · built automatically from the portfolio data model</div>
 <div class="banner">Synthetic data for a fictional core-insurance-platform vendor. Every number below is computed from the data model; nothing is typed by hand.</div>
@@ -198,4 +205,5 @@ t.forEach(function(a){{a.onclick=function(){{location.hash=a.dataset.t;go(a.data
 window.addEventListener('hashchange',function(){{go(location.hash.slice(1)||'portfolio')}});
 go(['portfolio','operating','planning','risk','decisions','engineering','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
 </script>
+{_ui("body")}
 </body></html>"""
