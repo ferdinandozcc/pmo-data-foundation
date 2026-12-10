@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.1.0 — 2026-12-10
+- **Decision memo** (`pmo/decision.py`, `decide.py`, Decision memo workflow, MCP tool): three costed options for an initiative that will miss its date, each rerun through the forecast with the insurers it moves, and a recommendation chosen by a fixed rule. Gated by the grounding check, opened as a pull request.
+- **RAID plan items.** Each entry can carry its plan item and a report-back date, shown on the dashboard. The Billing pre-mortem's top three reasons are logged as R8, R9 and R3.
+
 ## 6.0.0 — 2026-12-08
 - **Live data.** Jira Cloud connector (current state overlaid on recorded history), Confluence Cloud publisher, GitHub Actions deploys; Jenkins and LaunchDarkly adapters. Standard library only.
 - **DORA four keys** (`pmo/dora.py`) and an Engineering tab on the dashboard showing where each number came from.
