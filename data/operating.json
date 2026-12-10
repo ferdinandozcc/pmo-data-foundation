@@ -570,5 +570,79 @@
     "Each AI use case has a control and a scale threshold"
    ]
   }
- ]
+ ],
+ "decisions": {
+  "as_of": "2026-12-10",
+  "decisions": [
+   {
+    "id": "D1",
+    "date": "2026-12-10",
+    "question": "Billing performance and scale has a 0% chance of its target date. Re-date it, cut its scope, or defer the team's other work?",
+    "chosen": "Defer Release automation and test coverage one quarter",
+    "why": "It keeps both insurers on their go-live without cutting the scope they were promised. The target moves to the new P85, 2027-02-07, in the same decision.",
+    "decided_by": "CPTO, chairing the portfolio forum",
+    "memo": "docs/decisions/2026-12-10-I5.md",
+    "review_date": "2027-01-08",
+    "review_trigger": "Reopen if Billing's chance of its new date falls below 70%",
+    "state": "in progress",
+    "open_actions": 5,
+    "overdue_actions": 0
+   }
+  ],
+  "actions": [
+   {
+    "id": "D1.1",
+    "action": "Change the Billing target to 2027-02-07 in Jira and on the roadmap",
+    "owner": "PM Billing",
+    "due": "2026-12-11",
+    "done": null,
+    "decision": "D1",
+    "state": "open",
+    "days_overdue": 0
+   },
+   {
+    "id": "D1.2",
+    "action": "Tell Platform and the release managers that release automation moves one quarter",
+    "owner": "PMO lead",
+    "due": "2026-12-11",
+    "done": null,
+    "decision": "D1",
+    "state": "open",
+    "days_overdue": 0
+   },
+   {
+    "id": "D1.3",
+    "action": "Move the committed release automation items to next quarter and put the team on Billing",
+    "owner": "EM Billing",
+    "due": "2026-12-14",
+    "done": null,
+    "decision": "D1",
+    "state": "open",
+    "days_overdue": 0
+   },
+   {
+    "id": "D1.4",
+    "action": "Tell Nordhavn Mutual and Vistula Life the plan and confirm their go-live dates",
+    "owner": "Account owners",
+    "due": "2026-12-15",
+    "done": null,
+    "decision": "D1",
+    "state": "open",
+    "days_overdue": 0
+   },
+   {
+    "id": "D1.5",
+    "action": "Agree a support range per sprint for Billing and name a support owner (R9)",
+    "owner": "EM Billing",
+    "due": "2026-12-18",
+    "done": null,
+    "decision": "D1",
+    "state": "open",
+    "days_overdue": 0
+   }
+  ],
+  "open": 5,
+  "overdue": 0,
+  "reviews_due": 0
+ }
 }
