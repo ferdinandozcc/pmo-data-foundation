@@ -29,6 +29,7 @@ On 8 December 2026 the weekly workflow ran on live data for the first time.
 | File | What to look for |
 |---|---|
 | [`steering-pack.yml`](.github/workflows/steering-pack.yml) | The weekly run: pull Jira, recompute, Claude Code drafts the pack, a check blocks any number not in the data, and a pull request waits for a person. Merging publishes to Confluence |
+| [`early-warning.yml`](.github/workflows/early-warning.yml) | The daily check: recompute the forecast on live Jira and open or update one issue for an initiative's owner when its odds fall below 50% or drop more than 10 points. The owner hears first; the forum only if it stays open. No model involved |
 | [`pmo/steering.py`](pmo/steering.py) | `check()`: the model writes sentences, code computes numbers, and every number or date in a draft must exist in the facts |
 | [`pmo/forecast.py`](pmo/forecast.py) | Monte Carlo on each team's real throughput: P50 and P85 dates and the chance of hitting the target |
 | [`pmo/dora.py`](pmo/dora.py) and [`connectors/`](connectors) | DORA's four keys from GitHub Actions, Jenkins and LaunchDarkly; Jira and Confluence Cloud clients. Standard library only |
