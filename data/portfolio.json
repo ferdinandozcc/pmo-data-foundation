@@ -11638,7 +11638,9 @@
    "impact": 5,
    "raised": "2026-09-14",
    "closed": null,
-   "depends_on": "I4"
+   "depends_on": "I4",
+   "plan": null,
+   "due": null
   },
   {
    "id": "R2",
@@ -11650,7 +11652,9 @@
    "impact": 4,
    "raised": "2026-10-05",
    "closed": null,
-   "depends_on": null
+   "depends_on": null,
+   "plan": null,
+   "due": null
   },
   {
    "id": "R3",
@@ -11662,7 +11666,9 @@
    "impact": 3,
    "raised": "2026-10-20",
    "closed": null,
-   "depends_on": null
+   "depends_on": null,
+   "plan": "Fixed performance-test days for Billing, or a second environment costed for the forum",
+   "due": "2026-12-18"
   },
   {
    "id": "R4",
@@ -11674,7 +11680,9 @@
    "impact": 4,
    "raised": "2026-08-03",
    "closed": null,
-   "depends_on": null
+   "depends_on": null,
+   "plan": null,
+   "due": null
   },
   {
    "id": "R5",
@@ -11686,7 +11694,9 @@
    "impact": 5,
    "raised": "2026-11-02",
    "closed": null,
-   "depends_on": null
+   "depends_on": null,
+   "plan": null,
+   "due": null
   },
   {
    "id": "R6",
@@ -11698,7 +11708,37 @@
    "impact": 3,
    "raised": "2026-07-06",
    "closed": "2026-09-01",
-   "depends_on": null
+   "depends_on": null,
+   "plan": null,
+   "due": null
+  },
+  {
+   "id": "R8",
+   "kind": "risk",
+   "initiative_id": "I5",
+   "owner": "PM Billing",
+   "description": "The target date is not supported by the team's throughput",
+   "probability": 5,
+   "impact": 4,
+   "raised": "2026-12-10",
+   "closed": null,
+   "depends_on": null,
+   "plan": "Decision memo to the forum: defer, cut scope or re-date",
+   "due": "2026-12-15"
+  },
+  {
+   "id": "R9",
+   "kind": "risk",
+   "initiative_id": "I5",
+   "owner": "EM Billing",
+   "description": "Billing is asked for more than it can deliver, and support takes more than the agreed share",
+   "probability": 4,
+   "impact": 4,
+   "raised": "2026-12-10",
+   "closed": null,
+   "depends_on": null,
+   "plan": "Agree a support range per sprint and name a support owner",
+   "due": "2026-12-18"
   }
  ],
  "benefits": [

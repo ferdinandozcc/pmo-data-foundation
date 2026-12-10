@@ -333,6 +333,76 @@
   ],
   "at_risk": 2
  },
+ "premortem": {
+  "initiative": "I5",
+  "name": "Billing performance and scale",
+  "owner": "PM Billing",
+  "question": "It is 2027-02-05 and Billing performance and scale has failed. Why?",
+  "as_of": "2026-11-27",
+  "from_the_data": [
+   {
+    "category": "Schedule",
+    "failure": "We committed to a date the team's own throughput doesn't support",
+    "evidence": "0% chance of 2027-02-05; P85 2027-04-18",
+    "plan_item": "Re-date to the P85 or cut scope now, before the forum commits it to customers"
+   },
+   {
+    "category": "Flow",
+    "failure": "Work started but stalled, and nobody noticed until the date",
+    "evidence": "1 item in progress for more than 14 days",
+    "plan_item": "EM reviews the ageing items this sprint: finish, split or stop each one"
+   },
+   {
+    "category": "Capacity",
+    "failure": "Billing was asked for more than it can deliver",
+    "evidence": "Billing demand at 116.7% of net capacity for the next 6 sprints",
+    "plan_item": "Bring the trade-off to the forum with options, before the sprint plan absorbs it"
+   },
+   {
+    "category": "Capacity",
+    "failure": "Support work quietly took the roadmap's capacity in Billing",
+    "evidence": "Support at 22.7% of delivered work against the agreed 15%",
+    "plan_item": "Agree a support range per sprint and name a support owner"
+   },
+   {
+    "category": "Known risk",
+    "failure": "The target date is not supported by the team's throughput",
+    "evidence": "R8, score 20, open 0 days, owner PM Billing",
+    "plan_item": "Owner confirms the mitigation and its date, or escalates at the next review"
+   },
+   {
+    "category": "Known risk",
+    "failure": "Billing is asked for more than it can deliver, and support takes more than the agreed share",
+    "evidence": "R9, score 16, open 0 days, owner EM Billing",
+    "plan_item": "Owner confirms the mitigation and its date, or escalates at the next review"
+   },
+   {
+    "category": "Known risk",
+    "failure": "Performance environment unavailable two days a week",
+    "evidence": "R3, score 12, open 38 days, owner EM Billing",
+    "plan_item": "Owner confirms the mitigation and its date, or escalates at the next review"
+   },
+   {
+    "category": "Data",
+    "failure": "Our forecast was wrong because Billing's data was incomplete",
+    "evidence": "86.1% of items complete; most common gap: epic link missing",
+    "plan_item": "EM fixes the gap before the numbers go to leadership"
+   },
+   {
+    "category": "Customer",
+    "failure": "Nordhavn Mutual found out from a missed go-live",
+    "evidence": "Earliest go-live 2027-06-18, 7 weeks late",
+    "plan_item": "Account owner calls the insurer this week with a new date and options"
+   },
+   {
+    "category": "Customer",
+    "failure": "Vistula Life found out from a missed go-live",
+    "evidence": "Earliest go-live 2027-06-18, 12 weeks late",
+    "plan_item": "Account owner calls the insurer this week with a new date and options"
+   }
+  ],
+  "for_the_room": "Write your own reasons first, in silence. The data only sees what is already measured: vendors, morale, unclear requirements and decisions waiting on people are yours to add."
+ },
  "warnings": [
   {
    "initiative": "I3",
@@ -404,7 +474,7 @@
  ],
  "raid_drafts": [
   {
-   "id": "R7",
+   "id": "R9",
    "action": "New entry",
    "kind": "risk",
    "initiative": "Document intake automation for underwriting",
@@ -423,7 +493,7 @@
   },
   {
    "id": "R8",
-   "action": "New entry",
+   "action": "Update R8",
    "kind": "risk",
    "initiative": "Billing performance and scale",
    "owner": "PM Billing",
@@ -446,7 +516,7 @@
    "question": "Progress, risk and investment, in one page",
    "lines": [
     "3 on track, 1 at risk, 2 off track",
-    "Top risks: R1 (EM AI); R5 (EM Data)",
+    "Top risks: R8 (PM Billing); R9 (EM Billing)",
     "Investment split: grow 51.7%, run 12.3%, transform 36.0%",
     "Decisions needed are in the steering pack, with options"
    ]
