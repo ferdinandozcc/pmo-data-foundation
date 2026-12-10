@@ -72,6 +72,36 @@ def operating_tab(f, ext):
 """
 
 
+ROUTE_STYLE = {"One-off": ("#f0f2f8", "#5c667a"), "Reusable capability": ("#e5f4e4", "#1f7a3d"),
+               "Product feature": ("#eaf0fd", "#2f5fd0"), "Forum decides": ("#f9eeda", "#9a6200")}
+
+
+def _requests(t):
+    if not t or not t["rows"]:
+        return ""
+    rows = ""
+    for r in t["rows"]:
+        bg, fg = ROUTE_STYLE[r["route"]]
+        others = ", ".join(r["also_asked_by"])
+        route = r["route"] + (f" ({r['form']})" if r["form"] else "")
+        rows += (f"<tr><td><b>{_e(r['title'])}</b><div class='sub'>{_e(r['from'])}"
+                 f"{' · also ' + _e(others) if others else ''}</div></td>"
+                 f"<td>{_e(r['insurers'])}</td><td>{'Yes' if r['touches_core'] else 'No'}</td>"
+                 f"<td>{'Yes, goes in the AI register' if r['needs_ai'] else 'No'}</td>"
+                 f"<td>{_chip(route, bg, fg)}<div class='sub'>{_e(r['what_happens'])}</div></td>"
+                 f"<td>{_e(r['weeks_saved']) if r['weeks_saved'] else ''}</td></tr>")
+    plural = {"One-off": ("one-off", "one-offs"), "Reusable capability": ("reusable capability", "reusable capabilities"),
+              "Product feature": ("product feature", "product features"),
+              "Forum decides": ("request for the forum to decide", "requests for the forum to decide")}
+    counts = ", ".join(f"{v} {plural[k][v != 1]}" for k, v in t["routes"].items())
+    return f"""
+<h2>Customer requests: a one-off, a reusable capability or a product feature</h2>
+<p class="lead">Every insurer request gets the same three questions at intake: how many insurers want it, whether it changes the core platform, and whether it needs AI. The route is computed from the answers, so the same request gets the same answer whoever asks. This quarter: {_e(counts)}. Building once what several insurers asked for saves about {_e(t['weeks_saved'])} team-weeks of repeated work.</p>
+<table><tr><th>Request</th><th>Insurers</th><th>Changes the core</th><th>Needs AI</th><th>Route</th><th>Team-weeks saved</th></tr>{rows}</table>
+<div class="sub" style="margin-top:6px">{_e(t['note'])} How intake works: <a href="https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/playbook/01-intake-form.md">playbook/01-intake-form.md</a>.</div>
+"""
+
+
 def planning_tab(f, ext):
     okr = ""
     for o in ext["okr"]:
@@ -95,6 +125,7 @@ def planning_tab(f, ext):
         f"<div class='row'><span class='rl'>{_e(r['skill'])}</span>{_bar(r['load_pct'], '#b3261e' if r['load_pct'] > 120 else '#9a6200' if r['load_pct'] > 100 else '#2f5fd0')}"
         f"<span class='rv'>{_e(r['demand_pts'])} / {_e(r['capacity_pts'])} pts · {_e(r['load_pct'])}%</span></div>" for r in ext["skills"])
     top = ext["skills"][0]
+    req = _requests(ext.get("requests"))
     return f"""
 <h2>Quarterly planning: objectives and OKRs into a capacity-aligned roadmap</h2>
 <p class="lead">Each objective, the initiatives that serve it, and where they land at 85% confidence. Confidence is set by the weakest initiative: an objective is only as safe as its riskiest delivery.</p>
@@ -105,7 +136,7 @@ def planning_tab(f, ext):
 <div class="sub" style="margin-top:6px">Scenario C shows why dependencies belong in the forecast: lending a data engineer to AI Platform looks like it helps document intake, but document intake waits for the lakehouse, which slows, so both get worse.</div>
 <h2>Capacity by skill, next 6 sprints</h2>
 <div class="card">{sk}<div class='sub'>Black line = 100% of net capacity. Strategic work uses each initiative's skill profile from discovery; support and tech debt use the team's own mix. The constraint is <b>{_e(top['skill'])}</b> at {_e(top['load_pct'])}%, across teams, which headcount by team hides.</div></div>
-"""
+{req}"""
 
 
 def risk_tab(f, ext):
@@ -135,7 +166,7 @@ def risk_tab(f, ext):
 <div class="sub" style="margin-bottom:6px">{freeze}</div>
 <table><tr><th>Initiative</th><th>Planned release</th><th>Likely release (P85)</th><th>Dependency sequencing</th><th>Who to tell</th></tr>{rr}</table>
 <div class="sub" style="margin-top:6px">Release go/no-go criteria (scope frozen, test coverage, open defects by severity, dependencies closed) are agreed with QA and the Director of Engineering before the freeze, not on the day.</div>
-{_customers(ext.get("customers"))}{_premortem(ext.get("premortem"))}"""
+{_customers(ext.get("customers"), ext.get("customer_decisions"))}{_premortem(ext.get("premortem"))}"""
 
 
 def _premortem(pm):
@@ -152,19 +183,32 @@ def _premortem(pm):
 """
 
 
-def _customers(c):
+def _decided(r, dec):
+    d = (dec or {}).get(r["insurer"])
+    if not d or r["weeks_late"] == 0:
+        return ""
+    late = "on time" if d["weeks_late"] == 0 else f"{d['weeks_late']} weeks late"
+    return (f"<div class='sub' style='color:#1f7a3d'>Decision {_e(d['decision'])} ({_e(d['date'])}): earliest go-live "
+            f"{_e(d['earliest_go_live'])}, {late}</div>")
+
+
+def _customers(c, dec=None):
     """Customer implementations waiting on a release: a slip becomes a list of insurers to call."""
     if not c:
         return ""
+    held = [r["insurer"] for r in c["rows"] if r["weeks_late"] and (dec or {}).get(r["insurer"], {}).get("weeks_late") == 0]
+    after = (f" The forum's decision keeps {len(held)} of them on time ({', '.join(held)}): the green line under each status "
+             "is what the decision commits to, and the forecast catches up once the deferred work leaves the plan in Jira."
+             if held else "")
     rows = "".join(
         f"<tr><td><b>{_e(r['insurer'])}</b><div class='sub'>{_e(r['market'])}</div></td>"
         f"<td>{_e(', '.join(r['needs']))}</td><td>{_e(r['go_live'])}</td><td>{_e(r['release_p85'])}</td>"
         f"<td>{_e(r['earliest_go_live'] or 'n/a')}</td>"
-        f"<td>{_chip(r['status'], *(('#e5f4e4', '#1f7a3d') if r['weeks_late'] == 0 else ('#fbebeb', '#b3261e')))}</td>"
+        f"<td>{_chip(r['status'], *(('#e5f4e4', '#1f7a3d') if r['weeks_late'] == 0 else ('#fbebeb', '#b3261e')))}{_decided(r, dec)}</td>"
         f"<td>{_e(r['action'])}</td></tr>" for r in c["rows"])
     return f"""
 <h2>Customer impact: which insurers' go-lives move</h2>
-<p class="lead">A release slip is not an internal date. Each customer implementation needs certain initiatives, and goes live {c['rollout_weeks']} weeks after the code freeze of the release that carries them, for UAT, migration and deployment at the insurer. {c['at_risk']} of {len(c['rows'])} implementations move at the 85% confidence date, so their account owners call the insurer this week, before the insurer finds out from a missed date.</p>
+<p class="lead">A release slip is not an internal date. Each customer implementation needs certain initiatives, and goes live {c['rollout_weeks']} weeks after the code freeze of the release that carries them, for UAT, migration and deployment at the insurer. {c['at_risk']} of {len(c['rows'])} implementations move at the 85% confidence date, so their account owners call the insurer this week, before the insurer finds out from a missed date.{after}</p>
 <table><tr><th>Insurer</th><th>Needs</th><th>Planned go-live</th><th>Release (P85)</th><th>Earliest go-live</th><th>Status</th><th>Action</th></tr>{rows}</table>
 <div class="sub" style="margin-top:6px">Fictional insurers. The rollout window is an assumption to replace with each implementation's own plan.</div>
 """
