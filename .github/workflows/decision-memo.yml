@@ -1,0 +1,59 @@
+# On demand: after a pre-mortem, write the decision memo for one initiative from live Jira. Three options, each
+# rerun through the forecast, and a recommendation chosen by a rule in code. No model is involved. The memo is
+# gated on the grounding check and opened as a pull request; merging it is the PMO lead's approval to table it.
+name: Decision memo
+on:
+  workflow_dispatch:
+    inputs:
+      initiative:
+        description: "Initiative id, for example I5"
+        required: true
+        default: I5
+      issue:
+        description: "Issue the memo answers, for example 24 (optional)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  memo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PMO_SOURCE: jira
+      JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+
+      - name: Write the memo from live data and check it
+        run: |
+          set -o pipefail
+          python decide.py "${{ inputs.initiative }}" | tee memo.log
+
+      - name: Pull request description
+        run: |
+          {
+            echo "Decision memo for ${{ inputs.initiative }}, written from live Jira by \`decide.py\`. No model was involved."
+            [ -n "${{ inputs.issue }}" ] && echo && echo "Answers #${{ inputs.issue }}."
+            echo
+            echo "**Review before merging.** Merging means the memo goes to the forum as written."
+            echo
+            echo '```'; grep -E "^(jira|check):" memo.log || true; echo '```'
+          } > pr-body.md
+
+      - name: Open the pull request for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: decision-memo/${{ inputs.initiative }}
+          title: "Decision memo: ${{ inputs.initiative }}"
+          commit-message: "Decision memo for ${{ inputs.initiative }}"
+          labels: decision-memo
+          body-path: pr-body.md
+          add-paths: docs/decisions/*

@@ -95,11 +95,19 @@ def build(seed: int = 7) -> Portfolio:
         Risk("R1", "dependency", "I3", "EM AI", "Document intake needs the lakehouse ingestion API from Data Platform",
              3, 5, date(2026, 9, 14), depends_on="I4"),
         Risk("R2", "risk", "I1", "PM Policy", "Pricing engine UAT with pilot insurer may slip if test data is late", 3, 4, date(2026, 10, 5)),
-        Risk("R3", "issue", "I5", "EM Billing", "Performance environment unavailable two days a week", 4, 3, date(2026, 10, 20)),
+        Risk("R3", "issue", "I5", "EM Billing", "Performance environment unavailable two days a week", 4, 3, date(2026, 10, 20),
+             plan="Fixed performance-test days for Billing, or a second environment costed for the forum",
+             due=date(2026, 12, 18)),
         Risk("R4", "assumption", "I2", "PM Claims", "Pilot insurer accepts phased rollout of straight-through claims", 2, 4, date(2026, 8, 3)),
         Risk("R5", "risk", "I4", "EM Data", "GDPR data-processing review for model training data not yet scheduled", 3, 5, date(2026, 11, 2)),
         Risk("R6", "dependency", "I6", "EM Platform", "Release automation waits on CI runner capacity from IT", 2, 3, date(2026, 7, 6),
              closed=date(2026, 9, 1), depends_on=None),
+        # Billing pre-mortem, 10 December 2026: the top three reasons are R8, R9 and R3 (docs/decisions)
+        Risk("R8", "risk", "I5", "PM Billing", "The target date is not supported by the team's throughput", 5, 4,
+             date(2026, 12, 10), plan="Decision memo to the forum: defer, cut scope or re-date", due=date(2026, 12, 15)),
+        Risk("R9", "risk", "I5", "EM Billing", "Billing is asked for more than it can deliver, and support takes "
+             "more than the agreed share", 4, 4, date(2026, 12, 10),
+             plan="Agree a support range per sprint and name a support owner", due=date(2026, 12, 18)),
     ]
     p.benefits = [
         Benefit("I1", "Days to configure a new product", 60, 30, None),

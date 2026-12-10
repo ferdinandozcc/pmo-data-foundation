@@ -72,6 +72,8 @@ class Risk:                 # RAID: risks, assumptions, issues, dependencies
     raised: date
     closed: date | None = None
     depends_on: str | None = None   # initiative id, for dependencies
+    plan: str | None = None         # the plan item agreed for it: a mitigation, a signal to watch or a change now
+    due: date | None = None         # when the owner reports back on the plan item
 
 
 @dataclass

@@ -63,7 +63,8 @@ def render(pack, target_split, ext=None):
                   for k, v in f["investment"].items())
     raid_rows = "".join(
         f"<tr><td>{_e(r['id'])}</td><td>{_e(r['kind'])}</td><td>{_e(r['description'])}</td><td>{_e(r['owner'])}</td>"
-        f"<td>{_e(r['score'])}</td><td>{_e(r['age_days'])}d</td></tr>" for r in f["raid"])
+        f"<td>{_e(r['score'])}</td><td>{_e(r['age_days'])}d</td>"
+        f"<td>{_e(r.get('plan') or '–')}{' · by ' + _e(r['due']) if r.get('due') else ''}</td></tr>" for r in f["raid"])
     ben_rows = "".join(
         f"<tr><td>{_e(b['metric'])}</td><td>{_e(b['baseline'])}</td><td>{_e(b['target'])}</td>"
         f"<td>{_e(b['actual'] if b['actual'] is not None else '–')}</td><td>{_e(b['status'])}</td></tr>"
@@ -150,7 +151,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <div><h2>Capitalisation: capex vs opex</h2><div class="card">{capx}</div></div>
 </div>
 <h2>RAID log (open items, ranked by probability × impact)</h2>
-<table><tr><th>ID</th><th>Type</th><th>Description</th><th>Owner</th><th>Score</th><th>Age</th></tr>{raid_rows}</table>
+<table><tr><th>ID</th><th>Type</th><th>Description</th><th>Owner</th><th>Score</th><th>Age</th><th>Plan item</th></tr>{raid_rows}</table>
 <h2>Steering pack draft {verdict}</h2>
 <pre>{_e(pack['narrative'])}</pre>
 <div class="note" style="margin-top:6px">{_e(pack['review'])}</div>

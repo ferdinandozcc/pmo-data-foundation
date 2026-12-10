@@ -114,8 +114,9 @@ def raid(p: Portfolio):
     open_ = [r for r in p.risks if not r.closed]
     ranked = sorted(open_, key=lambda r: r.probability * r.impact, reverse=True)
     return [{"id": r.id, "kind": r.kind, "initiative": r.initiative_id, "owner": r.owner,
-             "score": r.probability * r.impact, "age_days": (p.as_of - r.raised).days,
-             "description": r.description} for r in ranked]
+             "score": r.probability * r.impact, "age_days": max(0, (p.as_of - r.raised).days),
+             "description": r.description, "plan": r.plan, "due": r.due.isoformat() if r.due else None}
+            for r in ranked]
 
 
 def benefits(p: Portfolio):

@@ -23,6 +23,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from pmo import metrics as m
 from pmo import operating, planning, signals
+from pmo.decision import decision_memo as run_decision_memo
 from pmo.forecast import forecast
 from pmo.generate import build
 from pmo.premortem import premortem as run_premortem
@@ -145,6 +146,19 @@ def premortem(initiative: str) -> dict:
     if match is None:
         raise ToolError(f"no initiative matches {initiative!r}")
     return json.loads(json.dumps(run_premortem(p, forecast(p), match.id), default=str))
+
+
+@server.tool(description="Decision memo for one initiative (id like I5 or part of its name): three costed options "
+                         "(re-date to the P85, cut scope to keep the date, defer the team's other initiative), each "
+                         "rerun through the forecast with the insurers whose go-live moves, and the recommendation "
+                         "chosen by a fixed rule.")
+def decision_memo(initiative: str) -> dict:
+    p = _portfolio()
+    q = initiative.lower()
+    match = next((i for i in p.initiatives if q == i.id.lower() or q in i.name.lower()), None)
+    if match is None:
+        raise ToolError(f"no initiative matches {initiative!r}")
+    return json.loads(json.dumps(run_decision_memo(p, match.id), default=str))
 
 
 @server.tool(description="The trade-off scenarios prepared for the forum (support cap, deferring an initiative, "

@@ -15,7 +15,9 @@ Before a date is committed, imagine it has already passed and the work has faile
 5. **Score and choose (5 minutes).** Likelihood times impact, 1 to 5 each. Keep the top three.
 6. **Turn each into a plan item (8 minutes).** An owner, a date, and one of three things: a mitigation, an early signal to watch, or a change to the plan now (move a dependency earlier, add a buffer, cut scope).
 
-**Same day.** The top three go into the RAID log with their owners. The date is committed only after that.
+**Same day.** The top three go into the RAID log with their owners, a plan item and a date to report back. The date is committed only after that.
+
+**Next forum.** If the pre-mortem shows the date won't hold, run the Decision memo workflow for the initiative. It writes three options, each costed and rerun through the forecast, and recommends one by a fixed rule. The fewest customer weeks lost comes first, then no scope cut from what customers were promised, then the highest chance of the date. The memo arrives as a pull request. Merging it means it goes to the forum as written, and the forum still decides.
 
 ## The data-driven starter
 
