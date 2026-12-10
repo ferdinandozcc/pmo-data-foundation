@@ -8,6 +8,8 @@ At risk: Pricing rules engine upgrade, 56% chance of meeting 2027-03-19.
 Demand exceeds capacity over the next six sprints for: Policy, Claims, Billing, AI Platform, Data Platform.
 Top RAID item (R8, score 20): The target date is not supported by the team's throughput. Owner: PM Billing.
 Decided (D1): Defer Release automation and test coverage one quarter. 2 actions open, 0 overdue; review on 2027-01-08.
+  Open action D1.4, Account owners, due 2026-12-15: Tell Nordhavn Mutual and Vistula Life the plan and confirm their go-live dates.
+  Open action D1.5, EM Billing, due 2026-12-18: Agree a support range per sprint for Billing and name a support owner (R9).
 Decisions needed: re-scope or re-date Document intake automation for underwriting, and confirm capacity trade-offs.
 
 Grounding check: {"passed": true, "ungrounded_numbers": [], "missing_initiatives": [], "top_risk_missing": false, "missing_decisions": []}
