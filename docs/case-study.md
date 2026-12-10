@@ -4,7 +4,7 @@ Fictional company and data: a core-insurance software vendor with five insurers 
 
 ## The situation
 
-On Thursday 10 December the daily forecast gave Billing performance and scale a 0% chance of its 5 February date. Two insurers depended on it. The question for the PMO was not whether Billing was late, but how fast the right people could hear it, choose an option and tell the customers, without a status meeting.
+On Thursday 10 December the daily forecast gave Billing performance and scale a 0% chance of its 5 February date. Two insurers depended on it: re-dated as it stood, Nordhavn Mutual's go-live would move 7 weeks and Vistula Life's 12. The question for the PMO was not whether Billing was late, but how fast the right people could hear it, choose an option and tell the customers, without a status meeting.
 
 ## The week, step by step
 
@@ -14,11 +14,11 @@ On Thursday 10 December the daily forecast gave Billing performance and scale a 
 | Signal | The daily check opened an issue for each owner with the evidence. Nothing went to leadership first | [#24](https://github.com/ferdinandozcc/pmo-data-foundation/issues/24), [#25](https://github.com/ferdinandozcc/pmo-data-foundation/issues/25) |
 | Diagnose | A pre-mortem turned the warning into three causes, each with an owner and a date in the RAID log | [#34](https://github.com/ferdinandozcc/pmo-data-foundation/pull/34) |
 | Options | A memo put three costed options in front of the forum, with the odds of each computed in code, not by the model | [Memo](decisions/2026-12-10-I5.md) |
-| Decide | The forum deferred release automation one quarter. The log records why, who decided, and five actions with owners and dates | [Decision log](decisions/log.json), [#37](https://github.com/ferdinandozcc/pmo-data-foundation/pull/37) |
-| Tell the customers | Notes to Nordhavn Mutual (moves 7 weeks) and Vistula Life (moves 12 weeks), approved before sending | [#40](https://github.com/ferdinandozcc/pmo-data-foundation/pull/40) |
+| Decide | The forum deferred release automation one quarter, which keeps both insurers on their dates without cutting their scope. The log records why, who decided, five actions with owners and dates, and a trigger to reopen it if the odds fall below 70% | [Decision log](decisions/log.json), [#37](https://github.com/ferdinandozcc/pmo-data-foundation/pull/37) |
+| Tell the customers | Notes to Nordhavn Mutual and Vistula Life that their go-lives hold, approved before sending. Vistula's margin is 3 days, so its note promises a second confirmation after the review on 8 January | [#40](https://github.com/ferdinandozcc/pmo-data-foundation/pull/40) |
 | Close the loop | The steering pack reports the decision and its actions instead of asking again, and every AI use has a cost, an effect and its controls | [#42](https://github.com/ferdinandozcc/pmo-data-foundation/pull/42), [AI tab](https://ferdinandozcc.github.io/pmo-data-foundation/#ai) |
 
-From the first signal to a decision with owners took one afternoon. The insurers heard the new dates from us the same day.
+From the first signal to a decision with owners took one afternoon. The insurers heard from us the same day that their dates hold, before any rumour reached them.
 
 ## What the AI did, and what it cost
 
