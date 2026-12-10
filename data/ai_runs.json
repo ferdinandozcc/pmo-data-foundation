@@ -4,10 +4,19 @@
  "approved_outputs": {
   "Weekly steering pack": {
    "count": 4,
-   "evidence": "pull requests #9, #18, #36 and #38, merged after review"
+   "evidence": "pull requests #9, #18, #36, #38, merged after review"
   }
  },
  "runs": [
+  {
+   "run": 48645055464,
+   "workflow": "Weekly steering pack",
+   "date": "2026-12-10",
+   "conclusion": "success",
+   "cost_usd": 0.2279,
+   "turns": 9,
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48645055464"
+  },
   {
    "run": 48541027070,
    "workflow": "Weekly steering pack",
@@ -27,58 +36,13 @@
    "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48535549581"
   },
   {
-   "run": 48155662971,
-   "workflow": "Weekly steering pack",
-   "date": "2026-12-08",
+   "run": 48535328652,
+   "workflow": "Decision memo",
+   "date": "2026-12-10",
    "conclusion": "success",
-   "cost_usd": 0.1957,
-   "turns": 10,
-   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48155662971"
-  },
-  {
-   "run": 48154835630,
-   "workflow": "Weekly steering pack",
-   "date": "2026-12-08",
-   "conclusion": "success",
-   "cost_usd": 0.1343,
-   "turns": 6,
-   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48154835630"
-  },
-  {
-   "run": 47988813286,
-   "workflow": "Weekly steering pack",
-   "date": "2026-12-08",
-   "conclusion": "success",
-   "cost_usd": 0.244,
-   "turns": 13,
-   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47988813286"
-  },
-  {
-   "run": 47986774459,
-   "workflow": "Weekly steering pack",
-   "date": "2026-12-08",
-   "conclusion": "success",
-   "cost_usd": 0.2938,
-   "turns": 14,
-   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47986774459"
-  },
-  {
-   "run": 47985095445,
-   "workflow": "Weekly steering pack",
-   "date": "2026-12-08",
-   "conclusion": "failure",
-   "cost_usd": 0.2803,
-   "turns": 14,
-   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47985095445"
-  },
-  {
-   "run": 47983871497,
-   "workflow": "Weekly steering pack",
-   "date": "2026-12-08",
-   "conclusion": "failure",
    "cost_usd": null,
    "turns": null,
-   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47983871497"
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48535328652"
   },
   {
    "run": 48525520450,
@@ -97,6 +61,24 @@
    "cost_usd": 0.0913,
    "turns": 5,
    "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48256316675"
+  },
+  {
+   "run": 48155662971,
+   "workflow": "Weekly steering pack",
+   "date": "2026-12-08",
+   "conclusion": "success",
+   "cost_usd": 0.1957,
+   "turns": 10,
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48155662971"
+  },
+  {
+   "run": 48154835630,
+   "workflow": "Weekly steering pack",
+   "date": "2026-12-08",
+   "conclusion": "success",
+   "cost_usd": 0.1343,
+   "turns": 6,
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48154835630"
   },
   {
    "run": 48154381765,
@@ -144,13 +126,40 @@
    "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48152259387"
   },
   {
-   "run": 48535328652,
-   "workflow": "Decision memo",
-   "date": "2026-12-10",
+   "run": 47988813286,
+   "workflow": "Weekly steering pack",
+   "date": "2026-12-08",
    "conclusion": "success",
+   "cost_usd": 0.244,
+   "turns": 13,
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47988813286"
+  },
+  {
+   "run": 47986774459,
+   "workflow": "Weekly steering pack",
+   "date": "2026-12-08",
+   "conclusion": "success",
+   "cost_usd": 0.2938,
+   "turns": 14,
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47986774459"
+  },
+  {
+   "run": 47985095445,
+   "workflow": "Weekly steering pack",
+   "date": "2026-12-08",
+   "conclusion": "failure",
+   "cost_usd": 0.2803,
+   "turns": 14,
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47985095445"
+  },
+  {
+   "run": 47983871497,
+   "workflow": "Weekly steering pack",
+   "date": "2026-12-08",
+   "conclusion": "failure",
    "cost_usd": null,
    "turns": null,
-   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48535328652"
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47983871497"
   }
  ]
 }

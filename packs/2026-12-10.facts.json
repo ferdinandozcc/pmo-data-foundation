@@ -282,6 +282,17 @@
    "due": "2026-12-18"
   },
   {
+   "id": "R10",
+   "kind": "risk",
+   "initiative": "I5",
+   "owner": "Account owner, Vistula Life",
+   "score": 12,
+   "age_days": 0,
+   "description": "Vistula Life's go-live holds after decision D1, but with days of margin, not weeks",
+   "plan": "Confirm the date with Vistula Life after the D1 review",
+   "due": "2027-01-08"
+  },
+  {
    "id": "R4",
    "kind": "assumption",
    "initiative": "I2",
@@ -405,6 +416,44 @@
    "verdict": "No clear change yet"
   }
  ],
+ "decision_log": {
+  "decisions": [
+   {
+    "id": "D1",
+    "question": "Billing performance and scale has a 0% chance of its target date. Re-date it, cut its scope, or defer the team's other work?",
+    "chosen": "Defer Release automation and test coverage one quarter",
+    "decided_by": "CPTO, chairing the portfolio forum",
+    "review_date": "2027-01-08",
+    "state": "in progress",
+    "open_actions": 2,
+    "overdue_actions": 0
+   }
+  ],
+  "overdue_actions": []
+ },
+ "ai_ledger": {
+  "spend_eur_month": 2253.02,
+  "decisions": {
+   "Scale": 1,
+   "Keep measuring": 1,
+   "Hold": 2,
+   "Extend the pilot": 1,
+   "Keep": 2,
+   "No model needed": 1
+  },
+  "held": [
+   {
+    "id": "AI3",
+    "name": "AI-drafted data migration scripts",
+    "why": "until 1 missing control is in place; also slower than before so far"
+   },
+   {
+    "id": "AI5",
+    "name": "Life underwriting risk scoring assistant",
+    "why": "until 3 missing controls are in place"
+   }
+  ]
+ },
  "customers": {
   "rollout_weeks": 6,
   "rows": [
