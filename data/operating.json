@@ -829,23 +829,23 @@
     "risk": "minimal",
     "risk_reason": null,
     "personal_data": false,
-    "cost_eur_month": 1.55,
+    "cost_eur_month": 1.4,
     "cost_basis": "measured cost per approved pack, times 4 weekly packs",
     "effect": {
      "kind": "runs",
-     "runs": 9,
-     "succeeded": 7,
+     "runs": 10,
+     "succeeded": 8,
      "failed": 2,
-     "cost_usd": 1.7,
-     "per_output_usd": 0.42,
-     "outputs": 4,
-     "output_evidence": "pull requests #9, #18, #36, #38, merged after review",
+     "cost_usd": 1.9,
+     "per_output_usd": 0.38,
+     "outputs": 5,
+     "output_evidence": "pull requests #9, #18, #36, #38, #43, merged after review",
      "first": "2026-12-08",
      "last": "2026-12-10",
      "links": [
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48646073221",
       "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48645055464",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48541027070",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48535549581"
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48541027070"
      ]
     },
     "controls_required": [
@@ -929,7 +929,7 @@
    "Keep": 2,
    "No model needed": 1
   },
-  "spend_eur_month": 2253.02,
+  "spend_eur_month": 2252.87,
   "held": [
    "AI3",
    "AI5"

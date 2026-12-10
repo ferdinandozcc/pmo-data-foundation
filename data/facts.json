@@ -429,10 +429,28 @@
     "overdue_actions": 0
    }
   ],
+  "open_actions": [
+   {
+    "id": "D1.4",
+    "decision": "D1",
+    "action": "Tell Nordhavn Mutual and Vistula Life the plan and confirm their go-live dates",
+    "owner": "Account owners",
+    "due": "2026-12-15",
+    "state": "open"
+   },
+   {
+    "id": "D1.5",
+    "decision": "D1",
+    "action": "Agree a support range per sprint for Billing and name a support owner (R9)",
+    "owner": "EM Billing",
+    "due": "2026-12-18",
+    "state": "open"
+   }
+  ],
   "overdue_actions": []
  },
  "ai_ledger": {
-  "spend_eur_month": 2253.02,
+  "spend_eur_month": 2252.87,
   "decisions": {
    "Scale": 1,
    "Keep measuring": 1,

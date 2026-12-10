@@ -7,14 +7,14 @@
   "pmo-data-foundation",
   "product-ops-cockpit"
  ],
- "deploys": 56,
- "deploys_per_week": 14.0,
+ "deploys": 59,
+ "deploys_per_week": 14.8,
  "lead_time_hours": {
   "p50": 0.01,
   "p85": 0.01,
-  "n": 56
+  "n": 59
  },
- "change_failure_rate_pct": 1.8,
+ "change_failure_rate_pct": 1.7,
  "failures": 1,
  "time_to_restore_hours": {
   "p50": 0.05,
