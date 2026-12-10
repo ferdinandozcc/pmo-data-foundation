@@ -8,6 +8,13 @@ Portfolio status computed from delivery data instead of collected by hand: forec
 
 <a href="https://ferdinandozcc.github.io/pmo-data-foundation/"><img src="docs/hero.png" alt="The live dashboard: predictability, cycle time, ageing work in progress, escaped defects and Monte Carlo forecasts per initiative" width="100%"></a>
 
+## This week: Billing slips
+
+Billing performance and scale has fallen to a 0% chance of its target date, and two customer go-lives depend on it. This week the PMO takes it from the first signal to the forum's decision, one step a day, in the open. Each step is one issue, one pull request and one entry in the [journal](docs/journal.md).
+
+- **The plan:** [milestone "Billing recovery, week of 9 December"](https://github.com/ferdinandozcc/pmo-data-foundation/milestones)
+- **The journal:** [docs/journal.md](docs/journal.md), what happened each day and what I decided
+
 ## See a real run
 
 On 8 December 2026 the weekly workflow ran on live data for the first time.
