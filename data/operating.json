@@ -651,6 +651,135 @@
   "overdue": 0,
   "reviews_due": 0
  },
+ "customer_decisions": {
+  "Nordhavn Mutual": {
+   "decision": "D1",
+   "date": "2026-12-10",
+   "earliest_go_live": "2027-03-26",
+   "weeks_late": 0
+  },
+  "Vistula Life": {
+   "decision": "D1",
+   "date": "2026-12-10",
+   "earliest_go_live": "2027-03-26",
+   "weeks_late": 0
+  }
+ },
+ "requests": {
+  "rows": [
+   {
+    "id": "Q1",
+    "title": "Policy documents in Danish legal wording",
+    "from": "Nordhavn Mutual",
+    "also_asked_by": [],
+    "touches_core": false,
+    "needs_ai": false,
+    "effort_weeks": 3,
+    "insurers": 1,
+    "route": "One-off",
+    "form": null,
+    "what_happens": "Built and billed by the implementation team for this insurer only",
+    "ai_register": false,
+    "weeks_saved": 0
+   },
+   {
+    "id": "Q2",
+    "title": "Claims intake from scanned forms, with fields pre-filled",
+    "from": "Seguros Mirador",
+    "also_asked_by": [
+     "Vistula Life",
+     "Carpathia General"
+    ],
+    "touches_core": false,
+    "needs_ai": true,
+    "effort_weeks": 8,
+    "insurers": 3,
+    "route": "Reusable capability",
+    "form": "agent",
+    "what_happens": "Built once on the platform and offered to every insurer who needs it",
+    "ai_register": true,
+    "weeks_saved": 16
+   },
+   {
+    "id": "Q3",
+    "title": "Monthly premium instalments for life policies",
+    "from": "Vistula Life",
+    "also_asked_by": [
+     "Alpenleben Versicherung"
+    ],
+    "touches_core": true,
+    "needs_ai": false,
+    "effort_weeks": 10,
+    "insurers": 2,
+    "route": "Product feature",
+    "form": null,
+    "what_happens": "Into the product roadmap through the portfolio forum, planned against capacity",
+    "ai_register": false,
+    "weeks_saved": 10
+   },
+   {
+    "id": "Q4",
+    "title": "Export of the claims ledger to the insurer's data warehouse",
+    "from": "Alpenleben Versicherung",
+    "also_asked_by": [
+     "Nordhavn Mutual"
+    ],
+    "touches_core": false,
+    "needs_ai": false,
+    "effort_weeks": 4,
+    "insurers": 2,
+    "route": "Reusable capability",
+    "form": "accelerator",
+    "what_happens": "Built once on the platform and offered to every insurer who needs it",
+    "ai_register": false,
+    "weeks_saved": 4
+   },
+   {
+    "id": "Q5",
+    "title": "A custom pricing field only one product line uses",
+    "from": "Carpathia General",
+    "also_asked_by": [],
+    "touches_core": true,
+    "needs_ai": false,
+    "effort_weeks": 6,
+    "insurers": 1,
+    "route": "Forum decides",
+    "form": null,
+    "what_happens": "A core change for one insurer: the forum weighs the fork risk against the deal",
+    "ai_register": false,
+    "weeks_saved": 0
+   },
+   {
+    "id": "Q6",
+    "title": "Answers to brokers' policy questions from the product documentation",
+    "from": "Nordhavn Mutual",
+    "also_asked_by": [
+     "Seguros Mirador"
+    ],
+    "touches_core": false,
+    "needs_ai": true,
+    "effort_weeks": 5,
+    "insurers": 2,
+    "route": "Reusable capability",
+    "form": "agent",
+    "what_happens": "Built once on the platform and offered to every insurer who needs it",
+    "ai_register": true,
+    "weeks_saved": 5
+   }
+  ],
+  "routes": {
+   "One-off": 1,
+   "Reusable capability": 3,
+   "Product feature": 1,
+   "Forum decides": 1
+  },
+  "weeks_saved": 35,
+  "to_ai_register": [
+   "Q2",
+   "Q6"
+  ],
+  "note": "Fictional requests from fictional insurers, to show the rule. Effort is in team-weeks and is an assumption."
+ },
  "ai_ledger": {
   "rows": [
    {
@@ -829,23 +958,23 @@
     "risk": "minimal",
     "risk_reason": null,
     "personal_data": false,
-    "cost_eur_month": 1.4,
+    "cost_eur_month": 1.32,
     "cost_basis": "measured cost per approved pack, times 4 weekly packs",
     "effect": {
      "kind": "runs",
-     "runs": 10,
-     "succeeded": 8,
+     "runs": 11,
+     "succeeded": 9,
      "failed": 2,
-     "cost_usd": 1.9,
-     "per_output_usd": 0.38,
-     "outputs": 5,
-     "output_evidence": "pull requests #9, #18, #36, #38, #43, merged after review",
+     "cost_usd": 2.14,
+     "per_output_usd": 0.36,
+     "outputs": 6,
+     "output_evidence": "pull requests #9, #18, #36, #38, #43, #47, merged after review",
      "first": "2026-12-08",
      "last": "2026-12-10",
      "links": [
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48648554633",
       "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48646073221",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48645055464",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48541027070"
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48645055464"
      ]
     },
     "controls_required": [
@@ -929,7 +1058,7 @@
    "Keep": 2,
    "No model needed": 1
   },
-  "spend_eur_month": 2252.87,
+  "spend_eur_month": 2252.79,
   "held": [
    "AI3",
    "AI5"
