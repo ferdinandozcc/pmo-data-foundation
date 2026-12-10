@@ -216,13 +216,37 @@
  ],
  "raid": [
   {
+   "id": "R8",
+   "kind": "risk",
+   "initiative": "I5",
+   "owner": "PM Billing",
+   "score": 20,
+   "age_days": 0,
+   "description": "The target date is not supported by the team's throughput",
+   "plan": "Decision memo to the forum: defer, cut scope or re-date",
+   "due": "2026-12-15"
+  },
+  {
+   "id": "R9",
+   "kind": "risk",
+   "initiative": "I5",
+   "owner": "EM Billing",
+   "score": 16,
+   "age_days": 0,
+   "description": "Billing is asked for more than it can deliver, and support takes more than the agreed share",
+   "plan": "Agree a support range per sprint and name a support owner",
+   "due": "2026-12-18"
+  },
+  {
    "id": "R1",
    "kind": "dependency",
    "initiative": "I3",
    "owner": "EM AI",
    "score": 15,
    "age_days": 74,
-   "description": "Document intake needs the lakehouse ingestion API from Data Platform"
+   "description": "Document intake needs the lakehouse ingestion API from Data Platform",
+   "plan": null,
+   "due": null
   },
   {
    "id": "R5",
@@ -231,7 +255,9 @@
    "owner": "EM Data",
    "score": 15,
    "age_days": 25,
-   "description": "GDPR data-processing review for model training data not yet scheduled"
+   "description": "GDPR data-processing review for model training data not yet scheduled",
+   "plan": null,
+   "due": null
   },
   {
    "id": "R2",
@@ -240,7 +266,9 @@
    "owner": "PM Policy",
    "score": 12,
    "age_days": 53,
-   "description": "Pricing engine UAT with pilot insurer may slip if test data is late"
+   "description": "Pricing engine UAT with pilot insurer may slip if test data is late",
+   "plan": null,
+   "due": null
   },
   {
    "id": "R3",
@@ -249,7 +277,9 @@
    "owner": "EM Billing",
    "score": 12,
    "age_days": 38,
-   "description": "Performance environment unavailable two days a week"
+   "description": "Performance environment unavailable two days a week",
+   "plan": "Fixed performance-test days for Billing, or a second environment costed for the forum",
+   "due": "2026-12-18"
   },
   {
    "id": "R4",
@@ -258,7 +288,9 @@
    "owner": "PM Claims",
    "score": 8,
    "age_days": 116,
-   "description": "Pilot insurer accepts phased rollout of straight-through claims"
+   "description": "Pilot insurer accepts phased rollout of straight-through claims",
+   "plan": null,
+   "due": null
   }
  ],
  "benefits": [
@@ -371,6 +403,115 @@
    "throughput_after": 6.4,
    "p_value": 0.1,
    "verdict": "No clear change yet"
+  }
+ ],
+ "customers": {
+  "rollout_weeks": 6,
+  "rows": [
+   {
+    "insurer": "Nordhavn Mutual",
+    "market": "Denmark",
+    "go_live": "2027-05-03",
+    "needs": [
+     "Billing performance and scale"
+    ],
+    "release_p85": "2027.4",
+    "earliest_go_live": "2027-06-18",
+    "weeks_late": 7,
+    "status": "moves 7 weeks",
+    "action": "Account owner calls the insurer this week, with a new date and options"
+   },
+   {
+    "insurer": "Alpenleben Versicherung",
+    "market": "Austria",
+    "go_live": "2027-06-14",
+    "needs": [
+     "Document intake automation for underwriting",
+     "Portfolio data platform (lakehouse)"
+    ],
+    "release_p85": "2027.2",
+    "earliest_go_live": "2027-04-23",
+    "weeks_late": 0,
+    "status": "on track",
+    "action": "No change"
+   },
+   {
+    "insurer": "Seguros Mirador",
+    "market": "Spain",
+    "go_live": "2027-04-26",
+    "needs": [
+     "Claims straight-through processing"
+    ],
+    "release_p85": "2027.2",
+    "earliest_go_live": "2027-04-23",
+    "weeks_late": 0,
+    "status": "on track",
+    "action": "No change"
+   },
+   {
+    "insurer": "Vistula Life",
+    "market": "Poland",
+    "go_live": "2027-03-29",
+    "needs": [
+     "Billing performance and scale"
+    ],
+    "release_p85": "2027.4",
+    "earliest_go_live": "2027-06-18",
+    "weeks_late": 12,
+    "status": "moves 12 weeks",
+    "action": "Account owner calls the insurer this week, with a new date and options"
+   },
+   {
+    "insurer": "Carpathia General",
+    "market": "Romania",
+    "go_live": "2027-06-21",
+    "needs": [
+     "Pricing rules engine upgrade"
+    ],
+    "release_p85": "2027.3",
+    "earliest_go_live": "2027-05-21",
+    "weeks_late": 0,
+    "status": "on track",
+    "action": "No change"
+   }
+  ],
+  "at_risk": 2
+ },
+ "data_quality": [
+  {
+   "team": "Policy",
+   "items": 167,
+   "complete_pct": 97.6,
+   "top_gap": "resolved without a start date",
+   "status": "ready"
+  },
+  {
+   "team": "Claims",
+   "items": 149,
+   "complete_pct": 89.3,
+   "top_gap": "no estimate",
+   "status": "watch"
+  },
+  {
+   "team": "Billing",
+   "items": 108,
+   "complete_pct": 86.1,
+   "top_gap": "epic link missing",
+   "status": "watch"
+  },
+  {
+   "team": "AI Platform",
+   "items": 91,
+   "complete_pct": 94.5,
+   "top_gap": "no estimate",
+   "status": "ready"
+  },
+  {
+   "team": "Data Platform",
+   "items": 89,
+   "complete_pct": 97.8,
+   "top_gap": "work stream label missing",
+   "status": "ready"
   }
  ]
 }

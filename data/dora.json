@@ -1,18 +1,18 @@
 {
  "window": {
-  "from": "2026-11-10",
-  "to": "2026-12-08"
+  "from": "2026-11-12",
+  "to": "2026-12-10"
  },
  "services": [
   "pmo-data-foundation",
   "product-ops-cockpit"
  ],
- "deploys": 39,
- "deploys_per_week": 9.8,
+ "deploys": 47,
+ "deploys_per_week": 11.8,
  "lead_time_hours": {
   "p50": 0.01,
   "p85": 0.01,
-  "n": 39
+  "n": 47
  },
  "change_failure_rate_pct": 0.0,
  "failures": 0,
