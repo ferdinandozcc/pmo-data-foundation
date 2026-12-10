@@ -258,6 +258,9 @@ WHERE = [("delivery", "AI in delivery: faster implementation"),
          ("pmo", "AI in the PMO's own operations, measured from real runs")]
 
 
+CASE_STUDY = "https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/docs/case-study.md"
+
+
 def _effect(e):
     if not e:
         return "<span class='sub'>Nothing measured yet</span>"
@@ -270,7 +273,7 @@ def _effect(e):
                 f"<div class='sub'>{_e(e['sample'])} claims, {_e(e['weeks'])} weeks, {_e(e['insurers'])} insurer</div>")
     if e["kind"] == "runs":
         links = " ".join(f"<a href='{_e(u)}'>run</a>" for u in e["links"])
-        return (f"{_e(e['runs'])} runs, ${_e(e['cost_usd'])} in total, ${_e(e['per_output_usd'])} per output"
+        return (f"{_e(e['runs'])} runs, ${e['cost_usd']:.2f} in total, ${e['per_output_usd']:.2f} per output"
                 f"<div class='sub'>{_e(e['output_evidence'] or str(e['succeeded']) + ' succeeded')}. {links}</div>")
     if e["kind"] == "none":
         return "<span class='sub'>Rules written in code</span>"
@@ -309,7 +312,8 @@ def ai_ledger_html(led):
     return (f"<h2>AI value ledger: what each use costs, what it changed, and what to do next</h2>"
             f"<p class='lead'>Every AI use in the portfolio in one place, for the forum and the AI steering group. "
             f"A use scales only with measured evidence and every control its risk class needs. Today: {_e(counts)}. "
-            f"About {('€' + format(round(led['spend_eur_month']), ',')).replace(',', '.')} a month in total.</p>"
+            f"About {('€' + format(round(led['spend_eur_month']), ',')).replace(',', '.')} a month in total. "
+            f"How this was used in one real week: <a href='{CASE_STUDY}'>the Billing case study</a>.</p>"
             + "<table style='table-layout:fixed'><colgroup><col style='width:19%'><col style='width:13%'><col style='width:13%'>"
               "<col style='width:21%'><col style='width:15%'><col style='width:19%'></colgroup><tr><th>AI use</th><th>Risk class</th><th>Cost a month</th><th>Measured effect</th>"
               f"<th>Controls</th><th>Decision</th></tr>{body}</table>"

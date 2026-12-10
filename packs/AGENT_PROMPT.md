@@ -12,7 +12,7 @@ You are drafting the weekly steering pack for the PMO. Work only from the reposi
    - every initiative whose forecast status is "off track" or "at risk", by its exact name, with its chance of meeting the target and its P85 date;
    - the top RAID item (the first one in `raid`), with its owner;
    - the teams where demand exceeds capacity;
-   - what the forum already decided (`decision_log`): for each decision, the option chosen, its open and overdue actions and its review date. An initiative with a decision in the log is reported as decided, not as a decision needed again;
+   - what the forum already decided (`decision_log`): for each decision, the option chosen, its open and overdue actions and its review date. An initiative with a decision in the log is reported as decided, not as a decision needed again; its open actions (`decision_log.open_actions`) are listed under that decision, with owner and due date, and never repeated under "Decisions needed";
    - any AI use on hold in `ai_ledger.held`, with the reason, if there is one;
    - the decisions the forum still needs to take.
 3. Copy every number and date exactly as it appears in the facts. Do not round, add, average or estimate. If a number is not in the facts, leave it out.

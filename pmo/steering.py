@@ -39,6 +39,9 @@ def facts(p, today=None):
         # what the forum already decided, so the pack reports actions instead of asking again
         "decision_log": {"decisions": [{k: d[k] for k in ("id", "question", "chosen", "decided_by", "review_date", "state",
                                                           "open_actions", "overdue_actions")} for d in log["decisions"]],
+                         # every open action, so the pack reports it under its decision and never asks for it again
+                         "open_actions": [{k: a[k] for k in ("id", "decision", "action", "owner", "due", "state")}
+                                          for a in log["actions"] if a["state"] != "done"],
                          "overdue_actions": [{k: a[k] for k in ("id", "action", "owner", "due", "days_overdue")}
                                              for a in log["actions"] if a["state"] == "overdue"]},
         "ai_ledger": {"spend_eur_month": led["spend_eur_month"], "decisions": led["decisions"],
@@ -72,6 +75,9 @@ def template_narrative(f):
     for d in log.get("decisions", []):
         lines.append(f"Decided ({d['id']}): {d['chosen']}. {d['open_actions']} actions open, {d['overdue_actions']} overdue; "
                      f"review on {d['review_date']}.")
+        for act in log.get("open_actions", []):
+            if act["decision"] == d["id"]:
+                lines.append(f"  Open action {act['id']}, {act['owner']}, due {act['due']}: {act['action']}.")
     decided = " ".join(d["question"] for d in log.get("decisions", []) if d["state"] != "done")
     pending = [x["name"] for x in off if x["name"] not in decided]
     lines.append("Decisions needed: " + (f"re-scope or re-date {', '.join(pending)}, and " if pending else "")
