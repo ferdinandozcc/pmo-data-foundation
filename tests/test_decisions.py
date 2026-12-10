@@ -31,7 +31,10 @@ def test_reasons_cannot_quote_a_number_the_memo_does_not_have():
 
 
 def test_overdue_actions_are_flagged_and_listed_first():
-    st = status(LOG, date(2026, 12, 16))
+    pending = copy.deepcopy(LOG)  # the live log changes as actions close; test on a copy with none done
+    for a in pending[0]["actions"]:
+        a["done"] = None
+    st = status(pending, date(2026, 12, 16))
     assert st["overdue"] == 4 and st["actions"][0]["state"] == "overdue"
     assert st["decisions"][0]["state"] == "actions overdue"
     done = copy.deepcopy(LOG)

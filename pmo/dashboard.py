@@ -179,6 +179,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <section id="decisions">{dx.decisions_tab(ext)}</section>
 <section id="engineering">{dx.engineering_tab(ext)}</section>
 <section id="ai">
+{dx.ai_ledger_html((ext or {}).get("ai_ledger"))}
 <h2>AI in the PMO: identify, pilot, measure, scale</h2>
 <p class="lead">Each use case is scored, gets a baseline before anything is built, and runs a two-week pilot with human review. It scales only if it clears a threshold agreed up front. Thresholds below are set in advance; no outcome is recorded until a pilot has run.</p>
 <table><tr><th>Use case</th><th>Value</th><th>Feasibility</th><th>Data ready</th><th>Risk</th><th>Score</th><th>Baseline to measure</th><th>Scale only if</th><th>Control</th><th>Stage</th></tr>{ai_rows}</table>
