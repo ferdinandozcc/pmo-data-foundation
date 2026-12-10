@@ -92,7 +92,7 @@ jobs:
           } > pr-body.md
 
       - name: Open the pull request for human review
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: steering-pack/${{ steps.d.outputs.date }}
           title: "Weekly steering pack ${{ steps.d.outputs.date }}"
