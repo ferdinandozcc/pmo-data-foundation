@@ -3,11 +3,20 @@
  "refreshed": "2026-12-10",
  "approved_outputs": {
   "Weekly steering pack": {
-   "count": 5,
-   "evidence": "pull requests #9, #18, #36, #38, #43, merged after review"
+   "count": 6,
+   "evidence": "pull requests #9, #18, #36, #38, #43, #47, merged after review"
   }
  },
  "runs": [
+  {
+   "run": 48648554633,
+   "workflow": "Weekly steering pack",
+   "date": "2026-12-10",
+   "conclusion": "success",
+   "cost_usd": 0.2447,
+   "turns": 9,
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48648554633"
+  },
   {
    "run": 48646073221,
    "workflow": "Weekly steering pack",
