@@ -24,7 +24,7 @@ From the first signal to a decision with owners took one afternoon. The insurers
 
 The model drafts. Code computes every number, threshold and option, and a person approves anything that reaches leadership or a customer. Every draft passes a grounding check that fails on any number or date that is not in the data.
 
-Eight steering pack runs cost $1.47 in total, about $0.37 for each of the four packs that were approved. Seven questions to Ask the portfolio cost $0.55. The decision memo and the early warning use no model at all, because a rule in code is cheaper and easier to audit.
+By the end of 10 December, nine steering pack runs had cost $1.70 in total, including two failed runs on the first day: roughly 40 cents for each pack a person approved. Seven questions to Ask the portfolio cost $0.55. The live figures are in the [AI value ledger](https://ferdinandozcc.github.io/pmo-data-foundation/#ai), refreshed from the Actions logs every Monday. The decision memo and the early warning use no model at all, because a rule in code is cheaper and easier to audit.
 
 ## Retrospective
 
