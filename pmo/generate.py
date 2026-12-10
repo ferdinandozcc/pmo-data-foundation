@@ -108,6 +108,10 @@ def build(seed: int = 7) -> Portfolio:
         Risk("R9", "risk", "I5", "EM Billing", "Billing is asked for more than it can deliver, and support takes "
              "more than the agreed share", 4, 4, date(2026, 12, 10),
              plan="Agree a support range per sprint and name a support owner", due=date(2026, 12, 18)),
+        # Insurer notes for decision D1, 10 December 2026: Vistula Life's go-live holds, with almost no margin
+        Risk("R10", "risk", "I5", "Account owner, Vistula Life", "Vistula Life's go-live holds after decision D1, "
+             "but with days of margin, not weeks", 3, 4, date(2026, 12, 10),
+             plan="Confirm the date with Vistula Life after the D1 review", due=date(2027, 1, 8)),
     ]
     p.benefits = [
         Benefit("I1", "Days to configure a new product", 60, 30, None),

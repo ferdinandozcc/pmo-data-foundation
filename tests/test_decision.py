@@ -42,8 +42,9 @@ def test_defer_option_matches_scenario_b_in_the_planning_tab():
 def test_premortem_top_three_are_in_the_raid_log_with_owner_plan_and_date():
     p = build()
     billing = [r for r in raid(p) if r["initiative"] == "I5"]
-    assert [r["id"] for r in billing] == ["R8", "R9", "R3"]
-    assert all(r["owner"] and r["plan"] and r["due"] for r in billing)
+    top3 = [r for r in billing if r["id"] in ("R8", "R9", "R3")]
+    assert [r["id"] for r in top3] == ["R8", "R9", "R3"]
+    assert all(r["owner"] and r["plan"] and r["due"] for r in top3)
     assert forecast(p)  # the new entries don't break the forecast
 
 
