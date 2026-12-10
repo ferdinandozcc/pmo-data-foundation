@@ -8,10 +8,12 @@ Portfolio status computed from delivery data instead of collected by hand: forec
 
 <a href="https://ferdinandozcc.github.io/pmo-data-foundation/"><img src="docs/hero.png" alt="The live dashboard: predictability, cycle time, ageing work in progress, escaped defects and Monte Carlo forecasts per initiative" width="100%"></a>
 
-## This week: Billing slips
+## The week of 9 December: Billing slips
 
-Billing performance and scale has fallen to a 0% chance of its target date, and two customer go-lives depend on it. This week the PMO takes it from the first signal to the forum's decision, one step a day, in the open. Each step is one issue, one pull request and one entry in the [journal](docs/journal.md).
+Billing performance and scale fell to a 0% chance of its target date, with two insurers' go-lives depending on it. In one afternoon the PMO took it from the first signal to a decision by the forum: the owner heard first, a pre-mortem found the causes, a memo costed three options, the forum deferred other work to keep both insurers on their dates, and both insurers were told. Each step is one issue and one pull request.
 
+- **The week in one page, with the retrospective:** [docs/case-study.md](docs/case-study.md)
+- **The decision and its actions:** [docs/decisions/log.json](docs/decisions/log.json), shown on the [Decisions tab](https://ferdinandozcc.github.io/pmo-data-foundation/#decisions)
 - **The plan:** [milestone "Billing recovery, week of 9 December"](https://github.com/ferdinandozcc/pmo-data-foundation/milestones)
 - **The journal:** [docs/journal.md](docs/journal.md), what happened each day and what I decided
 
@@ -34,6 +36,8 @@ On 8 December 2026 the weekly workflow ran on live data for the first time.
 | [`pmo/forecast.py`](pmo/forecast.py) | Monte Carlo on each team's real throughput: P50 and P85 dates and the chance of hitting the target |
 | [`pmo/dora.py`](pmo/dora.py) and [`connectors/`](connectors) | DORA's four keys from GitHub Actions, Jenkins and LaunchDarkly; Jira and Confluence Cloud clients. Standard library only |
 | [`pmo_mcp/server.py`](pmo_mcp/server.py) | The same numbers as MCP tools, including a what-if on team throughput and the grounding check |
+| [`pmo/ai_ledger.py`](pmo/ai_ledger.py) and [`connectors/ai_runs.py`](connectors/ai_runs.py) | Every AI use with its cost, measured effect and the controls its EU AI Act risk class needs, and a decision computed from the three. The PMO's own model costs are read from these Actions logs every Monday |
+| [`pmo/intake.py`](pmo/intake.py) | Customer requests routed from three questions: a one-off, a reusable capability or a product feature, with the team-weeks that building once saves |
 
 Start with [ADR 4](docs/adr/0004-metrics-never-judge-individuals.md): these metrics describe teams and systems, never individuals.
 
