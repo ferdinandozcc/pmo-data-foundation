@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.2.0 — 2026-12-10
+- **Decision log** (`docs/decisions/log.json`, `pmo/decisions.py`, Decisions tab, MCP tool, playbook 08): each forum decision with its options, the choice and why, who decided, a review date and actions with owners and due dates. The build checks every entry against its decision memo and flags overdue actions. The Billing decision is the first entry.
+
 ## 6.1.0 — 2026-12-10
 - **Decision memo** (`pmo/decision.py`, `decide.py`, Decision memo workflow, MCP tool): three costed options for an initiative that will miss its date, each rerun through the forecast with the insurers it moves, and a recommendation chosen by a fixed rule. Gated by the grounding check, opened as a pull request.
 - **RAID plan items.** Each entry can carry its plan item and a report-back date, shown on the dashboard. The Billing pre-mortem's top three reasons are logged as R8, R9 and R3.
