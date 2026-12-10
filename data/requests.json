@@ -1,0 +1,11 @@
+{
+ "note": "Fictional requests from fictional insurers, to show the rule. Effort is in team-weeks and is an assumption.",
+ "requests": [
+  {"id": "Q1", "title": "Policy documents in Danish legal wording", "from": "Nordhavn Mutual", "also_asked_by": [], "touches_core": false, "needs_ai": false, "effort_weeks": 3},
+  {"id": "Q2", "title": "Claims intake from scanned forms, with fields pre-filled", "from": "Seguros Mirador", "also_asked_by": ["Vistula Life", "Carpathia General"], "touches_core": false, "needs_ai": true, "effort_weeks": 8},
+  {"id": "Q3", "title": "Monthly premium instalments for life policies", "from": "Vistula Life", "also_asked_by": ["Alpenleben Versicherung"], "touches_core": true, "needs_ai": false, "effort_weeks": 10},
+  {"id": "Q4", "title": "Export of the claims ledger to the insurer's data warehouse", "from": "Alpenleben Versicherung", "also_asked_by": ["Nordhavn Mutual"], "touches_core": false, "needs_ai": false, "effort_weeks": 4},
+  {"id": "Q5", "title": "A custom pricing field only one product line uses", "from": "Carpathia General", "also_asked_by": [], "touches_core": true, "needs_ai": false, "effort_weeks": 6},
+  {"id": "Q6", "title": "Answers to brokers' policy questions from the product documentation", "from": "Nordhavn Mutual", "also_asked_by": ["Seguros Mirador"], "touches_core": false, "needs_ai": true, "effort_weeks": 5}
+ ]
+}

@@ -39,7 +39,7 @@ def test_pmo_costs_are_the_real_runs():
     e = rows()["AI6"]["effect"]
     total = sum(x["cost_usd"] or 0 for x in RUNS["runs"] if x["workflow"] == "Weekly steering pack")
     assert e["cost_usd"] == round(total, 2)
-    assert e["per_output_usd"] == round(total / 4, 2)
+    assert e["per_output_usd"] == round(total / RUNS["approved_outputs"]["Weekly steering pack"]["count"], 2)
     assert all(u.startswith("https://github.com/") for u in e["links"])
 
 
