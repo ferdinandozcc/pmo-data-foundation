@@ -11739,6 +11739,20 @@
    "depends_on": null,
    "plan": "Agree a support range per sprint and name a support owner",
    "due": "2026-12-18"
+  },
+  {
+   "id": "R10",
+   "kind": "risk",
+   "initiative_id": "I5",
+   "owner": "Account owner, Vistula Life",
+   "description": "Vistula Life's go-live holds after decision D1, but with days of margin, not weeks",
+   "probability": 3,
+   "impact": 4,
+   "raised": "2026-12-10",
+   "closed": null,
+   "depends_on": null,
+   "plan": "Confirm the date with Vistula Life after the D1 review",
+   "due": "2027-01-08"
   }
  ],
  "benefits": [

@@ -383,6 +383,12 @@
     "plan_item": "Owner confirms the mitigation and its date, or escalates at the next review"
    },
    {
+    "category": "Known risk",
+    "failure": "Vistula Life's go-live holds after decision D1, but with days of margin, not weeks",
+    "evidence": "R10, score 12, open 0 days, owner Account owner, Vistula Life",
+    "plan_item": "Owner confirms the mitigation and its date, or escalates at the next review"
+   },
+   {
     "category": "Data",
     "failure": "Our forecast was wrong because Billing's data was incomplete",
     "evidence": "86.1% of items complete; most common gap: epic link missing",
@@ -474,7 +480,7 @@
  ],
  "raid_drafts": [
   {
-   "id": "R9",
+   "id": "R10",
    "action": "New entry",
    "kind": "risk",
    "initiative": "Document intake automation for underwriting",
@@ -585,41 +591,11 @@
     "review_date": "2027-01-08",
     "review_trigger": "Reopen if Billing's chance of its new date falls below 70%",
     "state": "in progress",
-    "open_actions": 5,
+    "open_actions": 2,
     "overdue_actions": 0
    }
   ],
   "actions": [
-   {
-    "id": "D1.1",
-    "action": "Change the Billing target to 2027-02-07 in Jira and on the roadmap",
-    "owner": "PM Billing",
-    "due": "2026-12-11",
-    "done": null,
-    "decision": "D1",
-    "state": "open",
-    "days_overdue": 0
-   },
-   {
-    "id": "D1.2",
-    "action": "Tell Platform and the release managers that release automation moves one quarter",
-    "owner": "PMO lead",
-    "due": "2026-12-11",
-    "done": null,
-    "decision": "D1",
-    "state": "open",
-    "days_overdue": 0
-   },
-   {
-    "id": "D1.3",
-    "action": "Move the committed release automation items to next quarter and put the team on Billing",
-    "owner": "EM Billing",
-    "due": "2026-12-14",
-    "done": null,
-    "decision": "D1",
-    "state": "open",
-    "days_overdue": 0
-   },
    {
     "id": "D1.4",
     "action": "Tell Nordhavn Mutual and Vistula Life the plan and confirm their go-live dates",
@@ -639,10 +615,339 @@
     "decision": "D1",
     "state": "open",
     "days_overdue": 0
+   },
+   {
+    "id": "D1.1",
+    "action": "Change the Billing target to 2027-02-07 in Jira and on the roadmap",
+    "owner": "PM Billing",
+    "due": "2026-12-11",
+    "done": "2026-12-10",
+    "decision": "D1",
+    "state": "done",
+    "days_overdue": 0
+   },
+   {
+    "id": "D1.2",
+    "action": "Tell Platform and the release managers that release automation moves one quarter",
+    "owner": "PMO lead",
+    "due": "2026-12-11",
+    "done": "2026-12-10",
+    "decision": "D1",
+    "state": "done",
+    "days_overdue": 0
+   },
+   {
+    "id": "D1.3",
+    "action": "Move the committed release automation items to next quarter and put the team on Billing",
+    "owner": "EM Billing",
+    "due": "2026-12-14",
+    "done": "2026-12-10",
+    "decision": "D1",
+    "state": "done",
+    "days_overdue": 0
    }
   ],
-  "open": 5,
+  "open": 2,
   "overdue": 0,
   "reviews_due": 0
+ },
+ "ai_ledger": {
+  "rows": [
+   {
+    "id": "AI1",
+    "name": "AI-generated regression tests",
+    "where": "delivery",
+    "team": "Policy",
+    "owner": "EM Policy",
+    "risk": "minimal",
+    "risk_reason": null,
+    "personal_data": false,
+    "cost_eur_month": 420,
+    "cost_basis": "assumption: 6 seats",
+    "effect": {
+     "kind": "impact",
+     "verdict": "Gain confirmed",
+     "cycle_change_pct": -33.3,
+     "p_value": 0.005,
+     "sprints_after": 6
+    },
+    "controls_required": [
+     "human_review",
+     "switch_off"
+    ],
+    "controls_met": [
+     "human_review",
+     "switch_off"
+    ],
+    "controls_missing": [],
+    "decision": "Scale",
+    "why": "gain confirmed against the baseline"
+   },
+   {
+    "id": "AI2",
+    "name": "AI-assisted product configuration",
+    "where": "delivery",
+    "team": "Claims",
+    "owner": "EM Claims",
+    "risk": "minimal",
+    "risk_reason": null,
+    "personal_data": false,
+    "cost_eur_month": 380,
+    "cost_basis": "assumption: 5 seats",
+    "effect": {
+     "kind": "impact",
+     "verdict": "No clear change yet",
+     "cycle_change_pct": -14.3,
+     "p_value": 0.555,
+     "sprints_after": 4
+    },
+    "controls_required": [
+     "human_review",
+     "switch_off"
+    ],
+    "controls_met": [
+     "human_review",
+     "switch_off"
+    ],
+    "controls_missing": [],
+    "decision": "Keep measuring",
+    "why": "no clear change yet"
+   },
+   {
+    "id": "AI3",
+    "name": "AI-drafted data migration scripts",
+    "where": "delivery",
+    "team": "Billing",
+    "owner": "EM Billing",
+    "risk": "minimal",
+    "risk_reason": null,
+    "personal_data": true,
+    "cost_eur_month": 300,
+    "cost_basis": "assumption: 4 seats",
+    "effect": {
+     "kind": "impact",
+     "verdict": "No clear change yet",
+     "cycle_change_pct": 70.0,
+     "p_value": 0.1,
+     "sprints_after": 5
+    },
+    "controls_required": [
+     "human_review",
+     "switch_off",
+     "eu_data"
+    ],
+    "controls_met": [
+     "human_review",
+     "switch_off"
+    ],
+    "controls_missing": [
+     "eu_data"
+    ],
+    "decision": "Hold",
+    "why": "until 1 missing control is in place; also slower than before so far"
+   },
+   {
+    "id": "AI4",
+    "name": "Claims document triage for insurers",
+    "where": "product",
+    "team": "Claims",
+    "owner": "PM Claims",
+    "risk": "limited",
+    "risk_reason": null,
+    "personal_data": true,
+    "cost_eur_month": 1150,
+    "cost_basis": "assumption: model and hosting at pilot volume",
+    "effect": {
+     "kind": "pilot",
+     "metric": "claims handled without manual triage",
+     "before_pct": 41,
+     "after_pct": 55,
+     "sample": 1900,
+     "weeks": 8,
+     "insurers": 1,
+     "change_pts": 14
+    },
+    "controls_required": [
+     "human_review",
+     "switch_off",
+     "eu_data",
+     "transparency"
+    ],
+    "controls_met": [
+     "human_review",
+     "switch_off",
+     "eu_data",
+     "transparency"
+    ],
+    "controls_missing": [],
+    "decision": "Extend the pilot",
+    "why": "one insurer is not enough evidence to scale"
+   },
+   {
+    "id": "AI5",
+    "name": "Life underwriting risk scoring assistant",
+    "where": "product",
+    "team": "Policy",
+    "owner": "PM Policy",
+    "risk": "high",
+    "risk_reason": "Risk assessment and pricing for people in life and health insurance is a high-risk use under the EU AI Act (Annex III)",
+    "personal_data": true,
+    "cost_eur_month": 0,
+    "cost_basis": "not started",
+    "effect": null,
+    "controls_required": [
+     "human_oversight",
+     "switch_off",
+     "eu_data",
+     "transparency",
+     "risk_management",
+     "data_governance",
+     "logging",
+     "conformity_assessment"
+    ],
+    "controls_met": [
+     "human_oversight",
+     "switch_off",
+     "eu_data",
+     "transparency",
+     "logging"
+    ],
+    "controls_missing": [
+     "risk_management",
+     "data_governance",
+     "conformity_assessment"
+    ],
+    "decision": "Hold",
+    "why": "until 3 missing controls are in place"
+   },
+   {
+    "id": "AI6",
+    "name": "Weekly steering pack draft",
+    "where": "pmo",
+    "team": "PMO",
+    "owner": "PMO lead",
+    "risk": "minimal",
+    "risk_reason": null,
+    "personal_data": false,
+    "cost_eur_month": 1.55,
+    "cost_basis": "measured cost per approved pack, times 4 weekly packs",
+    "effect": {
+     "kind": "runs",
+     "runs": 9,
+     "succeeded": 7,
+     "failed": 2,
+     "cost_usd": 1.7,
+     "per_output_usd": 0.42,
+     "outputs": 4,
+     "output_evidence": "pull requests #9, #18, #36, #38, merged after review",
+     "first": "2026-12-08",
+     "last": "2026-12-10",
+     "links": [
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48645055464",
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48541027070",
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48535549581"
+     ]
+    },
+    "controls_required": [
+     "human_review",
+     "switch_off"
+    ],
+    "controls_met": [
+     "human_review",
+     "switch_off"
+    ],
+    "controls_missing": [],
+    "decision": "Keep",
+    "why": "every pack passes the grounding check and a person approves the pull request"
+   },
+   {
+    "id": "AI7",
+    "name": "Ask the portfolio",
+    "where": "pmo",
+    "team": "PMO",
+    "owner": "PMO lead",
+    "risk": "minimal",
+    "risk_reason": null,
+    "personal_data": false,
+    "cost_eur_month": 1.47,
+    "cost_basis": "measured cost per answer, times an assumed 20 questions a month",
+    "effect": {
+     "kind": "runs",
+     "runs": 7,
+     "succeeded": 7,
+     "failed": 0,
+     "cost_usd": 0.55,
+     "per_output_usd": 0.08,
+     "outputs": 7,
+     "output_evidence": null,
+     "first": "2026-12-08",
+     "last": "2026-12-10",
+     "links": [
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48525520450",
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48256316675",
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48154381765"
+     ]
+    },
+    "controls_required": [
+     "human_review",
+     "switch_off"
+    ],
+    "controls_met": [
+     "human_review",
+     "switch_off"
+    ],
+    "controls_missing": [],
+    "decision": "Keep",
+    "why": "answers come only from read-only tools on the same numbers, and the run log shows every tool call"
+   },
+   {
+    "id": "AI8",
+    "name": "Decision memo and early warning",
+    "where": "pmo",
+    "team": "PMO",
+    "owner": "PMO lead",
+    "risk": "none",
+    "risk_reason": null,
+    "personal_data": false,
+    "cost_eur_month": 0,
+    "cost_basis": "no model: code computes the options and the odds",
+    "effect": {
+     "kind": "none"
+    },
+    "controls_required": [],
+    "controls_met": [],
+    "controls_missing": [],
+    "decision": "No model needed",
+    "why": "the rule is code, so there is nothing to govern or pay for"
+   }
+  ],
+  "decisions": {
+   "Scale": 1,
+   "Keep measuring": 1,
+   "Hold": 2,
+   "Extend the pilot": 1,
+   "Keep": 2,
+   "No model needed": 1
+  },
+  "spend_eur_month": 2253.02,
+  "held": [
+   "AI3",
+   "AI5"
+  ],
+  "control_names": {
+   "human_review": "A person reviews the output",
+   "human_oversight": "A person can override every decision",
+   "switch_off": "Can be switched off without stopping the core",
+   "eu_data": "Data stays in the EU",
+   "transparency": "Users are told AI is involved",
+   "risk_management": "Risk management file",
+   "data_governance": "Training data governance",
+   "logging": "Every decision logged",
+   "conformity_assessment": "Conformity assessment done"
+  },
+  "usd_to_eur": 0.92,
+  "note": "The register of every AI use in the portfolio. Fictional company data, except the PMO's own runs, which are real. Data must stay in the EU only where a use touches personal data.",
+  "runs_source": "GitHub Actions logs of this repository: the cost and turns Claude Code reports at the end of each run",
+  "runs_refreshed": "2026-12-10"
  }
 }

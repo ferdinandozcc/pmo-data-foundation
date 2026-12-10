@@ -7,6 +7,7 @@ Off track: Billing performance and scale has a 0% chance of meeting 2027-02-05; 
 At risk: Pricing rules engine upgrade, 56% chance of meeting 2027-03-19.
 Demand exceeds capacity over the next six sprints for: Policy, Claims, Billing, AI Platform, Data Platform.
 Top RAID item (R8, score 20): The target date is not supported by the team's throughput. Owner: PM Billing.
-Decisions needed: re-scope or re-date the off-track initiatives, and confirm capacity trade-offs.
+Decided (D1): Defer Release automation and test coverage one quarter. 2 actions open, 0 overdue; review on 2027-01-08.
+Decisions needed: re-scope or re-date Document intake automation for underwriting, and confirm capacity trade-offs.
 
-Grounding check: {"passed": true, "ungrounded_numbers": [], "missing_initiatives": [], "top_risk_missing": false}
+Grounding check: {"passed": true, "ungrounded_numbers": [], "missing_initiatives": [], "top_risk_missing": false, "missing_decisions": []}
