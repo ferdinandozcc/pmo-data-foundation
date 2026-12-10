@@ -45,11 +45,20 @@ def parse_log(zipped: bytes) -> tuple[float | None, int | None]:
     return cost, turns
 
 
-def collect(repo: str, token: str, workflows: list[str] = MODEL_WORKFLOWS) -> list[dict]:
-    res = json.loads(_get(f"/repos/{repo}/actions/runs?per_page=100", token))
+def collect(repo: str, token: str, workflows: list[str] = MODEL_WORKFLOWS, known: set[int] | None = None,
+            pages: int = 5) -> list[dict]:
+    """New completed runs of the model workflows. Runs already recorded are skipped, so their cost is kept even
+    after GitHub deletes their logs (90 days)."""
+    known = known or set()
+    found = []
+    for page in range(1, pages + 1):
+        batch = json.loads(_get(f"/repos/{repo}/actions/runs?per_page=100&page={page}", token)).get("workflow_runs", [])
+        found += batch
+        if len(batch) < 100:
+            break
     out = []
-    for r in res.get("workflow_runs", []):
-        if r["name"] not in workflows or r["status"] != "completed":
+    for r in found:
+        if r["name"] not in workflows or r["status"] != "completed" or r["id"] in known:
             continue
         try:
             cost, turns = parse_log(_get(f"/repos/{repo}/actions/runs/{r['id']}/logs", token))
@@ -60,6 +69,21 @@ def collect(repo: str, token: str, workflows: list[str] = MODEL_WORKFLOWS) -> li
     return out
 
 
+def merge(old: list[dict], new: list[dict]) -> list[dict]:
+    """History is kept: a run recorded once stays, newest first."""
+    by_id = {r["run"]: r for r in old}
+    by_id.update({r["run"]: r for r in new})
+    return sorted(by_id.values(), key=lambda r: (r["date"], r["run"]), reverse=True)
+
+
+def approved_packs(repo: str, token: str) -> dict:
+    """Steering packs a person approved: merged pull requests opened by the weekly workflow."""
+    prs = json.loads(_get(f"/repos/{repo}/pulls?state=closed&per_page=100", token))
+    nums = [p["number"] for p in prs if p.get("merged_at") and p["title"].startswith("Weekly steering pack")]
+    return {"count": len(nums), "evidence": "pull requests " + ", ".join(f"#{n}" for n in sorted(nums))
+            + ", merged after review"}
+
+
 def main(argv: list[str]) -> int:
     repo = argv[1] if len(argv) > 1 else os.environ.get("GITHUB_REPOSITORY", "")
     token = os.environ.get("GITHUB_TOKEN", "")
@@ -68,7 +92,15 @@ def main(argv: list[str]) -> int:
         return 2
     path = Path("data/ai_runs.json")
     current = json.loads(path.read_text()) if path.exists() else {}
-    current.update(runs=collect(repo, token), refreshed=date.today().isoformat())
+    old = current.get("runs", [])
+    current["runs"] = merge(old, collect(repo, token, known={r["run"] for r in old}))
+    current["refreshed"] = date.today().isoformat()
+    try:
+        approved = approved_packs(repo, token)
+        if approved["count"]:
+            current.setdefault("approved_outputs", {})["Weekly steering pack"] = approved
+    except Exception as e:  # keep the last known count if the pull request list can't be read
+        print(f"approved packs not refreshed: {e}", file=sys.stderr)
     path.write_text(json.dumps(current, indent=1) + "\n")
     print(f"{len(current['runs'])} runs written to {path}")
     return 0

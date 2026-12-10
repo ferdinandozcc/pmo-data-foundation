@@ -60,3 +60,10 @@ def test_log_parser_reads_the_last_reported_cost():
     with zipfile.ZipFile(buf, "w") as z:
         z.writestr("1_run.txt", '... {"type":"result","num_turns":6,"total_cost_usd":0.1552} ...')
     assert parse_log(buf.getvalue()) == (0.1552, 6)
+
+
+def test_refresh_keeps_runs_whose_logs_expired():
+    from connectors.ai_runs import merge
+    old = [{"run": 1, "date": "2026-12-08", "cost_usd": 0.29}, {"run": 2, "date": "2026-12-09", "cost_usd": 0.1}]
+    new = [{"run": 3, "date": "2026-12-10", "cost_usd": 0.15}]
+    assert [r["run"] for r in merge(old, new)] == [3, 2, 1]
