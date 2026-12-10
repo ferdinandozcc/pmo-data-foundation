@@ -1,0 +1,14 @@
+{
+ "insurer": "Vistula Life",
+ "market": "Poland",
+ "planned_go_live": "2027-03-29",
+ "earliest_go_live": "2027-03-26",
+ "weeks_late": 0,
+ "margin_days": 3,
+ "decision": {
+  "id": "D1",
+  "date": "2026-12-10",
+  "review_date": "2027-01-08"
+ },
+ "initiative": "Billing performance and scale"
+}

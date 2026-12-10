@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.3.0 — 2026-12-10
+- **Insurer notes** (`pmo/customer_notes.py`, `notes.py`, playbook 09): one note per insurer whose go-live depended on a decision, drafted from the decision log and its memo, checked in CI, approved by the account owner in a pull request. A margin under two weeks is flagged to the account owner and logged as a risk. Notes for Nordhavn Mutual and Vistula Life, and R10 for Vistula's thin margin.
+
 ## 6.2.0 — 2026-12-10
 - **Decision log** (`docs/decisions/log.json`, `pmo/decisions.py`, Decisions tab, MCP tool, playbook 08): each forum decision with its options, the choice and why, who decided, a review date and actions with owners and due dates. The build checks every entry against its decision memo and flags overdue actions. The Billing decision is the first entry.
 
