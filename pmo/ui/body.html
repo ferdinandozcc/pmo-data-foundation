@@ -1,0 +1,18 @@
+<!--fzjs:start--><script>
+(function(){function tab(t){var b=document.querySelector('nav.tabs a[data-t="'+t+'"]');if(b)b.click();}
+window.FZ_GUIDE={label:"Start here",look:"Look here",mount:"nav.tabs",inline:true,steps:[{t:"See which initiatives will miss their date",go:function(){tab('portfolio')},el:function(){var h=[].find.call(document.querySelectorAll('#portfolio h2'),function(x){return /Delivery forecast/.test(x.textContent)});return h&&h.nextElementSibling;}},{t:"Follow a decision to closure",go:function(){tab('decisions')},el:function(){return document.querySelector('#decisions table')||document.querySelector('#decisions .card');}},{t:"Read the steering pack draft",go:function(){tab('portfolio')},el:"#portfolio pre"}]};})();
+(function(){var G=window.FZ_GUIDE;if(!G)return;
+var w=document.createElement('div');w.setAttribute('role','navigation');w.className='fz-guide'+(G.inline?' inline':'');w.setAttribute('aria-label',G.label);
+var n=document.createElement('div');n.className='fz-guide-in';n.innerHTML='<span class="fz-guide-t">'+G.label+'</span>';
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+G.steps.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='fz-step';
+b.innerHTML='<span class="fz-n">'+(i+1)+'</span><span>'+s.t+'</span>';
+b.onclick=function(){try{if(s.go)s.go();}catch(e){}
+setTimeout(function(){var el=typeof s.el==='function'?s.el():document.querySelector(s.el);if(!el)return;
+document.querySelectorAll('.fz-hit').forEach(function(x){x.classList.remove('fz-hit');});
+el.setAttribute('data-fz-look',G.look);void el.offsetWidth;el.classList.add('fz-hit');
+el.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});clearTimeout(el._fz);
+el._fz=setTimeout(function(){el.classList.remove('fz-hit');},5000);b.classList.add('seen');},s.wait||200);};
+n.appendChild(b);});w.appendChild(n);
+var m=document.querySelector(G.mount);if(m&&m.parentNode)m.parentNode.insertBefore(w,m.nextSibling);else document.body.insertBefore(w,document.body.firstChild);})();
+</script><!--fzjs:end-->
