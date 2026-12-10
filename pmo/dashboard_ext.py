@@ -170,6 +170,41 @@ def _customers(c):
 """
 
 
+
+STATE = {"overdue": ("#fbebeb", "#b3261e"), "open": ("#eaf0fd", "#2f5fd0"), "done": ("#e5f4e4", "#1f7a3d"),
+         "review due": ("#f9eeda", "#9a6200"), "actions overdue": ("#fbebeb", "#b3261e"),
+         "in progress": ("#eaf0fd", "#2f5fd0")}
+
+
+def decisions_tab(ext):
+    """The decision log: what was decided, why, by whom, when to look again, and whether its actions closed."""
+    lg = ext.get("decisions")
+    if not lg or not lg["decisions"]:
+        return "<h2>Decision log</h2><p class='lead'>No decisions recorded yet.</p>"
+    gh = "https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/"
+    def memo_link(d):
+        return f"<div class='sub'><a href='{gh}{_e(d['memo'])}'>Decision memo</a></div>" if d.get("memo") else ""
+
+    dec = "".join(
+        f"<tr><td>{_e(d['id'])}<div class='sub'>{_e(d['date'])}</div></td><td><b>{_e(d['question'])}</b>"
+        f"<div class='sub'>Chosen: {_e(d['chosen'])}. {_e(d['why'])}</div>{memo_link(d)}</td>"
+        f"<td>{_e(d['decided_by'])}</td><td>{_e(d['review_date'])}<div class='sub'>{_e(d['review_trigger'] or '')}</div></td>"
+        f"<td>{_chip(d['state'], *STATE[d['state']])}</td></tr>" for d in lg["decisions"])
+    act = "".join(
+        f"<tr><td>{_e(a['id'])}</td><td>{_e(a['action'])}</td><td>{_e(a['owner'])}</td><td>{_e(a['due'])}</td>"
+        f"<td>{_chip(a['state'] + (' ' + str(a['days_overdue']) + 'd' if a['days_overdue'] else ''), *STATE[a['state']])}</td></tr>"
+        for a in lg["actions"])
+    return f"""
+<h2>Decision log</h2>
+<p class="lead">A decision isn't finished when it's made. It's finished when its actions close. Each entry records the question, the options from the decision memo, what was chosen and why, who decided, and when to look at it again. The log changes only through a reviewed pull request, and the build checks that every choice is one of the memo's options and that the reasons quote no number the memo doesn't contain.</p>
+<div class="sub" style="margin-bottom:8px">As of {_e(lg['as_of'])}: {_e(lg['open'])} open actions, {_e(lg['overdue'])} overdue, {_e(lg['reviews_due'])} decisions due for review.</div>
+<table><tr><th>ID</th><th>Decision</th><th>Decided by</th><th>Review</th><th>State</th></tr>{dec}</table>
+<h2>Actions, overdue first</h2>
+<table><tr><th>ID</th><th>Action</th><th>Owner</th><th>Due</th><th>State</th></tr>{act}</table>
+<div class="sub" style="margin-top:6px">Owners are roles, not people. The forum opens with overdue actions and decisions due for review, before anything new. How it runs: <a href="{gh}playbook/08-decision-log.md">playbook/08-decision-log.md</a>.</div>
+"""
+
+
 EXT_CSS = """
 .chip{white-space:nowrap}
 .views{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} @media(max-width:900px){.views{grid-template-columns:1fr}}

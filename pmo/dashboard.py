@@ -23,6 +23,16 @@ def _bar(pct, color="#2f5fd0", maxv=100, mark=None):
     return f'<div class="bar"><span style="width:{w:.1f}%;background:{color}"></span>{m}</div>'
 
 
+def _decision_flag(ext):
+    lg = (ext or {}).get("decisions")
+    if not lg or not lg["decisions"]:
+        return ""
+    tone = "#b3261e" if lg["overdue"] else "#5c667a"
+    return (f"<div class='sub' style='margin-top:14px;color:{tone}'>Decision log: {_e(lg['open'])} open actions, "
+            f"{_e(lg['overdue'])} overdue, {_e(lg['reviews_due'])} decisions due for review. "
+            f"<a href='#decisions'>See the Decisions tab</a>.</div>")
+
+
 def render(pack, target_split, ext=None):
     f, chk = pack["facts"], pack["check"]
     fl, q, pr = f["flow"], f["quality"], f["predictability"]
@@ -131,7 +141,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <h1>Portfolio dashboard</h1>
 <div class="meta">As of {_e(f['as_of'])} · sprint {_e(f['sprint'])} · built automatically from the portfolio data model</div>
 <div class="banner">Synthetic data for a fictional core-insurance-platform vendor. Every number below is computed from the data model; nothing is typed by hand.</div>
-<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="engineering">Engineering (DORA)</a><a data-t="ai">AI in the PMO</a><a data-t="plan">First 120 days and 12 months</a></nav>
+<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="decisions">Decisions</a><a data-t="engineering">Engineering (DORA)</a><a data-t="ai">AI in the PMO</a><a data-t="plan">First 120 days and 12 months</a></nav>
 <section id="portfolio">
 <div class="tiles">{tiles}</div>
 <h2>Delivery forecast (Monte Carlo, 5,000 runs on each team's own throughput)</h2>
@@ -150,7 +160,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <div><h2>Strategic alignment: where delivered effort goes</h2><div class="card">{align}<div class='sub'>Unlinked effort is mostly support, tech debt and unplanned work. The question for the forum is whether that share matches the agreed split, not whether it should be zero.</div></div></div>
 <div><h2>Capitalisation: capex vs opex</h2><div class="card">{capx}</div></div>
 </div>
-<h2>RAID log (open items, ranked by probability × impact)</h2>
+{_decision_flag(ext)}<h2>RAID log (open items, ranked by probability × impact)</h2>
 <table><tr><th>ID</th><th>Type</th><th>Description</th><th>Owner</th><th>Score</th><th>Age</th><th>Plan item</th></tr>{raid_rows}</table>
 <h2>Steering pack draft {verdict}</h2>
 <pre>{_e(pack['narrative'])}</pre>
@@ -159,6 +169,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <section id="operating">{dx.operating_tab(f, ext)}</section>
 <section id="planning">{dx.planning_tab(f, ext)}</section>
 <section id="risk">{dx.risk_tab(f, ext)}</section>
+<section id="decisions">{dx.decisions_tab(ext)}</section>
 <section id="engineering">{dx.engineering_tab(ext)}</section>
 <section id="ai">
 <h2>AI in the PMO: identify, pilot, measure, scale</h2>
@@ -185,6 +196,6 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 function go(id){{s.forEach(function(x){{x.classList.toggle('on',x.id===id)}});t.forEach(function(a){{a.classList.toggle('on',a.dataset.t===id)}});}}
 t.forEach(function(a){{a.onclick=function(){{location.hash=a.dataset.t;go(a.dataset.t)}}}});
 window.addEventListener('hashchange',function(){{go(location.hash.slice(1)||'portfolio')}});
-go(['portfolio','operating','planning','risk','engineering','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
+go(['portfolio','operating','planning','risk','decisions','engineering','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
 </script>
 </body></html>"""

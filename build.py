@@ -7,11 +7,12 @@
 
 Exits 1 if the narrative fails the grounding check, so CI blocks an ungrounded pack.
 """
+import datetime
 import json
 import os
 import sys
 
-from pmo import operating, planning, signals
+from pmo import decisions, operating, planning, signals
 from pmo.dashboard import render
 from pmo.generate import build, to_json
 from pmo.premortem import premortem
@@ -62,10 +63,15 @@ ext["premortem"] = premortem(p, fc, worst["initiative"])
 ext["warnings"] = signals.early_warning(p, fc)
 ext["raid_drafts"] = signals.raid_drafts(p, ext["warnings"])
 ext["views"] = operating.stakeholder_views(pack["facts"], ext)
+log = decisions.load()
+log_errors = decisions.validate(log)
+for e in log_errors:
+    print("decision log:", e)
+ext["decisions"] = decisions.status(log, datetime.date.today())
 ext["dora"], ext["sources"] = dora, sources
 json.dump({k: v for k, v in ext.items() if k not in ("dora", "sources")}, open("data/operating.json", "w"),
           indent=1, default=str)
 open("docs/index.html", "w").write(render(pack, p.target_split, ext))
 print(pack["narrative"])
 print("check:", pack["check"])
-sys.exit(0 if pack["check"]["passed"] else 1)
+sys.exit(0 if pack["check"]["passed"] and not log_errors else 1)

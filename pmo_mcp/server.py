@@ -21,8 +21,8 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
+from pmo import decisions, operating, planning, signals
 from pmo import metrics as m
-from pmo import operating, planning, signals
 from pmo.decision import decision_memo as run_decision_memo
 from pmo.forecast import forecast
 from pmo.generate import build
@@ -159,6 +159,14 @@ def decision_memo(initiative: str) -> dict:
     if match is None:
         raise ToolError(f"no initiative matches {initiative!r}")
     return json.loads(json.dumps(run_decision_memo(p, match.id), default=str))
+
+
+@server.tool(description="The forum's decision log: each decision with its question, the option chosen and why, who "
+                         "decided, the review date, and its actions with owner, due date and state (open, overdue, "
+                         "done). Overdue actions come first.")
+def decision_log() -> dict:
+    from datetime import date as _date
+    return decisions.status(decisions.load(ROOT / "docs/decisions/log.json"), _date.today())
 
 
 @server.tool(description="The trade-off scenarios prepared for the forum (support cap, deferring an initiative, "
