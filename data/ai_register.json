@@ -1,0 +1,201 @@
+{
+ "note": "The register of every AI use in the portfolio. Fictional company data, except the PMO's own runs, which are real. Data must stay in the EU only where a use touches personal data.",
+ "controls_by_risk": {
+  "minimal": [
+   "human_review",
+   "switch_off",
+   "eu_data"
+  ],
+  "limited": [
+   "human_review",
+   "switch_off",
+   "eu_data",
+   "transparency"
+  ],
+  "high": [
+   "human_oversight",
+   "switch_off",
+   "eu_data",
+   "transparency",
+   "risk_management",
+   "data_governance",
+   "logging",
+   "conformity_assessment"
+  ]
+ },
+ "control_names": {
+  "human_review": "A person reviews the output",
+  "human_oversight": "A person can override every decision",
+  "switch_off": "Can be switched off without stopping the core",
+  "eu_data": "Data stays in the EU",
+  "transparency": "Users are told AI is involved",
+  "risk_management": "Risk management file",
+  "data_governance": "Training data governance",
+  "logging": "Every decision logged",
+  "conformity_assessment": "Conformity assessment done"
+ },
+ "uses": [
+  {
+   "id": "AI1",
+   "name": "AI-generated regression tests",
+   "where": "delivery",
+   "team": "Policy",
+   "owner": "EM Policy",
+   "risk": "minimal",
+   "cost_eur_month": 420,
+   "cost_basis": "assumption: 6 seats",
+   "evidence": {
+    "type": "impact",
+    "use_case": "AI-generated regression tests"
+   },
+   "controls": [
+    "human_review",
+    "switch_off",
+    "eu_data"
+   ],
+   "personal_data": false
+  },
+  {
+   "id": "AI2",
+   "name": "AI-assisted product configuration",
+   "where": "delivery",
+   "team": "Claims",
+   "owner": "EM Claims",
+   "risk": "minimal",
+   "cost_eur_month": 380,
+   "cost_basis": "assumption: 5 seats",
+   "evidence": {
+    "type": "impact",
+    "use_case": "AI-assisted product configuration"
+   },
+   "controls": [
+    "human_review",
+    "switch_off",
+    "eu_data"
+   ],
+   "personal_data": false
+  },
+  {
+   "id": "AI3",
+   "name": "AI-drafted data migration scripts",
+   "where": "delivery",
+   "team": "Billing",
+   "owner": "EM Billing",
+   "risk": "minimal",
+   "cost_eur_month": 300,
+   "cost_basis": "assumption: 4 seats",
+   "evidence": {
+    "type": "impact",
+    "use_case": "AI-drafted data migration scripts"
+   },
+   "controls": [
+    "human_review",
+    "switch_off"
+   ],
+   "personal_data": true
+  },
+  {
+   "id": "AI4",
+   "name": "Claims document triage for insurers",
+   "where": "product",
+   "team": "Claims",
+   "owner": "PM Claims",
+   "risk": "limited",
+   "cost_eur_month": 1150,
+   "cost_basis": "assumption: model and hosting at pilot volume",
+   "evidence": {
+    "type": "pilot",
+    "metric": "claims handled without manual triage",
+    "before_pct": 41,
+    "after_pct": 55,
+    "sample": 1900,
+    "weeks": 8,
+    "insurers": 1
+   },
+   "controls": [
+    "human_review",
+    "switch_off",
+    "eu_data",
+    "transparency"
+   ],
+   "personal_data": true
+  },
+  {
+   "id": "AI5",
+   "name": "Life underwriting risk scoring assistant",
+   "where": "product",
+   "team": "Policy",
+   "owner": "PM Policy",
+   "risk": "high",
+   "cost_eur_month": 0,
+   "cost_basis": "not started",
+   "risk_reason": "Risk assessment and pricing for people in life and health insurance is a high-risk use under the EU AI Act (Annex III)",
+   "evidence": {
+    "type": "proposal"
+   },
+   "controls": [
+    "human_oversight",
+    "switch_off",
+    "eu_data",
+    "transparency",
+    "logging"
+   ],
+   "personal_data": true
+  },
+  {
+   "id": "AI6",
+   "name": "Weekly steering pack draft",
+   "where": "pmo",
+   "team": "PMO",
+   "owner": "PMO lead",
+   "risk": "minimal",
+   "cost_basis": "measured cost per approved pack, times 4 weekly packs",
+   "evidence": {
+    "type": "runs",
+    "workflow": "Weekly steering pack"
+   },
+   "controls": [
+    "human_review",
+    "switch_off"
+   ],
+   "personal_data": false,
+   "per_month": 4,
+   "gate": "every pack passes the grounding check and a person approves the pull request"
+  },
+  {
+   "id": "AI7",
+   "name": "Ask the portfolio",
+   "where": "pmo",
+   "team": "PMO",
+   "owner": "PMO lead",
+   "risk": "minimal",
+   "cost_basis": "measured cost per answer, times an assumed 20 questions a month",
+   "evidence": {
+    "type": "runs",
+    "workflow": "Ask the portfolio"
+   },
+   "controls": [
+    "human_review",
+    "switch_off"
+   ],
+   "personal_data": false,
+   "per_month": 20,
+   "gate": "answers come only from read-only tools on the same numbers, and the run log shows every tool call"
+  },
+  {
+   "id": "AI8",
+   "name": "Decision memo and early warning",
+   "where": "pmo",
+   "team": "PMO",
+   "owner": "PMO lead",
+   "risk": "none",
+   "cost_eur_month": 0,
+   "cost_basis": "no model: code computes the options and the odds",
+   "evidence": {
+    "type": "no_model"
+   },
+   "controls": [],
+   "personal_data": false
+  }
+ ]
+}

@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: read          # read past run logs for the real AI cost in the ledger
   id-token: write        # claude-code-action authenticates with OIDC
 
 concurrency:
@@ -32,6 +33,10 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e ".[mcp]"
+
+      - name: Refresh the real cost of the PMO's AI runs (feeds the AI value ledger)
+        continue-on-error: true
+        run: python -m connectors.ai_runs "${{ github.repository }}"
 
       - name: Pull live data and rebuild (Jira overlay if configured, DORA from GitHub Actions)
         run: |

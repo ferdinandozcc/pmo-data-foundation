@@ -248,3 +248,71 @@ def engineering_tab(ext):
             "Definitions are in <code>pmo/dora.py</code>; deploys and failures come from GitHub Actions (live), "
             "Jenkins builds and LaunchDarkly kill switches (adapters in <code>connectors/</code>).</div>"
             f"<h2>Where this page's data comes from</h2><table><tr><th>Source</th><th>Status</th></tr>{prov}</table>")
+
+
+DECISION_STYLE = {"Scale": LEVEL["green"], "Keep": LEVEL["green"], "Keep measuring": LEVEL["watch"],
+                  "Extend the pilot": LEVEL["watch"], "Hold": LEVEL["red"], "Stop or redesign": LEVEL["red"],
+                  "Not started": ("#f0f2f8", "#5c667a"), "No model needed": ("#f0f2f8", "#5c667a")}
+WHERE = [("delivery", "AI in delivery: faster implementation"),
+         ("product", "AI in the product: what insurers use"),
+         ("pmo", "AI in the PMO's own operations, measured from real runs")]
+
+
+def _effect(e):
+    if not e:
+        return "<span class='sub'>Nothing measured yet</span>"
+    if e["kind"] == "impact":
+        sign = "+" if e["cycle_change_pct"] > 0 else ""
+        return (f"Cycle time {sign}{_e(e['cycle_change_pct'])}% over {_e(e['sprints_after'])} sprints, "
+                f"p = {_e(e['p_value'])}<div class='sub'>{_e(e['verdict'])}</div>")
+    if e["kind"] == "pilot":
+        return (f"{_e(e['metric'].capitalize())} from {_e(e['before_pct'])}% to {_e(e['after_pct'])}% "
+                f"<div class='sub'>{_e(e['sample'])} claims, {_e(e['weeks'])} weeks, {_e(e['insurers'])} insurer</div>")
+    if e["kind"] == "runs":
+        links = " ".join(f"<a href='{_e(u)}'>run</a>" for u in e["links"])
+        return (f"{_e(e['runs'])} runs, ${_e(e['cost_usd'])} in total, ${_e(e['per_output_usd'])} per output"
+                f"<div class='sub'>{_e(e['output_evidence'] or str(e['succeeded']) + ' succeeded')}. {links}</div>")
+    if e["kind"] == "none":
+        return "<span class='sub'>Rules written in code</span>"
+    return ""
+
+
+def ai_ledger_html(led):
+    if not led:
+        return ""
+    names = led["control_names"]
+    body = ""
+    for key, title in WHERE:
+        rows = [r for r in led["rows"] if r["where"] == key]
+        if not rows:
+            continue
+        body += f"<tr><td colspan='6' style='background:#f0f2f8;font-weight:700'>{_e(title)}</td></tr>"
+        for r in rows:
+            bg, fg = DECISION_STYLE.get(r["decision"], ("#f0f2f8", "#5c667a"))
+            ctrl = ("<span class='sub'>None needed</span>" if not r["controls_required"] else
+                    f"{len(r['controls_met'])} of {len(r['controls_required'])}"
+                    + ("<div class='sub' style='color:#b3261e'>Missing: "
+                       + _e("; ".join(names[c][0].lower() + names[c][1:] for c in r["controls_missing"])) + "</div>"
+                       if r["controls_missing"] else ""))
+            risk = {"none": "No model", "minimal": "Minimal", "limited": "Limited", "high": "High"}[r["risk"]]
+            c = r["cost_eur_month"]
+            cost = "" if c is None else "€0" if c == 0 else (f"€{c:,.0f}".replace(",", ".") if c >= 10 else f"€{c:.2f}")
+            body += (f"<tr><td><b>{_e(r['name'])}</b><div class='sub'>{_e(r['team'])}, owner {_e(r['owner'])}</div></td>"
+                     f"<td>{_e(risk)}{'<div class=sub>' + _e(r['risk_reason']) + '</div>' if r.get('risk_reason') else ''}</td>"
+                     f"<td>{cost}<div class='sub'>{_e(r['cost_basis'])}</div></td>"
+                     f"<td>{_effect(r['effect'])}</td><td>{ctrl}</td>"
+                     f"<td>{_chip(r['decision'], bg, fg)}<div class='sub'>{_e(r['why'])}</div></td></tr>")
+    phrase = {"Scale": "to scale", "Keep": "to keep", "Keep measuring": "to keep measuring",
+              "Extend the pilot": "pilot to extend", "Hold": "on hold", "Stop or redesign": "to stop or redesign",
+              "Not started": "not started", "No model needed": "with no model at all"}
+    counts = ", ".join(f"{v} {phrase.get(k, k.lower())}" for k, v in led["decisions"].items())
+    return (f"<h2>AI value ledger: what each use costs, what it changed, and what to do next</h2>"
+            f"<p class='lead'>Every AI use in the portfolio in one place, for the forum and the AI steering group. "
+            f"A use scales only with measured evidence and every control its risk class needs. Today: {_e(counts)}. "
+            f"About {('€' + format(round(led['spend_eur_month']), ',')).replace(',', '.')} a month in total.</p>"
+            + "<table style='table-layout:fixed'><colgroup><col style='width:19%'><col style='width:13%'><col style='width:13%'>"
+              "<col style='width:21%'><col style='width:15%'><col style='width:19%'></colgroup><tr><th>AI use</th><th>Risk class</th><th>Cost a month</th><th>Measured effect</th>"
+              f"<th>Controls</th><th>Decision</th></tr>{body}</table>"
+            f"<div class='sub' style='margin-top:6px'>{_e(led['note'])} The PMO's run costs come from {_e(led['runs_source'])}, "
+            f"refreshed {_e(led['runs_refreshed'])}, at {led['usd_to_eur']} euros per dollar. The decision is computed from "
+            f"the evidence and the controls, never typed.</div>")

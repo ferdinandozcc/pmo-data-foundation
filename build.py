@@ -12,7 +12,7 @@ import json
 import os
 import sys
 
-from pmo import decisions, operating, planning, signals
+from pmo import ai_ledger, decisions, operating, planning, signals
 from pmo.dashboard import render
 from pmo.generate import build, to_json
 from pmo.premortem import premortem
@@ -68,6 +68,8 @@ log_errors = decisions.validate(log)
 for e in log_errors:
     print("decision log:", e)
 ext["decisions"] = decisions.status(log, datetime.date.today())
+reg, runs = ai_ledger.load()
+ext["ai_ledger"] = ai_ledger.ledger(reg, runs, pack["facts"]["ai_impact"])
 ext["dora"], ext["sources"] = dora, sources
 json.dump({k: v for k, v in ext.items() if k not in ("dora", "sources")}, open("data/operating.json", "w"),
           indent=1, default=str)

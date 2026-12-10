@@ -11,10 +11,17 @@ from . import metrics as m
 from .forecast import forecast
 
 
-def facts(p):
+def facts(p, today=None):
+    import datetime
+
+    from . import ai_ledger, decisions
     from .operating import data_quality
     from .planning import customer_impact
     fc = forecast(p)
+    impact = m.ai_impact(p)
+    log = decisions.status(decisions.load(), today or datetime.date.today())
+    reg, runs = ai_ledger.load()
+    led = ai_ledger.ledger(reg, runs, impact)
     return {
         "as_of": p.as_of.isoformat(),
         "sprint": m.current_sprint(p),
@@ -28,7 +35,14 @@ def facts(p):
         "raid": m.raid(p),
         "benefits": m.benefits(p),
         "alignment": m.strategic_alignment(p),
-        "capitalisation": m.capitalisation(p), "ai_impact": m.ai_impact(p),
+        "capitalisation": m.capitalisation(p), "ai_impact": impact,
+        # what the forum already decided, so the pack reports actions instead of asking again
+        "decision_log": {"decisions": [{k: d[k] for k in ("id", "question", "chosen", "decided_by", "review_date", "state",
+                                                          "open_actions", "overdue_actions")} for d in log["decisions"]],
+                         "overdue_actions": [{k: a[k] for k in ("id", "action", "owner", "due", "days_overdue")}
+                                             for a in log["actions"] if a["state"] == "overdue"]},
+        "ai_ledger": {"spend_eur_month": led["spend_eur_month"], "decisions": led["decisions"],
+                      "held": [{"id": r["id"], "name": r["name"], "why": r["why"]} for r in led["rows"] if r["decision"] == "Hold"]},
         # so an answer quoting a customer's go-live or a team's data completeness can be checked too
         "customers": customer_impact(p, fc), "data_quality": data_quality(p),
     }
@@ -54,7 +68,14 @@ def template_narrative(f):
     if overloaded:
         lines.append("Demand exceeds capacity over the next six sprints for: " + ", ".join(overloaded) + ".")
     lines.append(f"Top RAID item ({top['id']}, score {top['score']}): {top['description']}. Owner: {top['owner']}.")
-    lines.append("Decisions needed: re-scope or re-date the off-track initiatives, and confirm capacity trade-offs.")
+    log = f.get("decision_log", {})
+    for d in log.get("decisions", []):
+        lines.append(f"Decided ({d['id']}): {d['chosen']}. {d['open_actions']} actions open, {d['overdue_actions']} overdue; "
+                     f"review on {d['review_date']}.")
+    decided = " ".join(d["question"] for d in log.get("decisions", []) if d["state"] != "done")
+    pending = [x["name"] for x in off if x["name"] not in decided]
+    lines.append("Decisions needed: " + (f"re-scope or re-date {', '.join(pending)}, and " if pending else "")
+                 + "confirm capacity trade-offs.")
     return "\n".join(lines)
 
 
@@ -88,7 +109,7 @@ def _numbers_in(obj):
 
 def check(narrative, f, full_pack=True):
     """Grounding eval: no number that isn't in the facts. For a full steering pack (the default), every off-track or
-    at-risk initiative and the top RAID item must also be covered; a short answer is only checked for its numbers."""
+    at-risk initiative, the top RAID item and every open decision in the log must also be covered; a short answer is only checked for its numbers."""
     fact_text = json.dumps(f)
     dates = re.findall(r"\d{4}-\d{2}-\d{2}", narrative)
     bad_dates = [d for d in dates if d not in fact_text]
@@ -102,9 +123,14 @@ def check(narrative, f, full_pack=True):
     must = [x["name"] for x in f["forecast"] if x["status"] in ("off track", "at risk")]
     missing = [n for n in must if n.lower() not in narrative.lower()]
     top_missing = f["raid"][0]["id"] not in narrative and f["raid"][0]["description"][:30].lower() not in narrative.lower()
-    passed = not ungrounded and not missing and not top_missing
-    return {"passed": passed, "ungrounded_numbers": ungrounded, "missing_initiatives": missing,
-            "top_risk_missing": top_missing}
+    open_decisions = [d["id"] for d in f.get("decision_log", {}).get("decisions", []) if d["state"] != "done"]
+    missing_decisions = [d for d in open_decisions if d not in narrative]
+    passed = not ungrounded and not missing and not top_missing and not missing_decisions
+    out = {"passed": passed, "ungrounded_numbers": ungrounded, "missing_initiatives": missing,
+           "top_risk_missing": top_missing}
+    if open_decisions:
+        out["missing_decisions"] = missing_decisions
+    return out
 
 
 def build_pack(p, use_llm=False):
