@@ -2,7 +2,7 @@
 
 Portfolio status computed from delivery data instead of collected by hand: forecasts with odds, capacity by work stream, DORA metrics, and a weekly steering pack that AI drafts and code checks before a person approves it.
 
-**[Live dashboard](https://ferdinandozcc.github.io/pmo-data-foundation/)** · fictional data for a core-insurance software vendor
+**[Live dashboard](https://ferdinandozcc.github.io/pmo-data-foundation/)** · **[The week in one page](docs/case-study.md)** · fictional data for a core-insurance software vendor
 
 [![CI](https://github.com/ferdinandozcc/pmo-data-foundation/actions/workflows/ci.yml/badge.svg)](https://github.com/ferdinandozcc/pmo-data-foundation/actions/workflows/ci.yml)
 
