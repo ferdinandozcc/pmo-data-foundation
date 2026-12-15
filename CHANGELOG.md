@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.3.1 — 2026-12-15
+- **D1.4 closed.** Nordhavn Mutual and Vistula Life were told the plan and their go-live dates were confirmed, on the due date. D1 has one open action left, D1.5, due 2026-12-18.
+
 ## 6.3.0 — 2026-12-10
 - **Insurer notes** (`pmo/customer_notes.py`, `notes.py`, playbook 09): one note per insurer whose go-live depended on a decision, drafted from the decision log and its memo, checked in CI, approved by the account owner in a pull request. A margin under two weeks is flagged to the account owner and logged as a risk. Notes for Nordhavn Mutual and Vistula Life, and R10 for Vistula's thin margin.
 
