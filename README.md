@@ -6,7 +6,7 @@ Portfolio status computed from delivery data instead of collected by hand: forec
 
 [![CI](https://github.com/ferdinandozcc/pmo-data-foundation/actions/workflows/ci.yml/badge.svg)](https://github.com/ferdinandozcc/pmo-data-foundation/actions/workflows/ci.yml)
 
-<a href="https://ferdinandozcc.github.io/pmo-data-foundation/"><img src="docs/hero.png" alt="The live dashboard: predictability, cycle time, ageing work in progress, escaped defects and Monte Carlo forecasts per initiative" width="100%"></a>
+<a href="https://ferdinandozcc.github.io/pmo-data-foundation/"><img src="docs/header.gif" alt="A short tour of the dashboard: which initiatives will miss their date, which insurers it affects, the decision to closure, what AI paid back and how requests are routed" width="100%"></a>
 
 ## The week of 9 December: Billing slips
 
