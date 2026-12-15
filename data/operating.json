@@ -591,21 +591,11 @@
     "review_date": "2027-01-08",
     "review_trigger": "Reopen if Billing's chance of its new date falls below 70%",
     "state": "in progress",
-    "open_actions": 2,
+    "open_actions": 1,
     "overdue_actions": 0
    }
   ],
   "actions": [
-   {
-    "id": "D1.4",
-    "action": "Tell Nordhavn Mutual and Vistula Life the plan and confirm their go-live dates",
-    "owner": "Account owners",
-    "due": "2026-12-15",
-    "done": null,
-    "decision": "D1",
-    "state": "open",
-    "days_overdue": 0
-   },
    {
     "id": "D1.5",
     "action": "Agree a support range per sprint for Billing and name a support owner (R9)",
@@ -645,9 +635,19 @@
     "decision": "D1",
     "state": "done",
     "days_overdue": 0
+   },
+   {
+    "id": "D1.4",
+    "action": "Tell Nordhavn Mutual and Vistula Life the plan and confirm their go-live dates",
+    "owner": "Account owners",
+    "due": "2026-12-15",
+    "done": "2026-12-15",
+    "decision": "D1",
+    "state": "done",
+    "days_overdue": 0
    }
   ],
-  "open": 2,
+  "open": 1,
   "overdue": 0,
   "reviews_due": 0
  },
@@ -958,23 +958,23 @@
     "risk": "minimal",
     "risk_reason": null,
     "personal_data": false,
-    "cost_eur_month": 1.21,
+    "cost_eur_month": 1.14,
     "cost_basis": "measured cost per approved pack, times 4 weekly packs",
     "effect": {
      "kind": "runs",
-     "runs": 13,
-     "succeeded": 11,
+     "runs": 14,
+     "succeeded": 12,
      "failed": 2,
-     "cost_usd": 2.61,
-     "per_output_usd": 0.33,
-     "outputs": 8,
-     "output_evidence": "pull requests #9, #18, #36, #38, #43, #47, #50, #51, merged after review",
+     "cost_usd": 2.79,
+     "per_output_usd": 0.31,
+     "outputs": 9,
+     "output_evidence": "pull requests #9, #18, #36, #38, #43, #47, #50, #51, #52, merged after review",
      "first": "2026-12-08",
-     "last": "2026-12-14",
+     "last": "2026-12-15",
      "links": [
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/49439431420",
       "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/49395631456",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48653629899",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48648554633"
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48653629899"
      ]
     },
     "controls_required": [
@@ -1058,7 +1058,7 @@
    "Keep": 2,
    "No model needed": 1
   },
-  "spend_eur_month": 2252.68,
+  "spend_eur_month": 2252.61,
   "held": [
    "AI3",
    "AI5"
