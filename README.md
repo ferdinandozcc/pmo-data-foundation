@@ -8,6 +8,21 @@ Portfolio status computed from delivery data instead of collected by hand: forec
 
 <a href="https://ferdinandozcc.github.io/pmo-data-foundation/"><img src="docs/header.gif" alt="A short tour of the dashboard: which initiatives will miss their date, which insurers it affects, the decision to closure, what AI paid back and how requests are routed" width="100%"></a>
 
+## What kind of PMO this is
+
+Reporting status by hand made sense when the tools were separate. Now the data sits in Jira, GitHub and the delivery pipeline, so this PMO reads it instead of asking for it, and spends its time on trade-offs.
+
+- **It automates** the status pulls and the admin. Engineers don't write status updates, and any meeting the PMO keeps has to earn its time.
+- **It augments decisions.** Forecasts give odds instead of colours, the forum gets options with their cost before a date slips, and every decision is tracked to closure.
+- **It measures** whether a change or an AI tool actually helps, against a baseline, and holds whatever doesn't.
+- **It gives authority away inside agreed limits.** The forum agrees a capacity range, a budget or the controls an AI use needs once, and inside them the teams decide without asking. The AI ledger works this way: a use with its controls in place goes ahead without coming back to the forum.
+- **It keeps the planning cycle and forecasts continuously.** The quarterly cycle stays for commitments. The forecast is recomputed from Jira every day by the early warning and every week for the pack, so a slip shows early.
+- **It changes things by prototyping.** A small working version first, tried by the people who'll use it, and kept only if it helps. This repo is one, a working version of the method run on live Jira with fictional data, with every mistake kept in the history.
+
+Control doesn't go away, it moves into the system. Engineering defines how work is tracked and released. Code computes every number, AI drafts, a person approves, and the trail stays in the pull requests.
+
+The ideas on giving authority away inside limits and on changes that are safe to try echo Joost Minnaar and Pim de Morree's *Corporate Rebels* (2019).
+
 ## The week of 9 December: Billing slips
 
 Billing performance and scale fell to a 0% chance of its target date, with two insurers' go-lives depending on it. In one afternoon the PMO took it from the first signal to a decision by the forum: the owner heard first, a pre-mortem found the causes, a memo costed three options, the forum deferred other work to keep both insurers on their dates, and both insurers were told. Each step is one issue and one pull request.
