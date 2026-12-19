@@ -117,7 +117,7 @@ def render(pack, target_split, ext=None):
     verdict = ("<span class='chip' style='background:#e5f4e4;color:#1f7a3d'>grounding check passed</span>" if chk["passed"]
                else f"<span class='chip' style='background:#fbebeb;color:#b3261e'>grounding check failed: {_e(chk)}</span>")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>PMO data foundation · portfolio dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>PMO data foundation · portfolio dashboard</title><meta name="description" content="Status from data, not opinion. Live Jira in, forecasts with odds out, and every decision with an owner and a date."><meta property="og:type" content="website"><meta property="og:title" content="PMO data foundation"><meta property="og:description" content="Status from data, not opinion. Live Jira in, forecasts with odds out, and every decision with an owner and a date."><meta property="og:image" content="https://ferdinandozcc.github.io/pmo-data-foundation/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 body{{margin:0;font:14px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1d2433;background:#f6f7fb}}
 .wrap{{max-width:1100px;margin:0 auto;padding:28px 20px 60px}}
