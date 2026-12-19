@@ -1,0 +1,32 @@
+# One file per client team. Copy this file, rename it, and agree every number below with the client before week 1.
+# No secrets here: Jira credentials live in the repository secrets. No per-person fields (docs/adr/0004).
+
+name = "Example client"                  # the team or company, as it appears in packs and alerts
+timezone = "Europe/Madrid"
+day_starts = "09:00"                     # a daily job must have succeeded by this local time
+approver_role = "Head of Delivery"       # who approves a steering pack by merging; a role, the name stays with the client
+jira_projects = ["PLAT", "PAY"]          # read-only; the token belongs to a service account with Browse Projects only
+
+[jobs.early-warning]
+schedule_utc = "05:47"
+workflow = "early-warning.yml"
+
+[jobs.steering-pack]
+schedule_utc = "06:17"
+workflow = "steering-pack.yml"
+weekly = true
+
+# Success: all must hold over four weeks of shadow mode before the team relies on it.
+[success]
+completion_pct = 95            # weekdays on which the daily job succeeded
+on_time_pct = 90               # weekdays on which it succeeded before day_starts
+packs_approved_within_days = 2 # working days from draft to the approver's merge
+decisions_changed = 1          # times a warning or a pack changed what the team decided, logged in docs/decisions
+grounding_failures_published = 0
+
+# Stop: any one of these pauses the shadow run until the cause is fixed and the client agrees to restart.
+[stop]
+missed_days_in_a_row = 2
+packs_rejected_in_a_row = 2
+grounding_failures_published = 1
+data_outside_scope = 1         # any field read that the data agreement doesn't list

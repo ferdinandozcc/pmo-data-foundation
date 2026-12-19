@@ -113,6 +113,10 @@ python -m pmo_mcp.server          # MCP server; in Claude Code, .mcp.json regist
 | [Weekly steering pack](.github/workflows/steering-pack.yml) | Mondays, or on demand | Live data, Claude Code draft, grounding check, pull request |
 | [Publish to Confluence](.github/workflows/publish-confluence.yml) | When a pack is merged | Checks again, then creates or updates the page |
 | [Seed Jira sandbox](.github/workflows/seed-jira.yml) | Once, on demand | Loads the open work into a Jira Cloud project |
+| [Early warning](.github/workflows/early-warning.yml) | Weekdays, or from an external scheduler | Tells an initiative's owner when its odds drop, and records the run in the operations ledger |
+| [Heartbeat](.github/workflows/heartbeat.yml) | Weekdays, at the start of the working day | Checks that today's early warning succeeded in time; if not, opens one issue and starts it |
+
+**Running it for a real team.** One client file, a ledger of every scheduled run, a heartbeat and the criteria agreed before the first run: [docs/production](docs/production/README.md).
 
 ## Code map
 
