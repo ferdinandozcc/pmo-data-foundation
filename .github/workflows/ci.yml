@@ -32,3 +32,5 @@ jobs:
           python build.py > /dev/null
       - name: Grounding check on agent-drafted steering packs (packs/*.md)
         run: python check_packs.py
+      - name: README images match the script
+        run: pip install -r tools/requirements-art.txt && python tools/readme_art.py --check
