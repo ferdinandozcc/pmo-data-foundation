@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.4.0 — 2026-12-20
+- **Running it for a real team** (`operate/`, `clients/`, `docs/production/`): one client file with the success and stop criteria agreed before the first run, refused if it holds a secret or a per-person field. Every early-warning run is recorded on an `ops-ledger` branch with its scheduler delay, and a heartbeat checks it succeeded before the working day starts, opening one issue and restarting it if not. The early warning can now be started by an external scheduler. Onboarding checklist and runbook.
+
 ## 6.3.1 — 2026-12-15
 - **D1.4 closed.** Nordhavn Mutual and Vistula Life were told the plan and their go-live dates were confirmed, on the due date. D1 has one open action left, D1.5, due 2026-12-18.
 

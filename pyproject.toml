@@ -16,7 +16,7 @@ mcp = ["mcp>=2.3,<3"]
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10", "mcp>=2.3,<3"]
 
 [tool.setuptools]
-packages = ["pmo", "pmo_mcp", "connectors"]
+packages = ["pmo", "pmo_mcp", "connectors", "operate"]
 
 [tool.ruff]
 line-length = 125
@@ -36,7 +36,7 @@ python_version = "3.12"
 ignore_missing_imports = true
 check_untyped_defs = true
 follow_imports = "silent"
-files = ["connectors", "pmo/dora.py", "pmo/ai_ledger.py", "pmo/intake.py", "pmo_mcp"]
+files = ["connectors", "pmo/dora.py", "pmo/ai_ledger.py", "pmo/intake.py", "pmo_mcp", "operate"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

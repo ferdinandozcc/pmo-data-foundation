@@ -5,9 +5,12 @@ on:
   schedule:
     - cron: "47 5 * * 1-5"      # weekdays 05:47 UTC, before the working day in Madrid and Sofia
   workflow_dispatch:
+  repository_dispatch:            # an external scheduler can start it on time (docs/production/RUNBOOK.md)
+    types: [early-warning]
 
 permissions:
-  contents: read
+  contents: write                 # only to append one line to the ops-ledger branch
+  actions: read
   issues: write
 
 concurrency:
@@ -25,6 +28,8 @@ jobs:
       JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      - name: Note the start time
+        run: echo "STARTED=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip }
@@ -35,3 +40,7 @@ jobs:
         if: always()
         run: |
           { echo "## Early warning"; echo; echo '```'; tail -n 1 early-warning.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Record the run in the operations ledger
+        if: always()
+        continue-on-error: true    # the ledger must never fail the job it records
+        run: tools/ledger_record.sh early-warning "${{ job.status }}" "${{ github.event_name }}" 05:47

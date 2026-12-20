@@ -1,0 +1,42 @@
+# Weekdays: by the time the client's working day starts, has today's early warning succeeded? If not, open one
+# issue and start the job. This runs on GitHub's scheduler too, so it can be late for the same reason; for a real
+# client, an external scheduler calls the repository_dispatch trigger instead (docs/production/RUNBOOK.md).
+name: Heartbeat
+on:
+  schedule:
+    - cron: "13 8 * * 1-5"       # 09:13 in Madrid in winter, just after day_starts in clients/example.toml
+  workflow_dispatch:
+    inputs:
+      drill:
+        description: "Drill: ignore the weekend and the deadline, to test the alarm end to end"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [heartbeat]
+
+permissions:
+  contents: read
+  issues: write
+  actions: write                 # to start the early warning if it hasn't run
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PMO_CLIENT: ${{ vars.PMO_CLIENT || 'example' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Read the ledger
+        run: |
+          mkdir -p ledger
+          git fetch -q origin ops-ledger && git show FETCH_HEAD:runs.jsonl > ledger/runs.jsonl || echo "no ledger yet"
+      - name: Check today's early warning
+        run: python -m operate.heartbeat --file ledger/runs.jsonl --client "$PMO_CLIENT" --job early-warning ${{ inputs.drill && '--drill' || '' }} | tee heartbeat.log
+      - name: Summary
+        if: always()
+        run: |
+          { echo "## Heartbeat"; echo; echo '```'; cat heartbeat.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
