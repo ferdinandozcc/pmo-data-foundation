@@ -65,3 +65,14 @@ def test_heartbeat_ignores_weekends():
 def test_a_bad_status_is_refused():
     with pytest.raises(ValueError):
         ledger.entry("early-warning", "green", "2027-01-11T05:50:00Z", "schedule", "05:47")
+
+
+def test_a_drill_raises_on_a_weekend_and_is_marked():
+    r = heartbeat.check([], "early-warning", example(), datetime(2027, 1, 9, 12, 0, tzinfo=UTC), drill=True)
+    assert r["state"] == "missing" and r["drill"] is True
+
+
+def test_a_drill_after_the_restart_reports_ok():
+    c = example()
+    rows = [ledger.entry("early-warning", "success", "2027-01-09T12:05:00Z", "workflow_dispatch", finished="2027-01-09T12:05:30Z")]
+    assert heartbeat.check(rows, "early-warning", c, datetime(2027, 1, 9, 12, 10, tzinfo=UTC), drill=True)["state"] == "ok"

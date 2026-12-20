@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "13 8 * * 1-5"       # 09:13 in Madrid in winter, just after day_starts in clients/example.toml
   workflow_dispatch:
+    inputs:
+      drill:
+        description: "Drill: ignore the weekend and the deadline, to test the alarm end to end"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [heartbeat]
 
@@ -30,7 +35,7 @@ jobs:
           mkdir -p ledger
           git fetch -q origin ops-ledger && git show FETCH_HEAD:runs.jsonl > ledger/runs.jsonl || echo "no ledger yet"
       - name: Check today's early warning
-        run: python -m operate.heartbeat --file ledger/runs.jsonl --client "$PMO_CLIENT" --job early-warning | tee heartbeat.log
+        run: python -m operate.heartbeat --file ledger/runs.jsonl --client "$PMO_CLIENT" --job early-warning ${{ inputs.drill && '--drill' || '' }} | tee heartbeat.log
       - name: Summary
         if: always()
         run: |
