@@ -4,7 +4,7 @@
 name: Heartbeat
 on:
   schedule:
-    - cron: "13 8 * * 1-5"       # 09:13 in Madrid in winter, just after day_starts in clients/example.toml
+    - cron: "13 8 * * 1-5"       # 09:13 Madrid in winter, 10:13 in summer (cron is UTC); adjust per client
   workflow_dispatch:
     inputs:
       drill:
@@ -21,11 +21,13 @@ permissions:
 
 jobs:
   check:
+    # Scheduled runs only once a client is configured; by hand (drill) always.
+    if: github.event_name != 'schedule' || vars.PMO_CLIENT != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      PMO_CLIENT: ${{ vars.PMO_CLIENT || 'example' }}
+      PMO_CLIENT: ${{ vars.PMO_CLIENT || 'example' }}   # 'example' only for manual drills
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -35,6 +37,7 @@ jobs:
           mkdir -p ledger
           git fetch -q origin ops-ledger && git show FETCH_HEAD:runs.jsonl > ledger/runs.jsonl || echo "no ledger yet"
       - name: Check today's early warning
+        shell: bash   # pipefail, so a crash isn't hidden by tee
         run: python -m operate.heartbeat --file ledger/runs.jsonl --client "$PMO_CLIENT" --job early-warning ${{ inputs.drill && '--drill' || '' }} | tee heartbeat.log
       - name: Summary
         if: always()

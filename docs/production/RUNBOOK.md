@@ -19,7 +19,7 @@ For the person on duty for a client's PMO run.
 GitHub's scheduler can start a job hours late. For a real client, an external scheduler starts the jobs instead, and
 the GitHub schedule stays as a fallback.
 
-1. Create a fine-grained token for this repository with the Actions permission only.
+1. Create a fine-grained token for this repository with **Contents: read and write** only (GitHub requires it for repository_dispatch). If you prefer, call workflow_dispatch instead, which needs **Actions: read and write**.
 2. In the external scheduler, make a weekday call at 05:47 UTC:
 
 ```

@@ -33,9 +33,10 @@ def check(rows: list[dict], job: str, client: Client, now: datetime, drill: bool
     ok = [r for r in rows if r["job"] == job and r["status"] == "success"
           and _parse_ts(r["started"]).astimezone(client.tz).date() == today]
     deadline = client.day_starts
+    hh, mm = (int(x) for x in deadline.split(":"))
     if ok:
         return {"job": job, "state": "ok", "ran_at": _parse_ts(ok[0]["started"]).astimezone(client.tz).strftime("%H:%M")}
-    if local_now.strftime("%H:%M") < deadline and not drill:
+    if (local_now.hour, local_now.minute) < (hh, mm) and not drill:
         return {"job": job, "state": "not_due", "deadline": deadline}
     return {"job": job, "state": "missing", "deadline": deadline, "date": today.isoformat(), "drill": drill}
 

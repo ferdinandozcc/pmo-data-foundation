@@ -76,3 +76,11 @@ def test_a_drill_after_the_restart_reports_ok():
     c = example()
     rows = [ledger.entry("early-warning", "success", "2027-01-09T12:05:00Z", "workflow_dispatch", finished="2027-01-09T12:05:30Z")]
     assert heartbeat.check(rows, "early-warning", c, datetime(2027, 1, 9, 12, 10, tzinfo=UTC), drill=True)["state"] == "ok"
+
+
+def test_a_single_digit_hour_deadline_still_raises_after_it():
+    # "9:00" compared as text would make 10:30 look earlier than the deadline and keep the alarm quiet all day.
+    import dataclasses
+    c = dataclasses.replace(example(), day_starts="9:00")
+    r = heartbeat.check([], "early-warning", c, datetime(2027, 1, 11, 9, 30, tzinfo=UTC))   # 10:30 in Madrid
+    assert r["state"] == "missing"
