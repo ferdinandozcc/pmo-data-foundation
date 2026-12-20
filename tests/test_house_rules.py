@@ -1,0 +1,108 @@
+"""CLAUDE.md's rules point at code, and the guard refuses what they forbid without stopping the weekly draft."""
+import ast
+import importlib
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_every_house_rule_points_at_code_that_exists():
+    text = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    assert len([ln for ln in text.splitlines() if ln.startswith("- ")]) >= 5
+    refs = [r for r in re.findall(r"`([^`\s]+)`", text) if "/" in r and "<" not in r and not r.endswith("/")]
+    assert len(refs) >= 12
+    for ref in refs:
+        path, _, symbol = ref.partition("::")
+        assert (ROOT / path).exists(), ref
+        if symbol and path.startswith("tests/"):
+            assert f"def {symbol}(" in (ROOT / path).read_text(encoding="utf-8"), ref
+        elif symbol:
+            mod = importlib.import_module(path.removesuffix(".py").replace("/", "."))
+            assert hasattr(mod, symbol), ref
+
+
+def test_done_means_what_ci_runs():
+    ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    for cmd in ("ruff check .", "mypy", "pytest", "python check_packs.py"):
+        assert cmd in ci, cmd
+
+
+def test_the_core_imports_only_the_standard_library():
+    """Module-level imports only: an optional dependency is imported inside the function that needs it."""
+    local = {"pmo", "connectors", "operate", "pmo_mcp"}
+    for folder in ("pmo", "connectors"):
+        for f in sorted((ROOT / folder).glob("*.py")):
+            for node in ast.parse(f.read_text(encoding="utf-8")).body:
+                names = ([a.name for a in node.names] if isinstance(node, ast.Import)
+                         else [node.module or ""] if isinstance(node, ast.ImportFrom) and node.level == 0 else [])
+                for name in names:
+                    top = name.split(".")[0]
+                    assert top in sys.stdlib_module_names or top in local, f"{f.name} imports {name}"
+
+
+def _keys(obj):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield k
+            yield from _keys(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _keys(v)
+
+
+def test_no_data_file_names_a_person_field():
+    """Nothing in the data identifies or measures one person. `points_per_person_sprint` is a team's planning
+    average (capacity = people x that), set per team and never recorded per individual."""
+    person = ("assignee", "individual", "per_engineer", "engineer_name", "person_name", "reporter", "email")
+    for f in sorted((ROOT / "data").glob("*.json")):
+        for key in _keys(json.loads(f.read_text(encoding="utf-8"))):
+            assert not any(word in key.lower() for word in person), f"{f.name}: {key}"
+
+
+def _guard(call: dict) -> int:
+    spec = importlib.util.spec_from_file_location("guard", ROOT / "tools" / "guard.py")
+    assert spec and spec.loader
+    guard = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(guard)
+    return 2 if guard.check(call) else 0
+
+
+def test_the_coding_agent_cannot_approve_publish_or_rewrite_the_evidence():
+    refused = [
+        {"tool_name": "Bash", "tool_input": {"command": "gh pr merge 51 --squash"}},
+        {"tool_name": "Bash", "tool_input": {"command": "gh pr review 51 --approve"}},
+        {"tool_name": "Bash", "tool_input": {"command": "tools/ledger_record.sh steering-pack success schedule 06:17"}},
+        {"tool_name": "Bash", "tool_input": {"command": "gh workflow run steering-pack.yml"}},
+        {"tool_name": "Bash", "tool_input": {"command": "gh variable set PMO_CLIENT --body example"}},
+        {"tool_name": "Edit", "tool_input": {"file_path": str(ROOT / "data" / "facts.json")}},
+        {"tool_name": "Write", "tool_input": {"file_path": str(ROOT / "packs" / "2026-12-14.facts.json")}},
+        {"tool_name": "Edit", "tool_input": {"file_path": "docs/decisions/log.json"}},
+        {"tool_name": "Edit", "tool_input": {"file_path": str(ROOT / "clients" / "example.toml")}},
+        {"tool_name": "Bash", "tool_input": {"command": "sed -i 's/0.5/0.9/' data/facts.json"}},
+        {"tool_name": "Write", "tool_input": {"file_path": str(ROOT / "CLAUDE.md")}},
+    ]
+    assert [_guard(c) for c in refused] == [2] * len(refused)
+
+
+def test_the_weekly_draft_and_ordinary_work_are_not_stopped():
+    allowed = [
+        {"tool_name": "Write", "tool_input": {"file_path": str(ROOT / "packs" / "2026-12-21.md")}},
+        {"tool_name": "Write", "tool_input": {"file_path": "packs/2026-12-21.md"}},
+        {"tool_name": "Read", "tool_input": {"file_path": str(ROOT / "data" / "facts.json")}},
+        {"tool_name": "Bash", "tool_input": {"command": "python build.py"}},
+        {"tool_name": "Bash", "tool_input": {"command": "python check_packs.py packs/2026-12-21.md"}},
+        {"tool_name": "Bash", "tool_input": {"command": "cat data/facts.json"}},
+        {"tool_name": "Edit", "tool_input": {"file_path": str(ROOT / "pmo" / "forecast.py")}},
+        {"tool_name": "Edit", "tool_input": {"file_path": str(ROOT / "docs" / "metrics-framework.md")}},
+    ]
+    assert [_guard(c) for c in allowed] == [0] * len(allowed)
+
+
+def test_the_guard_is_wired_before_every_shell_command_and_edit():
+    s = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))
+    assert any("Bash" in h["matcher"] and "Write" in h["matcher"]
+               and any("tools/guard.py" in c["command"] for c in h["hooks"]) for h in s["hooks"]["PreToolUse"])

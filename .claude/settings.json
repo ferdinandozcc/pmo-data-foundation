@@ -1,12 +1,43 @@
 {
   "permissions": {
-    "allow": ["Bash(python -m pytest:*)", "Bash(python build.py)", "Bash(python check_packs.py)", "Bash(ruff check:*)", "Bash(mypy:*)"],
-    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(**/*secret*)", "Bash(curl:*)", "Bash(git push --force:*)"]
+    "allow": [
+      "Bash(python -m pytest:*)",
+      "Bash(python build.py)",
+      "Bash(python check_packs.py)",
+      "Bash(ruff check:*)",
+      "Bash(mypy:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/*secret*)",
+      "Bash(curl:*)",
+      "Bash(git push --force:*)"
+    ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/guard.py\""
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
-      { "matcher": "Edit|MultiEdit|Write",
-        "hooks": [{ "type": "command", "command": "ruff check --quiet . && python check_packs.py >/dev/null || exit 2", "timeout": 60 }] }
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ruff check --quiet . && python check_packs.py >/dev/null || exit 2",
+            "timeout": 60
+          }
+        ]
+      }
     ]
   }
 }
