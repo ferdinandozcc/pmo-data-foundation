@@ -1,14 +1,39 @@
 # PMO data foundation
 
-Portfolio status computed from delivery data instead of collected by hand: forecasts with odds, capacity by work stream, DORA metrics, and a weekly steering pack that AI drafts and code checks before a person approves it.
-
-**[Live dashboard](https://ferdinandozcc.github.io/pmo-data-foundation/)** · **[The week in one page](docs/case-study.md)** · fictional data for a core-insurance software vendor
-
-[![CI](https://github.com/ferdinandozcc/pmo-data-foundation/actions/workflows/ci.yml/badge.svg)](https://github.com/ferdinandozcc/pmo-data-foundation/actions/workflows/ci.yml)
-
 <a href="https://ferdinandozcc.github.io/pmo-data-foundation/"><img src="docs/header.gif" alt="A short tour of the dashboard: which initiatives will miss their date, which insurers it affects, the decision to closure, what AI paid back and how requests are routed" width="100%"></a>
 
-## What kind of PMO this is
+Portfolio status computed from delivery data instead of collected by hand. Forecasts come with odds, and a weekly steering pack is drafted by AI, checked by code and approved by a person.
+
+**[▶ Open the live dashboard](https://ferdinandozcc.github.io/pmo-data-foundation/)** · [The week in one page](docs/case-study.md) · fictional data for a core-insurance software vendor · [![CI](https://github.com/ferdinandozcc/pmo-data-foundation/actions/workflows/ci.yml/badge.svg)](https://github.com/ferdinandozcc/pmo-data-foundation/actions/workflows/ci.yml)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/scorecard-dark.svg"><img src="docs/readme/scorecard-light.svg" alt="401 Jira issues read, not asked for, the first live run, 8 December 2026. $0.24 for Claude Code to draft the pack, 13 turns, then code checked every number. 0% odds on one date, seen in the forecast, from signal to forum decision in an afternoon. 5 problems on the first live run, all in the postmortem, two found by review." width="100%"></picture>
+
+In the week of 9 December one initiative fell to a 0% chance of its date, with two insurers' go-lives depending on it. In one afternoon the PMO took it from the first signal to a decision by the forum. Each step is one issue and one pull request.
+
+## How it works
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-dark.svg"><img src="docs/readme/flow-light.svg" alt="What happens every Monday. Live data (Jira and GitHub are read, nobody is asked), Code computes (forecasts with odds, capacity and DORA), AI drafts (Claude Code writes the sentences of the pack), Grounding check (a number that isn&#x27;t in the facts blocks it), A person approves (merging the pull request publishes it)." width="100%"></picture>
+
+Code computes every number, AI drafts, a person approves, and the trail stays in the pull requests. These metrics describe teams and systems, never individuals.
+
+## Use it for your team
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/adapt-dark.svg"><img src="docs/readme/adapt-light.svg" alt="Your sources. Clients for Jira, GitHub Actions, Jenkins, LaunchDarkly and Confluence, on the standard library only. Your team&#x27;s file. One client file, a ledger of every scheduled run, a heartbeat and the criteria agreed before the first run. Your forum. Templates to run it from day one, from the intake form to the AI use case register. Your limits. The forum agrees a range once. Inside it the teams decide, and the owner hears about a slip first." width="100%"></picture>
+
+Where to start is in [docs/production](docs/production/README.md) and [playbook/](playbook/README.md).
+
+## Try it
+
+```bash
+pip install -e ".[dev]"
+python -m pytest                  # model, metrics, forecast, connectors, DORA, MCP server, grounding
+python build.py                   # rebuild data/ and docs/ offline, exits 1 if the pack isn't grounded
+python -m pmo_mcp.server          # the same numbers as MCP tools
+```
+
+## The detail
+
+<details><summary><b>What kind of PMO this is</b></summary>
 
 Reporting status by hand made sense when the tools were separate. Now the data sits in Jira, GitHub and the delivery pipeline, so this PMO reads it instead of asking for it, and spends its time on trade-offs.
 
@@ -23,7 +48,9 @@ Control doesn't go away, it moves into the system. Engineering defines how work 
 
 The ideas on giving authority away inside limits and on changes that are safe to try echo Joost Minnaar and Pim de Morree's *Corporate Rebels* (2019).
 
-## The week of 9 December: Billing slips
+</details>
+
+<details><summary><b>The week of 9 December, when Billing slipped</b></summary>
 
 Billing performance and scale fell to a 0% chance of its target date, with two insurers' go-lives depending on it. In one afternoon the PMO took it from the first signal to a decision by the forum: the owner heard first, a pre-mortem found the causes, a memo costed three options, the forum deferred other work to keep both insurers on their dates, and both insurers were told. Each step is one issue and one pull request.
 
@@ -32,7 +59,9 @@ Billing performance and scale fell to a 0% chance of its target date, with two i
 - **The plan:** [milestone "Billing recovery, week of 9 December"](https://github.com/ferdinandozcc/pmo-data-foundation/milestones)
 - **The journal:** [docs/journal.md](docs/journal.md), what happened each day and what I decided
 
-## See a real run
+</details>
+
+<details><summary><b>A real run, with its cost and what broke</b></summary>
 
 On 8 December 2026 the weekly workflow ran on live data for the first time.
 
@@ -41,7 +70,9 @@ On 8 December 2026 the weekly workflow ran on live data for the first time.
 - **The publication:** [Confluence publish run](https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/47992878548), triggered by the merge.
 - **What broke on the way:** [postmortem](docs/postmortems/2026-12-08-first-live-steering-pack.md). Five problems, two of them found by review rather than by a failure.
 
-## If you have five minutes
+</details>
+
+<details><summary><b>Five minutes, and where to look in the code</b></summary>
 
 | File | What to look for |
 |---|---|
@@ -54,20 +85,11 @@ On 8 December 2026 the weekly workflow ran on live data for the first time.
 | [`pmo/ai_ledger.py`](pmo/ai_ledger.py) and [`connectors/ai_runs.py`](connectors/ai_runs.py) | Every AI use with its cost, measured effect and the controls its EU AI Act risk class needs, and a decision computed from the three. The PMO's own model costs are read from these Actions logs every Monday |
 | [`pmo/intake.py`](pmo/intake.py) | Customer requests routed from three questions: a one-off, a reusable capability or a product feature, with the team-weeks that building once saves |
 
-Start with [ADR 4](docs/adr/0004-metrics-never-judge-individuals.md): these metrics describe teams and systems, never individuals.
+Start with [ADR 4](docs/adr/0004-metrics-never-judge-individuals.md): these metrics describe teams and systems, never individuals.\n\n**How it was built.** With Claude Code as a pair programmer. I designed the PMO (what to measure, who decides what, what a person must approve), the data model and the acceptance tests, and reviewed every change. Since v6 every change is a pull request.
 
-```
- Jira Cloud ─────────┐                              ┌─► Claude Code drafts packs/<date>.md
- GitHub Actions ─────┤                              │   (calls the pmo MCP server to check itself)
- Jenkins ────────────┼─► connectors ─► pmo ─► facts ┤
- LaunchDarkly ───────┤                              ├─► grounding check ─► pull request ─► person approves
- recorded history ───┘                              │                                        │ merge
-                                                    └─► dashboard (GitHub Pages)             └─► Confluence
-```
+</details>
 
-**How it was built.** With Claude Code as a pair programmer. I designed the PMO (what to measure, who decides what, what a person must approve), the data model and the acceptance tests, and reviewed every change. Since v6 every change is a pull request.
-
-## Data sources
+<details><summary><b>Data sources</b></summary>
 
 | Source | Status | Provides |
 |---|---|---|
@@ -79,7 +101,9 @@ Start with [ADR 4](docs/adr/0004-metrics-never-judge-individuals.md): these metr
 
 The dashboard's Engineering tab shows which sources each build used.
 
-## The dashboard
+</details>
+
+<details><summary><b>The dashboard, tab by tab</b></summary>
 
 | Tab | Answers |
 |---|---|
@@ -95,7 +119,9 @@ How the PMO fits an existing playbook, and the 120-day plan, are in [docs/operat
 
 The companion [Product Ops Cockpit](https://github.com/ferdinandozcc/product-ops-cockpit) ([live](https://ferdinandozcc.github.io/product-ops-cockpit/)) runs the weekly forum on top of these numbers.
 
-## Run it
+</details>
+
+<details><summary><b>Every way to run it, and the workflows</b></summary>
 
 ```bash
 pip install -e ".[dev]"
@@ -118,7 +144,9 @@ python -m pmo_mcp.server          # MCP server; in Claude Code, .mcp.json regist
 
 **Running it for a real team.** One client file, a ledger of every scheduled run, a heartbeat and the criteria agreed before the first run: [docs/production](docs/production/README.md).
 
-## Code map
+</details>
+
+<details><summary><b>Code map</b></summary>
 
 | Module | Purpose |
 |---|---|
@@ -132,3 +160,5 @@ python -m pmo_mcp.server          # MCP server; in Claude Code, .mcp.json regist
 | `pmo/dashboard.py`, `pmo/dashboard_ext.py` | The static dashboard in `docs/index.html` |
 
 [Changelog](CHANGELOG.md) · [Decision records](docs/adr)
+
+</details>
