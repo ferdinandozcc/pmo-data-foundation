@@ -578,7 +578,7 @@
   }
  ],
  "decisions": {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-21",
   "decisions": [
    {
     "id": "D1",
@@ -590,9 +590,9 @@
     "memo": "docs/decisions/2026-12-10-I5.md",
     "review_date": "2027-01-08",
     "review_trigger": "Reopen if Billing's chance of its new date falls below 70%",
-    "state": "in progress",
+    "state": "actions overdue",
     "open_actions": 1,
-    "overdue_actions": 0
+    "overdue_actions": 1
    }
   ],
   "actions": [
@@ -603,8 +603,8 @@
     "due": "2026-12-18",
     "done": null,
     "decision": "D1",
-    "state": "open",
-    "days_overdue": 0
+    "state": "overdue",
+    "days_overdue": 3
    },
    {
     "id": "D1.1",
@@ -648,7 +648,7 @@
    }
   ],
   "open": 1,
-  "overdue": 0,
+  "overdue": 1,
   "reviews_due": 0
  },
  "customer_decisions": {
@@ -958,23 +958,23 @@
     "risk": "minimal",
     "risk_reason": null,
     "personal_data": false,
-    "cost_eur_month": 1.14,
+    "cost_eur_month": 1.07,
     "cost_basis": "measured cost per approved pack, times 4 weekly packs",
     "effect": {
      "kind": "runs",
-     "runs": 14,
-     "succeeded": 12,
+     "runs": 15,
+     "succeeded": 13,
      "failed": 2,
-     "cost_usd": 2.79,
-     "per_output_usd": 0.31,
-     "outputs": 9,
-     "output_evidence": "pull requests #9, #18, #36, #38, #43, #47, #50, #51, #52, merged after review",
+     "cost_usd": 2.95,
+     "per_output_usd": 0.29,
+     "outputs": 10,
+     "output_evidence": "pull requests #9, #18, #36, #38, #43, #47, #50, #51, #52, #54, merged after review",
      "first": "2026-12-08",
      "last": "2026-12-15",
      "links": [
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/49494248585",
       "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/49439431420",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/49395631456",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/48653629899"
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/49395631456"
      ]
     },
     "controls_required": [
@@ -1058,7 +1058,7 @@
    "Keep": 2,
    "No model needed": 1
   },
-  "spend_eur_month": 2252.61,
+  "spend_eur_month": 2252.54,
   "held": [
    "AI3",
    "AI5"
@@ -1077,6 +1077,6 @@
   "usd_to_eur": 0.92,
   "note": "The register of every AI use in the portfolio. Fictional company data, except the PMO's own runs, which are real. Data must stay in the EU only where a use touches personal data.",
   "runs_source": "GitHub Actions logs of this repository: the cost and turns Claude Code reports at the end of each run",
-  "runs_refreshed": "2026-12-15"
+  "runs_refreshed": "2026-12-21"
  }
 }

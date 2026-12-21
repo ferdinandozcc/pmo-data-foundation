@@ -424,9 +424,9 @@
     "chosen": "Defer Release automation and test coverage one quarter",
     "decided_by": "CPTO, chairing the portfolio forum",
     "review_date": "2027-01-08",
-    "state": "in progress",
+    "state": "actions overdue",
     "open_actions": 1,
-    "overdue_actions": 0
+    "overdue_actions": 1
    }
   ],
   "open_actions": [
@@ -436,13 +436,21 @@
     "action": "Agree a support range per sprint for Billing and name a support owner (R9)",
     "owner": "EM Billing",
     "due": "2026-12-18",
-    "state": "open"
+    "state": "overdue"
    }
   ],
-  "overdue_actions": []
+  "overdue_actions": [
+   {
+    "id": "D1.5",
+    "action": "Agree a support range per sprint for Billing and name a support owner (R9)",
+    "owner": "EM Billing",
+    "due": "2026-12-18",
+    "days_overdue": 3
+   }
+  ]
  },
  "ai_ledger": {
-  "spend_eur_month": 2252.61,
+  "spend_eur_month": 2252.54,
   "decisions": {
    "Scale": 1,
    "Keep measuring": 1,
