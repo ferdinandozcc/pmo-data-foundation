@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.5.0 — 2026-12-21
+- **Look-back** (`pmo/lookback.py`): each pack's pull request now says how its forecast compares with the last pack's and, once an initiative has finished its committed work, how many earlier forecasts held their 85% date. Its first finding: every pack since 8 December carries the same forecast, because the demo board does not move, so no hit rate is shown yet.
+- **One pause flag** (`PMO_PAUSED`): a repository variable that stops every job the agent runs in, whatever started it, with a drill in `docs/production/README.md` and a test that no job is left out.
+- **The twelve pieces of a persistent agent** (`docs/persistent-agent.md`): what this repository has of each, by file, and what is missing.
+
 ## 6.4.0 — 2026-12-20
 - **Running it for a real team** (`operate/`, `clients/`, `docs/production/`): one client file with the success and stop criteria agreed before the first run, refused if it holds a secret or a per-person field. Every early-warning run is recorded on an `ops-ledger` branch with its scheduler delay, and a heartbeat checks it succeeded before the working day starts, opening one issue and restarting it if not. The early warning can now be started by an external scheduler. Onboarding checklist and runbook.
 

@@ -33,6 +33,8 @@ python -m pmo_mcp.server          # the same numbers as MCP tools
 
 ## The detail
 
+Held against the twelve pieces people list for an agent that keeps working between conversations, with the gaps named, in [docs/persistent-agent.md](docs/persistent-agent.md).
+
 <details><summary><b>What kind of PMO this is</b></summary>
 
 Reporting status by hand made sense when the tools were separate. Now the data sits in Jira, GitHub and the delivery pipeline, so this PMO reads it instead of asking for it, and spends its time on trade-offs.

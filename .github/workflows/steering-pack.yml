@@ -18,7 +18,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # One flag pauses the agent: with the repository variable PMO_PAUSED set to true, nothing below runs, whoever or
+  # whatever started it, and this job says why. Drill and steps: docs/production/README.md.
+  paused:
+    if: vars.PMO_PAUSED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "::notice::Paused. The repository variable PMO_PAUSED is true, so nothing ran. Delete the variable to resume."
+
   draft:
+    if: vars.PMO_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -89,6 +99,8 @@ jobs:
             echo '```'; cat check.log; echo '```'
             echo "### Data pulled in this run"
             echo '```'; grep -E "^(jira|check):" build.log || true; echo '```'
+            echo
+            python -m pmo.lookback        # how this forecast compares with the last pack's, and with what happened since
           } > pr-body.md
 
       - name: Open the pull request for human review

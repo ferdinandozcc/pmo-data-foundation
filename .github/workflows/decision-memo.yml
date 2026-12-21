@@ -18,7 +18,17 @@ permissions:
   pull-requests: write
 
 jobs:
+  # One flag pauses the agent: with the repository variable PMO_PAUSED set to true, nothing below runs, whoever or
+  # whatever started it, and this job says why. Drill and steps: docs/production/README.md.
+  paused:
+    if: vars.PMO_PAUSED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "::notice::Paused. The repository variable PMO_PAUSED is true, so nothing ran. Delete the variable to resume."
+
   memo:
+    if: vars.PMO_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
