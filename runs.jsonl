@@ -1,1 +1,2 @@
 {"job": "early-warning", "status": "success", "trigger": "workflow_dispatch", "started": "2026-12-20T15:11:50+00:00", "seconds": 13, "cost_usd": 0.0, "run_url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/50642117939"}
+{"job": "early-warning", "status": "success", "trigger": "schedule", "started": "2026-12-21T13:34:40+00:00", "seconds": 12, "cost_usd": 0.0, "run_url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/50812337807", "scheduled_for": "2026-12-21T05:47:00+00:00", "delay_minutes": 468}
