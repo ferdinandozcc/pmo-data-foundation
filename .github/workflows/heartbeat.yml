@@ -30,9 +30,8 @@ jobs:
       - run: echo "::notice::Paused. The repository variable PMO_PAUSED is true, so nothing ran. Delete the variable to resume."
 
   check:
-    if: vars.PMO_PAUSED != 'true'
-    # Scheduled runs only once a client is configured; by hand (drill) always.
-    if: github.event_name != 'schedule' || vars.PMO_CLIENT != ''
+    # Never while paused. Otherwise scheduled runs only once a client is configured; by hand (drill) always.
+    if: vars.PMO_PAUSED != 'true' && (github.event_name != 'schedule' || vars.PMO_CLIENT != '')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:

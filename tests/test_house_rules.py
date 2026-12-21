@@ -124,4 +124,6 @@ def test_one_flag_pauses_every_job_the_agent_runs_in():
             first = next(line.strip() for line in body.splitlines() if line.strip() and not line.strip().startswith("#"))
             want = "if: vars.PMO_PAUSED == 'true'" if job == "paused" else "if: vars.PMO_PAUSED != 'true'"
             assert first.startswith(want), (name, job, first)
+            # One condition per job: a second "if:" makes the file invalid and GitHub then runs nothing from it.
+            assert len(re.findall(r"^    if:", body, re.M)) == 1, (name, job)
 
