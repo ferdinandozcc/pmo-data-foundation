@@ -9,6 +9,7 @@ criteria agreed before the first run.
 | Client file | [`clients/example.toml`](../../clients/example.toml) | Which Jira projects, who approves, when the day starts, and the success and stop criteria. No secrets and no per-person fields, and the loader refuses both |
 | Operations ledger | [`operate/ledger.py`](../../operate/ledger.py), branch `ops-ledger` | Did every job run, how late was the scheduler, what failed, what it cost. One line per run, on its own branch so `main` stays clean |
 | Heartbeat | [`operate/heartbeat.py`](../../operate/heartbeat.py), [`heartbeat.yml`](../../.github/workflows/heartbeat.yml) | Had today's early warning succeeded by the start of the working day? If not, one issue and a restart |
+| Pause | repository variable `PMO_PAUSED` | Can one person stop every job at once, and see that it stopped |
 | Onboarding | [ONBOARDING.md](ONBOARDING.md) | The data agreement, the read-only account, what is read and what never is |
 | Runbook | [RUNBOOK.md](RUNBOOK.md) | What to do for each status, and how to take scheduling off GitHub's timing |
 
@@ -35,6 +36,24 @@ and the heartbeat checks it every morning.
 | End of 4 | `python -m operate.ledger summary` against the success criteria. Continue, change or stop, decided by the client sponsor | Client sponsor |
 
 Any stop criterion pauses the run until the cause is fixed and the client agrees to restart.
+
+## Pausing it
+
+One flag stops the agent. With the repository variable `PMO_PAUSED` set to `true`, the steering pack, the early
+warning, the heartbeat, the decision memo and the question workflow do nothing, whether a schedule, a person or the
+heartbeat's restart started them. Each run then shows one job called `paused` that says why. Publishing a pack that a
+person has already merged is not paused, because that was a person's decision.
+
+The heartbeat is paused too, on purpose. Otherwise it would see that the early warning did not run and start it again.
+
+**Drill, about two minutes, no model call and no cost.**
+1. In the repository, Settings, Secrets and variables, Actions, Variables, add `PMO_PAUSED` with the value `true`.
+2. In Actions, open "Early warning" and press "Run workflow".
+3. The run finishes in seconds. It has a green job `paused` with the notice, and the job `check` is skipped. No issue
+   is opened and no line is added to the ledger.
+4. Delete the variable. Run "Early warning" once more and see `check` run as usual.
+
+A coding agent does not set the variable or start the run. The repository's hook refuses both.
 
 ## What it measures from day one
 

@@ -106,3 +106,24 @@ def test_the_guard_is_wired_before_every_shell_command_and_edit():
     s = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))
     assert any("Bash" in h["matcher"] and "Write" in h["matcher"]
                and any("tools/guard.py" in c["command"] for c in h["hooks"]) for h in s["hooks"]["PreToolUse"])
+
+
+def test_one_flag_pauses_every_job_the_agent_runs_in():
+    """PMO_PAUSED has to stop every job of every workflow that can run the agent, not only the scheduled ones:
+    the heartbeat restarts the early warning through a manual start, so a pause that let manual starts through
+    would be undone by the next heartbeat."""
+    import re
+    from pathlib import Path
+    flows = Path(__file__).resolve().parent.parent / ".github" / "workflows"
+    for name in ("steering-pack", "early-warning", "heartbeat", "decision-memo", "ask-the-portfolio"):
+        text = (flows / f"{name}.yml").read_text()
+        jobs = text[text.index("\njobs:"):]
+        names = re.findall(r"^  ([a-z_-]+):\n((?:    .*\n|\n)*)", jobs, re.M)
+        assert [n for n, _ in names][0] == "paused", name
+        for job, body in names:
+            first = next(line.strip() for line in body.splitlines() if line.strip() and not line.strip().startswith("#"))
+            want = "if: vars.PMO_PAUSED == 'true'" if job == "paused" else "if: vars.PMO_PAUSED != 'true'"
+            assert first.startswith(want), (name, job, first)
+            # One condition per job: a second "if:" makes the file invalid and GitHub then runs nothing from it.
+            assert len(re.findall(r"^    if:", body, re.M)) == 1, (name, job)
+

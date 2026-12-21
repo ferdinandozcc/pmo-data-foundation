@@ -20,9 +20,18 @@ permissions:
   actions: write                 # to start the early warning if it hasn't run
 
 jobs:
+  # One flag pauses the agent: with the repository variable PMO_PAUSED set to true, nothing below runs, whoever or
+  # whatever started it, and this job says why. Drill and steps: docs/production/README.md.
+  paused:
+    if: vars.PMO_PAUSED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "::notice::Paused. The repository variable PMO_PAUSED is true, so nothing ran. Delete the variable to resume."
+
   check:
-    # Scheduled runs only once a client is configured; by hand (drill) always.
-    if: github.event_name != 'schedule' || vars.PMO_CLIENT != ''
+    # Never while paused. Otherwise scheduled runs only once a client is configured; by hand (drill) always.
+    if: vars.PMO_PAUSED != 'true' && (github.event_name != 'schedule' || vars.PMO_CLIENT != '')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
