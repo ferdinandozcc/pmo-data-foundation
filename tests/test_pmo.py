@@ -117,6 +117,7 @@ def test_ai_impact_only_confirms_significant_gains():
     assert all(r["decision"] == "Scale to other teams" for r in rows if r["verdict"] == "Gain confirmed")
 
 
+# answers: watch
 def test_check_packs_rejects_invented_numbers():
     import json
 

@@ -1,0 +1,58 @@
+{
+  "questions": [
+    {
+      "key": "touch",
+      "question": "What can it touch?",
+      "tests": [
+        {
+          "file": "tests/test_house_rules.py",
+          "test": "test_no_data_file_names_a_person_field"
+        },
+        {
+          "file": "tests/test_house_rules.py",
+          "test": "test_the_coding_agent_cannot_approve_publish_or_rewrite_the_evidence"
+        },
+        {
+          "file": "tests/test_operate.py",
+          "test": "test_a_per_person_field_is_refused"
+        },
+        {
+          "file": "tests/test_operate.py",
+          "test": "test_a_secret_in_the_client_file_is_refused"
+        }
+      ]
+    },
+    {
+      "key": "watch",
+      "question": "Who is watching it?",
+      "tests": [
+        {
+          "file": "tests/test_house_rules.py",
+          "test": "test_the_guard_is_wired_before_every_shell_command_and_edit"
+        },
+        {
+          "file": "tests/test_mcp_server.py",
+          "test": "test_grounding_check_catches_an_invented_number"
+        },
+        {
+          "file": "tests/test_operate.py",
+          "test": "test_heartbeat_is_quiet_before_the_deadline_and_raises_after"
+        },
+        {
+          "file": "tests/test_pmo.py",
+          "test": "test_check_packs_rejects_invented_numbers"
+        }
+      ]
+    },
+    {
+      "key": "stop",
+      "question": "How do we stop it?",
+      "tests": [
+        {
+          "file": "tests/test_house_rules.py",
+          "test": "test_one_flag_pauses_every_job_the_agent_runs_in"
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,8 @@ Code computes every number, AI drafts, a person approves, and the trail stays in
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/adapt-dark.svg"><img src="docs/readme/adapt-light.svg" alt="Your sources. Clients for Jira, GitHub Actions, Jenkins, LaunchDarkly and Confluence, on the standard library only. Your team&#x27;s file. One client file, a ledger of every scheduled run, a heartbeat and the criteria agreed before the first run. Your forum. Templates to run it from day one, from the intake form to the AI use case register. Your limits. The forum agrees a range once. Inside it the teams decide, and the owner hears about a slip first." width="100%"></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/strip-dark.svg"><img src="docs/readme/strip-light.svg" alt="Three questions, answered by tests. What can it touch, who is watching it, and how do we stop it. Each answer is the name of a test in this repo." width="100%"></picture>
+
 Where to start is in [docs/production](docs/production/README.md) and [playbook/](playbook/README.md).
 
 ## Try it

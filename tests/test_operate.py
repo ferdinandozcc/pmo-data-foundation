@@ -15,6 +15,7 @@ def test_the_example_client_file_is_valid():
     assert c.day_starts == "09:00" and "early-warning" in c.jobs and c.stop["grounding_failures_published"] == 1
 
 
+# answers: touch
 @pytest.mark.parametrize("field", ["assignee_view", "per_person_hours"])
 def test_a_per_person_field_is_refused(field):
     raw = {"name": "x", "timezone": "Europe/Madrid", "day_starts": "09:00", "approver_role": "Head", "jira_projects": ["A"],
@@ -23,6 +24,7 @@ def test_a_per_person_field_is_refused(field):
         cl.parse(raw)
 
 
+# answers: touch
 def test_a_secret_in_the_client_file_is_refused():
     raw = {"name": "x", "timezone": "Europe/Madrid", "day_starts": "09:00", "approver_role": "Head", "jira_projects": ["A"],
            "jobs": {"early-warning": {"schedule_utc": "05:47"}}, "success": {}, "stop": {}, "jira_api_token": "x"}
@@ -49,6 +51,7 @@ def test_summary_counts_completion_timeliness_and_missed_days():
     assert s["missed_days"] == ["2027-01-15"] and s["max_scheduler_delay_minutes"] == 553
 
 
+# answers: watch
 def test_heartbeat_is_quiet_before_the_deadline_and_raises_after():
     c = example()
     rows: list[dict] = []
