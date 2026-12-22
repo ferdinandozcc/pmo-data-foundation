@@ -57,6 +57,7 @@ def test_what_if_rejects_unknown_ids_and_silly_factors():
         asyncio.run(srv.server.call_tool("what_if", {"team_or_initiative": "T1", "factor": 50}))
 
 
+# answers: watch
 def test_grounding_check_catches_an_invented_number():
     # The server computes facts offline; docs/steering-pack.md now comes from the weekly live run,
     # so check the narrative the server's own facts produce instead of the committed file.
