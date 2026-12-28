@@ -1,13 +1,22 @@
 {
  "source": "GitHub Actions logs of this repository: the cost and turns Claude Code reports at the end of each run",
- "refreshed": "2026-12-21",
+ "refreshed": "2026-12-28",
  "approved_outputs": {
   "Weekly steering pack": {
-   "count": 10,
-   "evidence": "pull requests #9, #18, #36, #38, #43, #47, #50, #51, #52, #54, merged after review"
+   "count": 11,
+   "evidence": "pull requests #9, #18, #36, #38, #43, #47, #50, #51, #52, #54, #64, merged after review"
   }
  },
  "runs": [
+  {
+   "run": 50830663002,
+   "workflow": "Weekly steering pack",
+   "date": "2026-12-21",
+   "conclusion": "success",
+   "cost_usd": 0.175,
+   "turns": 8,
+   "url": "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/50830663002"
+  },
   {
    "run": 49494248585,
    "workflow": "Weekly steering pack",
