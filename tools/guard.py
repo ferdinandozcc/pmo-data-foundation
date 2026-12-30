@@ -17,11 +17,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PROTECTED = ("data/", "clients/", "docs/decisions/log.json", "CLAUDE.md", "tools/guard.py", ".claude/settings.json")
+PROTECTED = ("data/", "clients/", "docs/decisions/log.json", "docs/index.html", "docs/steering-pack.md", "CLAUDE.md", "tools/guard.py", ".claude/settings.json")
 PROTECTED_ENDINGS = (".facts.json", "runs.jsonl")
 DECISIONS = re.compile(r"gh\s+pr\s+(merge|review)|operate\.ledger\s+record|ledger_record\.sh|push\s+\S*\s*ops-ledger"
                        r"|gh\s+workflow\s+run|gh\s+(variable|secret)\s+set|actions/workflows/[^\s\"']+/dispatches")
 WRITES = re.compile(r"(^|\s|;|&)(rm|mv|cp|tee|truncate|touch|sed\s+-i|perl\s+-pi)\b|>>?|git\s+(checkout|restore)\s+--?\s")
+BUILD = re.compile(r"(^|[\s;&|])python[\d.]*\s+(\S*/)?build\.py\b")
 
 
 def _relative(path: str) -> str:
@@ -46,6 +47,9 @@ def check(call: dict) -> str | None:
         if DECISIONS.search(cmd):
             return ("Refused: a person approves, merges, records a run and decides what runs (CLAUDE.md, "
                     "docs/adr/0005). Say in the PR what should happen and who decides.")
+        if BUILD.search(cmd) and not re.search(r"\bcd\s+/tmp\b", cmd):
+            return ("Refused: build.py replaces data/ with the recorded dataset, and committed data comes from the weekly live "
+                    "run (CLAUDE.md). Use `python render.py` for the page, or run the build in a copy under /tmp.")
         if WRITES.search(cmd):
             words = re.findall(r"[\w./~-]+", cmd)
             hit = next((h for h in map(_protected, words) if h), None)

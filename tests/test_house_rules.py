@@ -86,6 +86,12 @@ def test_the_coding_agent_cannot_approve_publish_or_rewrite_the_evidence():
         {"tool_name": "Edit", "tool_input": {"file_path": str(ROOT / "clients" / "example.toml")}},
         {"tool_name": "Bash", "tool_input": {"command": "sed -i 's/0.5/0.9/' data/facts.json"}},
         {"tool_name": "Write", "tool_input": {"file_path": str(ROOT / "CLAUDE.md")}},
+        {"tool_name": "Bash", "tool_input": {"command": "python build.py"}},                 # it would replace the live data with the recorded set
+        {"tool_name": "Bash", "tool_input": {"command": "PMO_SOURCE=jira python3 build.py > /dev/null"}},
+        {"tool_name": "Bash", "tool_input": {"command": "ruff check . && python ./build.py"}},
+        {"tool_name": "Edit", "tool_input": {"file_path": "docs/index.html"}},                 # the page is rendered, never typed
+        {"tool_name": "Write", "tool_input": {"file_path": str(ROOT / "docs" / "steering-pack.md")}},
+        {"tool_name": "Bash", "tool_input": {"command": "sed -i 's/0%/90%/' docs/index.html"}},
     ]
     assert [_guard(c) for c in refused] == [2] * len(refused)
 
@@ -95,7 +101,10 @@ def test_the_weekly_draft_and_ordinary_work_are_not_stopped():
         {"tool_name": "Write", "tool_input": {"file_path": str(ROOT / "packs" / "2026-12-21.md")}},
         {"tool_name": "Write", "tool_input": {"file_path": "packs/2026-12-21.md"}},
         {"tool_name": "Read", "tool_input": {"file_path": str(ROOT / "data" / "facts.json")}},
-        {"tool_name": "Bash", "tool_input": {"command": "python build.py"}},
+        {"tool_name": "Bash", "tool_input": {"command": "python render.py"}},
+        {"tool_name": "Bash", "tool_input": {"command": "python render.py --check"}},
+        {"tool_name": "Bash", "tool_input": {"command": "rm -rf /tmp/b && cp -r . /tmp/b && cd /tmp/b && python build.py"}},
+        {"tool_name": "Bash", "tool_input": {"command": "grep -n sources build.py"}},
         {"tool_name": "Bash", "tool_input": {"command": "python check_packs.py packs/2026-12-21.md"}},
         {"tool_name": "Bash", "tool_input": {"command": "cat data/facts.json"}},
         {"tool_name": "Edit", "tool_input": {"file_path": str(ROOT / "pmo" / "forecast.py")}},
@@ -151,3 +160,10 @@ def test_the_three_question_strip_is_what_the_tagged_tests_say():
     for q in strip["questions"]:
         if not q["tests"]:
             assert "not covered yet" in image
+
+
+def test_the_agent_is_offered_the_render_and_not_the_build():
+    allow = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))["permissions"]["allow"]
+    assert any("render.py" in a for a in allow) and not any("build.py" in a for a in allow)
+    done = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    assert "python render.py --check" in done[done.index("Done means"):]
