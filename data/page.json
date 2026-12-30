@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "sources": {
+  "Portfolio history": "recorded dataset (fictional core-insurance software vendor)",
+  "Jira Cloud": "live: 401 issues, 397 mirrored, 4 created in Jira, 27 with data gaps",
+  "GitHub Actions": "live: deploys of pmo-data-foundation, product-ops-cockpit"
+ },
+ "target_split": {
+  "strategic": 0.6,
+  "support": 0.15,
+  "tech_debt": 0.15,
+  "training": 0.05,
+  "unplanned": 0.05
+ }
+}
