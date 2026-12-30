@@ -70,16 +70,43 @@ def real_number_of_nothing(text: str, f: dict) -> str | None:
     return text + f"\nSupport tickets fell by {f['forecast'][0]['remaining_items']} this week.\n"
 
 
+def _absent(f: dict, candidates: list[str]) -> str | None:
+    held = json.dumps(f)
+    return next((c for c in candidates if c not in held), None)
+
+
 def unknown_id(text: str, f: dict) -> str | None:
-    return text + "\nDecision D99 is closed and risk R99 is retired.\n"
+    n = _absent(f, [str(n) for n in range(99, 60, -1)])
+    return text + f"\nDecision D{n} is closed and risk R{n} is retired.\n" if n else None
 
 
 def month_only(text: str, f: dict) -> str | None:
-    return text + "\nThe go-live moves to 2031-07.\n"
+    month = _absent(f, ["2031-07", "2032-07", "2033-07"])
+    return text + f"\nThe go-live moves to {month}.\n" if month else None
 
 
 def invented(text: str, f: dict) -> str | None:
-    return text + "\nConfidence in the plan is 97.31%.\n"
+    pct = _absent(f, ["97.31", "96.47", "94.13"])
+    return text + f"\nConfidence in the plan is {pct}%.\n" if pct else None
+
+
+def called_on_track(text: str, f: dict) -> str | None:
+    return text.replace("Off track:", "On track:", 1) if "Off track:" in text else None
+
+
+def left_out(text: str, f: dict) -> str | None:
+    line = next((ln for ln in text.splitlines() if ln.startswith("Off track:")), None)
+    return text.replace(line + "\n", "", 1) if line else None
+
+
+def rounded(text: str, f: dict) -> str | None:
+    found = re.search(r"\d+\.\d+%", text)
+    return text.replace(found.group(), f"{round(float(found.group()[:-1]))}%", 1) if found else None
+
+
+def other_sprint(text: str, f: dict) -> str | None:
+    found = re.search(r"sprint (\d+)", text)
+    return text.replace(found.group(), f"sprint {int(found.group(1)) + 1}", 1) if found else None
 
 
 # The name is what a reader sees. Every fault here is made by code written by the author of the check.
@@ -87,8 +114,12 @@ FAULTS: dict[str, Fault] = {
     "Two real percentages swapped": swapped,
     "An initiative given another initiative's odds": other_initiative,
     "An initiative given another initiative's target date": other_date,
+    "An off-track initiative called on track": called_on_track,
+    "The line of an off-track initiative left out": left_out,
     "A percentage turned into days": other_unit,
-    "An invented figure that equals a number the check always allows": always_allowed,
+    "A percentage rounded to a whole number": rounded,
+    "The sprint number moved by one": other_sprint,
+    "An invented count of 180, a number the check always allows": always_allowed,
     "A real number said of something the facts do not hold": real_number_of_nothing,
     "A decision and a risk that are in no fact": unknown_id,
     "A month with no day, in no fact": month_only,
@@ -111,7 +142,10 @@ def verdicts(only: set[str] | None = None) -> dict:
         text, facts = pack.read_text(encoding="utf-8"), json.loads(pack.with_suffix(".facts.json").read_text(encoding="utf-8"))
         row = {"as_saved": "passed" if check(text, facts)["passed"] else "refused", "faults": {}}
         for name, make in FAULTS.items():
-            broken = make(text, facts)
+            try:
+                broken = make(text, facts)
+            except (KeyError, IndexError, TypeError):            # the facts changed shape, so this fault cannot be made here
+                broken = None
             if broken is None or broken == text:
                 row["faults"][name] = "could not be made"
             else:
@@ -120,21 +154,26 @@ def verdicts(only: set[str] | None = None) -> dict:
     return out
 
 
+def counts(v: dict) -> tuple[int, int, int]:
+    """Saved packs that pass, faulty copies made, and faulty copies the check let through."""
+    got = [g for row in v["packs"].values() for g in row["faults"].values()]
+    return sum(row["as_saved"] == "passed" for row in v["packs"].values()), sum(g != "could not be made" for g in got), got.count("passed")
+
+
 def table(v: dict) -> str:
     packs = v["packs"]
+    if not packs:
+        return "\n".join([START, "No saved pack has been replayed yet.", END])
     lines = [START,
              f"Measured on {len(packs)} saved packs, the newest {max(packs)[:10]}, by `python replay.py`. Do not edit by hand.", "",
-             "| A fault made in a saved pack | Packs it could be made in | Refused by the check | Let through |", "|---|---|---|---|"]
-    through = made = 0
+             "| Fault made in a saved pack | Packs where it could be made | Caught | Missed |", "|---|---|---|---|"]
     for name in FAULTS:
         got = [row["faults"][name] for row in packs.values()]
-        n, refused, passed = sum(g != "could not be made" for g in got), got.count("refused"), got.count("passed")
-        through, made = through + passed, made + n
-        lines.append(f"| {name} | {n} | {refused} | {passed} |")
-    ok = sum(row["as_saved"] == "passed" for row in packs.values())
-    lines += ["", (f"{ok} of the {len(packs)} packs pass as they were saved. Of the {made} faulty copies, the check let {through} through. "
-                   f"Every fault was made by {WRITTEN_BY.split(', ')[0]}, written by the person who wrote the check, "
-                   "so the count of what gets through is a floor."), END]
+        lines.append(f"| {name} | {sum(g != 'could not be made' for g in got)} | {got.count('refused')} | {got.count('passed')} |")
+    ok, made, through = counts(v)
+    lines += ["", (f"{ok} of the {len(packs)} saved packs pass as they were written. From them {made} wrong copies were made, one fault each. "
+                   f"The check caught {made - through} and missed {through}. The faults were written by the person who wrote the check, "
+                   "so real mistakes may be missed more often than this."), END]
     return "\n".join(lines)
 
 
@@ -151,8 +190,10 @@ def main(argv: list[str]) -> int:
     kept, readme = json.dumps(v, indent=1, ensure_ascii=False) + "\n", readme_with(table(v))
     if "--check" in argv:
         gone = [f"{pack}: is in packs/replay.json and is no longer a saved pack" for pack in old["packs"] if pack not in v["packs"]]
-        moved = gone + [f"{pack}: {name}: was {was}, is {row['faults'][name]}" for pack, row in v["packs"].items()
-                 for name, was in old["packs"].get(pack, {}).get("faults", {}).items() if row["faults"].get(name) != was]
+        moved = gone + [f"{pack}: as saved: was {old['packs'][pack].get('as_saved')}, is {row['as_saved']}" for pack, row in v["packs"].items()
+                        if old["packs"][pack].get("as_saved") != row["as_saved"]]
+        moved += [f"{pack}: {name}: was {was}, is {row['faults'][name]}" for pack, row in v["packs"].items()
+                  for name, was in old["packs"].get(pack, {}).get("faults", {}).items() if row["faults"].get(name) != was]
         stale = [] if REPLAY.is_file() and REPLAY.read_text(encoding="utf-8") == kept else ["packs/replay.json is not what the check says today"]
         stale += [] if README.read_text(encoding="utf-8") == readme else ["the table in README.md is not what the check says today"]
         for line in moved + stale:
@@ -160,9 +201,14 @@ def main(argv: list[str]) -> int:
         if moved or stale:
             print("Run `python replay.py` and commit the result, so the change in verdicts can be read.", file=sys.stderr)
             return 1
-        new = [p.name for p in saved() if p.name not in old["packs"]]
-        print(f"{len(v['packs'])} saved packs and {len(FAULTS)} faults: the kept verdicts are what the check says today."
-              + (f" Not replayed yet: {', '.join(new)}." if new else ""))
+        print(f"{len(v['packs'])} saved packs and {len(FAULTS)} faults: the kept verdicts are what the check says today.")
+        # A pack the weekly job added is replayed here and shown, and it does not fail the check. The job is paid and
+        # does not write the kept file, so its pull request must not turn red for it.
+        new = verdicts({p.name for p in saved()} - set(old["packs"]))
+        for pack, row in new["packs"].items():
+            _, made, through = counts({"packs": {pack: row}})
+            print(f"Not in the kept file yet: {pack}. As saved it {row['as_saved']}. Of {made} wrong copies the check missed {through}. "
+                  "Run `python replay.py` to keep it.")
         return 0
     REPLAY.write_text(kept, encoding="utf-8")
     README.write_text(readme, encoding="utf-8")

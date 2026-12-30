@@ -25,7 +25,7 @@ def test_each_fault_changes_the_text_and_makes_it_wrong(name):
     pack = replay.saved()[-1]
     text, facts = pack.read_text(encoding="utf-8"), json.loads(pack.with_suffix(".facts.json").read_text(encoding="utf-8"))
     broken = replay.FAULTS[name](text, facts)
-    assert broken and broken != text and len(broken) >= len(text) - 2
+    assert broken and broken != text
 
 
 def test_the_fault_on_odds_gives_an_initiative_a_figure_that_is_anothers():
@@ -39,27 +39,65 @@ def test_the_fault_on_odds_gives_an_initiative_a_figure_that_is_anothers():
 
 
 def test_a_check_that_changes_its_mind_fails_until_the_new_verdicts_are_committed(monkeypatch, capsys):
-    monkeypatch.setattr(replay, "check", lambda text, facts, full_pack=True: {"passed": True})     # a check that lets everything through
+    monkeypatch.setattr(replay, "check", lambda *a, **k: {"passed": True})     # a check that lets everything through
     assert replay.main(["--check"]) == 1
     said = capsys.readouterr().err
     assert "An invented percentage: was refused, is passed" in said and "packs/replay.json is not what the check says today" in said
-    monkeypatch.setattr(replay, "check", lambda text, facts, full_pack=True: {"passed": False})    # and one that refuses everything
+    monkeypatch.setattr(replay, "check", lambda *a, **k: {"passed": False})    # and one that refuses everything
     assert replay.main(["--check"]) == 1 and "Two real percentages swapped: was passed, is refused" in capsys.readouterr().err
 
 
 def test_a_table_typed_by_hand_fails(tmp_path, monkeypatch):
+    built = replay.table(replay.verdicts())
+    ok, made, through = replay.counts(replay.verdicts())
+    typed = built.replace(f"missed {through}.", f"missed {through - 1}.")
+    assert typed != built
     copy = tmp_path / "README.md"
-    copy.write_text(replay.README.read_text(encoding="utf-8").replace("the check let 42 through", "the check let 2 through")
-                    if "the check let 42 through" in replay.README.read_text(encoding="utf-8")
-                    else replay.README.read_text(encoding="utf-8").replace("| 6 | 0 | 6 |", "| 6 | 6 | 0 |", 1), encoding="utf-8")
+    copy.write_text(replay.README.read_text(encoding="utf-8").replace(built, typed), encoding="utf-8")
     monkeypatch.setattr(replay, "README", copy)
     assert replay.main(["--check"]) == 1
+
+
+def test_a_pack_that_stops_passing_as_saved_is_named(monkeypatch, capsys):
+    real = replay.check
+    newest = replay.saved()[-1].read_text(encoding="utf-8")
+    monkeypatch.setattr(replay, "check", lambda text, facts, *a, **k: {"passed": False} if text == newest else real(text, facts, *a, **k))
+    assert replay.main(["--check"]) == 1 and "as saved: was passed, is refused" in capsys.readouterr().err
+
+
+def test_a_fault_that_cannot_be_made_is_said_so_and_never_crashes_the_replay(monkeypatch):
+    def broken(text, facts):
+        raise KeyError("remaining_items")
+    monkeypatch.setitem(replay.FAULTS, "A real number said of something the facts do not hold", broken)
+    rows = replay.verdicts()["packs"].values()
+    assert all(row["faults"]["A real number said of something the facts do not hold"] == "could not be made" for row in rows)
+    assert replay.table({"written_by": "", "packs": {}}).count("No saved pack has been replayed yet.") == 1
+
+
+def test_an_invented_id_or_figure_is_never_one_the_facts_hold():
+    facts = {"forecast": [], "x": "D99 R99 97.31 2031-07"}
+    assert "D98" in replay.unknown_id("", facts) and "96.47%" in replay.invented("", facts) and "2032-07" in replay.month_only("", facts)
+
+
+def test_ci_fails_a_pack_with_no_facts_of_its_own_and_a_draft_in_progress_does_not(tmp_path, monkeypatch, capsys):
+    import shutil
+
+    import check_packs
+    (tmp_path / "packs").mkdir()
+    (tmp_path / "data").mkdir()
+    newest = replay.saved()[-1]
+    shutil.copy(newest, tmp_path / "packs" / "draft.md")
+    shutil.copy(newest.with_suffix(".facts.json"), tmp_path / "data" / "facts.json")
+    monkeypatch.chdir(tmp_path)
+    assert check_packs.main(["packs/draft.md"]) == 0                                  # while drafting, the newest facts stand in
+    assert check_packs.main(["--require-snapshots", "packs/draft.md"]) == 1 and "has no draft.facts.json" in capsys.readouterr().out
+    assert "python check_packs.py --require-snapshots" in (replay.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
 
 
 def test_the_readme_says_what_the_check_does_not_tell_and_ci_runs_the_replay():
     readme = replay.README.read_text(encoding="utf-8")
     section = readme[readme.index("What the grounding check catches, and what it does not"):readme.index("Five minutes, and where to look")]
-    assert "It cannot tell whether a real figure is said of the wrong thing" in section and "is a floor" in section
+    assert "It cannot tell when a real number is attached to the wrong thing" in section and "may be missed more often than this" in section
     assert "python replay.py --check" in (replay.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
 
 
@@ -71,6 +109,8 @@ def test_a_pack_the_weekly_job_adds_does_not_fail_the_check_and_is_named(tmp_pat
     shutil.copy(newest, packs / "2031-01-06.md")
     shutil.copy(newest.with_suffix(".facts.json"), packs / "2031-01-06.facts.json")
     monkeypatch.setattr(replay, "PACKS", packs)
-    assert replay.main(["--check"]) == 0 and "Not replayed yet: 2031-01-06.md." in capsys.readouterr().out
+    assert replay.main(["--check"]) == 0
+    said = capsys.readouterr().out
+    assert "Not in the kept file yet: 2031-01-06.md. As saved it passed." in said and "the check missed" in said
     (packs / newest.name).unlink()
     assert replay.main(["--check"]) == 1 and "is no longer a saved pack" in capsys.readouterr().err
