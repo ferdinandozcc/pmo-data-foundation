@@ -148,7 +148,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <h1>Portfolio dashboard</h1>
 <div class="meta">As of {_e(f['as_of'])} · sprint {_e(f['sprint'])} · built automatically from the portfolio data model</div>
 <div class="banner">Synthetic data for a fictional core-insurance-platform vendor. Every number below is computed from the data model; nothing is typed by hand.</div>
-<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="decisions">Decisions</a><a data-t="engineering">Engineering (DORA)</a><a data-t="ai">AI in the PMO</a><a data-t="proof">The check, tested</a><a data-t="plan">First 120 days and 12 months</a></nav>
+<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="decisions">Decisions</a><a data-t="engineering">Engineering (DORA)</a><a data-t="ai">AI in the PMO</a><a data-t="proof">Grounding check, tested</a><a data-t="plan">First 120 days and 12 months</a></nav>
 <section id="portfolio">
 <div class="tiles">{tiles}</div>
 <h2>Delivery forecast (Monte Carlo, 5,000 runs on each team's own throughput)</h2>
@@ -205,7 +205,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 function go(id){{s.forEach(function(x){{x.classList.toggle('on',x.id===id)}});t.forEach(function(a){{a.classList.toggle('on',a.dataset.t===id)}});}}
 t.forEach(function(a){{a.onclick=function(){{location.hash=a.dataset.t;go(a.dataset.t)}}}});
 window.addEventListener('hashchange',function(){{go(location.hash.slice(1)||'portfolio')}});
-go(['portfolio','operating','planning','risk','decisions','engineering','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
+go(['portfolio','operating','planning','risk','decisions','engineering','ai','proof','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
 </script>
 {_ui("body")}
 </body></html>"""

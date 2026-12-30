@@ -1,5 +1,20 @@
 {
  "written_by": "code in replay.py, by the author of the check",
+ "kinds": {
+  "An invented percentage": "absent",
+  "A month with no day, in no fact": "absent",
+  "A percentage rounded to a whole number": "absent",
+  "A decision and a risk that are in no fact": "absent",
+  "An invented count of 180, a number the check always allows": "absent",
+  "Two real percentages swapped": "misplaced",
+  "An initiative given another initiative's odds": "misplaced",
+  "An initiative given another initiative's target date": "misplaced",
+  "A real number said of something the facts do not hold": "misplaced",
+  "A percentage turned into days": "misplaced",
+  "The sprint number moved by one": "misplaced",
+  "An off-track initiative called on track": "words",
+  "The line of an off-track initiative left out": "words"
+ },
  "packs": {
   "2026-11-27-example.md": {
    "as_saved": "passed",

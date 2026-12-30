@@ -70,7 +70,7 @@ nav.tabs a.on{background:var(--fz-pine)!important;color:#fff!important;border-co
 <h1>Portfolio dashboard</h1>
 <div class="meta">As of 2026-11-27 · sprint 13 · built automatically from the portfolio data model</div>
 <div class="banner">Synthetic data for a fictional core-insurance-platform vendor. Every number below is computed from the data model; nothing is typed by hand.</div>
-<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="decisions">Decisions</a><a data-t="engineering">Engineering (DORA)</a><a data-t="ai">AI in the PMO</a><a data-t="proof">The check, tested</a><a data-t="plan">First 120 days and 12 months</a></nav>
+<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="decisions">Decisions</a><a data-t="engineering">Engineering (DORA)</a><a data-t="ai">AI in the PMO</a><a data-t="proof">Grounding check, tested</a><a data-t="plan">First 120 days and 12 months</a></nav>
 <section id="portfolio">
 <div class="tiles"><div class="tile"><div class="lab">Planned vs delivered</div><div class="val">67.9%</div><div class="note">committed points finished in sprint, last 6 sprints</div></div><div class="tile"><div class="lab">Cycle time p85</div><div class="val">11 days</div><div class="note">p50 6.0 days</div></div><div class="tile"><div class="lab">Ageing WIP</div><div class="val">35 / 80</div><div class="note">items in progress for more than 14 days</div></div><div class="tile"><div class="lab">Escaped defects</div><div class="val">6.9%</div><div class="note">28 of 404 done items reached production with a defect</div></div></div>
 <h2>Delivery forecast (Monte Carlo, 5,000 runs on each team's own throughput)</h2>
@@ -183,35 +183,46 @@ Decisions needed: re-scope or re-date Document intake automation for underwritin
 
 </section>
 <section id="proof">
-<h2>What the grounding check catches, and where it stops</h2>
-<p class="lead">A model drafts the weekly steering pack. Code compares every number and date in it with the facts, and a person approves it by
-merging a pull request. Below is that check put to the test on the packs it has already passed. Live on this page means a scheduled job that
-reads a Jira project and GitHub every week. The company and its data are invented.</p>
+<h2>What the grounding check refuses, and what it leaves to a person</h2>
+<p class="lead">A model drafts the weekly steering pack. The grounding check is a tripwire on figures. It refuses a pack when a number or a
+date in it is not in the facts. It does not read what a figure is about, whether a line is missing, or whether a word is right. Those are
+left to the person who approves the pack by merging its pull request. The table shows where that line falls on the 7 saved packs,
+the newest 2026-12-28. Code made 91 faulty copies of them, one fault in each. In its own job it refused 21 of 35. 2 of its 5 kinds of fault got through there.</p>
 <div class="tiles">
-<div class='tile'><div class='lab'>Saved packs that pass as written</div><div class='val'>7 of 7</div><div class='note'>each against the facts it was written from</div></div>
-<div class='tile'><div class='lab'>Wrong copies made</div><div class='val'>91</div><div class='note'>one small fault in each, made by code</div></div>
-<div class='tile'><div class='lab'>Caught by the check</div><div class='val'>22</div><div class='note'>the pack was refused</div></div>
-<div class='tile'><div class='lab'>Not caught</div><div class='val'>69</div><div class='note'>the pack passed with the fault in it</div></div>
+<div class='tile'><div class='lab'>Saved packs accepted as written</div><div class='val'>7 of 7</div><div class='note'>each checked against the facts it was written from</div></div>
+<div class='tile'><div class='lab'>Faulty copies</div><div class='val'>91</div><div class='note'>one fault in each, made by code</div></div>
+<div class='tile'><div class='lab'>Refused by the check</div><div class='val'>22</div><div class='note'>the pack could not go to a person as it was</div></div>
+<div class='tile'><div class='lab'>Passed the check</div><div class='val'>69</div><div class='note'>left to the person who merges</div></div>
 </div>
 <h2>Fault by fault</h2>
-<table><tr><th>Fault made in a saved pack</th><th>Packs where it could be made</th><th>Caught</th><th>Not caught</th></tr><tr><td>Two real percentages swapped</td><td>7</td><td>0</td><td>7</td></tr><tr><td>An initiative given another initiative&#x27;s odds</td><td>7</td><td>0</td><td>7</td></tr><tr><td>An initiative given another initiative&#x27;s target date</td><td>7</td><td>0</td><td>7</td></tr><tr><td>An off-track initiative called on track</td><td>7</td><td>0</td><td>7</td></tr><tr><td>A percentage turned into days</td><td>7</td><td>0</td><td>7</td></tr><tr><td>The sprint number moved by one</td><td>7</td><td>0</td><td>7</td></tr><tr><td>An invented count of 180, a number the check always allows</td><td>7</td><td>0</td><td>7</td></tr><tr><td>A real number said of something the facts do not hold</td><td>7</td><td>0</td><td>7</td></tr><tr><td>A decision and a risk that are in no fact</td><td>7</td><td>0</td><td>7</td></tr><tr><td>The line of an off-track initiative left out</td><td>7</td><td>1</td><td>6</td></tr><tr><td>A percentage rounded to a whole number</td><td>7</td><td>7</td><td>0</td></tr><tr><td>A month with no day, in no fact</td><td>7</td><td>7</td><td>0</td></tr><tr><td>An invented percentage</td><td>7</td><td>7</td><td>0</td></tr></table>
-<div class="sub" style="margin-top:6px">The check knows a figure is in the facts. It does not know what the figure is said of. A person reads every
-pack before merging it, and that reading is what catches a swap today. The faults were written by the person who wrote the check, so real
-mistakes may be missed more often than this. Every verdict is kept in <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/packs/replay.json'>packs/replay.json</a>, and a change to the check
-that moves one has to show it.</div>
+<table><caption class="sub" style="text-align:left;margin-bottom:6px">Faults made by code in the saved packs, by kind, and whether the check refused the pack.</caption>
+<thead><tr><th scope="col">Fault made in a saved pack</th><th scope="col">Packs where it could be made</th><th scope="col">Refused</th><th scope="col">Passed</th></tr></thead>
+<tbody><tr class='kind'><th scope='row' style='text-transform:none;letter-spacing:0;font-size:13px;color:#1a2233'>A figure that is in no fact<div class='sub' style='font-weight:400'>This is the check&#x27;s own job.</div></th><th>35</th><th>21</th><th>14</th></tr><tr><td>An invented percentage</td><td>7</td><td>7</td><td>0</td></tr><tr><td>A month with no day, in no fact</td><td>7</td><td>7</td><td>0</td></tr><tr><td>A percentage rounded to a whole number</td><td>7</td><td>7</td><td>0</td></tr><tr><td>A decision and a risk that are in no fact</td><td>7</td><td>0</td><td>7</td></tr><tr><td>An invented count of 180, a number the check always allows</td><td>7</td><td>0</td><td>7</td></tr><tr class='kind'><th scope='row' style='text-transform:none;letter-spacing:0;font-size:13px;color:#1a2233'>A real figure said of the wrong thing<div class='sub' style='font-weight:400'>The check does not read what a figure is about.</div></th><th>42</th><th>0</th><th>42</th></tr><tr><td>Two real percentages swapped</td><td>7</td><td>0</td><td>7</td></tr><tr><td>An initiative given another initiative&#x27;s odds</td><td>7</td><td>0</td><td>7</td></tr><tr><td>An initiative given another initiative&#x27;s target date</td><td>7</td><td>0</td><td>7</td></tr><tr><td>A real number said of something the facts do not hold</td><td>7</td><td>0</td><td>7</td></tr><tr><td>A percentage turned into days</td><td>7</td><td>0</td><td>7</td></tr><tr><td>The sprint number moved by one</td><td>7</td><td>0</td><td>7</td></tr><tr class='kind'><th scope='row' style='text-transform:none;letter-spacing:0;font-size:13px;color:#1a2233'>A change in words, with no new figure<div class='sub' style='font-weight:400'>The check reads figures only.</div></th><th>14</th><th>1</th><th>13</th></tr><tr><td>An off-track initiative called on track</td><td>7</td><td>0</td><td>7</td></tr><tr><td>The line of an off-track initiative left out</td><td>7</td><td>1</td><td>6</td></tr></tbody></table>
+<div class="sub" style="margin-top:6px">The review at the merge is the control for what passes, and this replay does not measure how often a reviewer
+catches it. The faults were written by the author of the check. They are not a sample of real mistakes, so these counts do not estimate how the
+check does on real ones. The verdicts are kept in <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/packs/replay.json'>packs/replay.json</a> and written by <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/replay.py'>replay.py</a>.
+A change to the check that moves a verdict fails the build until the new file is committed, so the before and after can be read.</div>
 <div class="grid2" style="margin-top:14px">
 <div class="card"><h3 style="margin-top:0">What a person approves, and what code holds</h3>
-<ul><li>Nothing is published until the pack's pull request is merged. The merge is the approval, with the facts, the draft and the check beside it.</li>
-<li>The page is written from committed files by one command, and a test fails if the committed page is not what that command gives.</li>
-<li>No figure is about one person. A client file with a field about an individual is refused.</li>
-<li>The repository is built with an AI coding tool under a hook that refuses it the data of the live run, the build and any approval, in the forms the hook can read.</li></ul></div>
+<ul><li>Merging a pack's pull request is the approval that publishes it, with the facts, the draft and the check's verdict in that pull request. <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/docs/adr/0005-human-approval-is-a-merge.md'>The decision record</a>.</li>
+<li>This page is written from committed files by one command, and <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/tests/test_render.py'>a test</a> fails when the committed page is not what that command gives.</li>
+<li>The page reports teams and initiatives. <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/operate/client.py'>The loader</a> refuses a client file that holds a field about one person or a secret.</li>
+<li>The repository is built with an AI coding tool under <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/tools/guard.py'>a hook</a> that refuses it the data of the live run, the build and any approval. The hook stops what it can recognise. It is a seatbelt, and review of every pull request is the control.</li></ul></div>
 <div class="card"><h3 style="margin-top:0">Run it for your own team</h3>
-<ul><li>One <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/clients/example.toml'>client file</a> names the Jira projects to read, the role that approves, when the working day starts,
-and the criteria to continue or stop, agreed before the first run.</li>
-<li>Every scheduled run leaves one line in a <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/operate/ledger.py'>ledger</a>: when it started, how late, what it cost.</li>
-<li>A <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/operate/heartbeat.py'>heartbeat</a> checks that the day's job finished before the working day began, and it can be drilled on any day.</li>
-<li>The <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/docs/production/ONBOARDING.md'>onboarding list</a> and the <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/docs/production/RUNBOOK.md'>runbook</a> say what is agreed first and what to do for each status.</li>
-<li>A team brings read access to its own Jira, a named approver and its own criteria. It starts in shadow mode, where nothing is sent.</li></ul></div>
+<div class="sub" style="margin-bottom:6px">A live run here means the scheduled jobs that read a Jira project and GitHub, an early warning each working day
+and a steering pack each week. This page runs them on a demo project, and the company and its data are invented.</div>
+<ul><li>You run it in a private repository of your own. One <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/clients/example.toml'>client file</a> sets the Jira projects to read, the role
+that approves, when the working day starts, and the criteria to continue or stop.</li>
+<li>Before the first run the <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/docs/production/ONBOARDING.md'>onboarding list</a> is ticked. It holds the data agreement, the model provider's terms,
+a read-only service account, and what is read and what never is.</li>
+<li>Each run that reaches its job writes one line in a <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/operate/ledger.py'>ledger</a> with when it started, how late the scheduler was and what
+the model cost. A paused run writes none.</li>
+<li>A <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/operate/heartbeat.py'>heartbeat</a> checks that the early warning succeeded before the working day began. If it did not, it opens one issue
+and starts the job, and the alarm can be drilled on any day.</li>
+<li>One repository variable pauses every job, and the <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/docs/production/RUNBOOK.md'>runbook</a> says what to do for each status.</li>
+<li>The first four weeks are <a style='color:#1d4a4f' href='https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/docs/production/README.md'>shadow mode</a>. In week 1 warnings and packs go to the PMO only. From week 2 the approver
+merges or rejects each pack and warnings go to the initiative owners. After week 4 the client's sponsor decides to continue, change or stop
+against the criteria.</li></ul></div>
 </div></section>
 <section id="plan">
 <h2>First 120 days: 30, 60, 90, 120</h2>
@@ -227,7 +238,7 @@ and the criteria to continue or stop, agreed before the first run.</li>
 function go(id){s.forEach(function(x){x.classList.toggle('on',x.id===id)});t.forEach(function(a){a.classList.toggle('on',a.dataset.t===id)});}
 t.forEach(function(a){a.onclick=function(){location.hash=a.dataset.t;go(a.dataset.t)}});
 window.addEventListener('hashchange',function(){go(location.hash.slice(1)||'portfolio')});
-go(['portfolio','operating','planning','risk','decisions','engineering','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');})();
+go(['portfolio','operating','planning','risk','decisions','engineering','ai','proof','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');})();
 </script>
 <!--fzjs:start--><script>
 (function(){function tab(t){var b=document.querySelector('nav.tabs a[data-t="'+t+'"]');if(b)b.click();}

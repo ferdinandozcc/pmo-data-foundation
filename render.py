@@ -23,6 +23,7 @@ import os
 import sys
 from pathlib import Path
 
+from pmo import dashboard_ext as dx
 from pmo.dashboard import render
 from pmo.model import REVIEW
 from pmo.steering import check, template_narrative
@@ -108,6 +109,10 @@ def inputs(root: Path = ROOT) -> tuple[dict, dict, dict]:
     replay = _json(root, "packs/replay.json")
     if not isinstance(replay.get("packs"), dict) or not replay["packs"]:
         raise Missing("packs/replay.json holds no saved pack. Run `python replay.py`.")
+    try:
+        dx.replay_groups(replay)
+    except ValueError as err:
+        raise Missing(f"packs/replay.json cannot be shown: {err}. Run `python replay.py`.") from err
     return pack, page["target_split"], {**extras, "dora": dora, "sources": page["sources"], "replay": replay}
 
 

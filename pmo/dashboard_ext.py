@@ -367,57 +367,107 @@ def ai_ledger_html(led):
 
 
 REPO = "https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/"
+VERDICTS = ("refused", "passed", "could not be made")
+# The kinds of fault, in the order shown, with what a reader is told about each.
+GROUPS = (("absent", "A figure that is in no fact", "This is the check's own job."),
+          ("misplaced", "A real figure said of the wrong thing", "The check does not read what a figure is about."),
+          ("words", "A change in words, with no new figure", "The check reads figures only."))
 
 
 def replay_counts(replay):
-    """Per fault, in how many saved packs it could be made, was refused, and was let through. Read from packs/replay.json."""
-    packs = list(replay["packs"].values())
+    """Per fault, in how many saved packs it could be made, was refused, and passed. Read from packs/replay.json.
+    A verdict or a fault the file should not hold is an error, never a number."""
+    packs, names = replay["packs"], list(replay.get("kinds") or {})
+    for pack, row in packs.items():
+        if row.get("as_saved") not in VERDICTS[:2]:
+            raise ValueError(f"{pack}: as saved is {row.get('as_saved')!r}")
+        if set(row["faults"]) != set(names):
+            raise ValueError(f"{pack}: its faults are not the ones the file names a kind for")
+        wrong = sorted({str(v) for v in row["faults"].values() if v not in VERDICTS})
+        if wrong:
+            raise ValueError(f"{pack}: a verdict reads {', '.join(wrong)}")
     rows = []
-    for name in packs[0]["faults"] if packs else []:
-        got = [p["faults"].get(name) for p in packs]
-        rows.append((name, sum(g in ("refused", "passed") for g in got), got.count("refused"), got.count("passed")))
+    for name in names:
+        got = [row["faults"][name] for row in packs.values()]
+        rows.append((name, got.count("refused") + got.count("passed"), got.count("refused"), got.count("passed")))
     return rows
 
 
+def replay_groups(replay):
+    """The same counts under the kind of each fault: (key, title, note, rows)."""
+    rows, kinds = replay_counts(replay), replay.get("kinds") or {}
+    unknown = sorted(set(kinds.values()) - {key for key, _, _ in GROUPS})
+    if unknown:
+        raise ValueError(f"a fault is of a kind the page does not know: {', '.join(unknown)}")
+    return [(key, title, note, [r for r in rows if kinds[r[0]] == key]) for key, title, note in GROUPS]
+
+
+def _link(path, text):
+    return f"<a style='color:#1d4a4f' href='{REPO}{path}'>{_e(text)}</a>"
+
+
 def proof_tab(ext):
-    """What the grounding check catches and where it stops, measured on the saved packs, and what running this for a team takes."""
-    replay = ext.get("replay") or {"packs": {}}
-    rows = replay_counts(replay)
-    made, caught, missed = (sum(r[i] for r in rows) for i in (1, 2, 3))
+    """What the grounding check refuses and what it leaves to a person, measured on the saved packs, and what running this for a team takes."""
+    replay = ext.get("replay")
+    if not replay or not replay.get("packs"):
+        raise ValueError("the tab on the check needs the kept verdicts of packs/replay.json")
+    groups = replay_groups(replay)
+    rows = [r for _, _, _, rs in groups for r in rs]
+    made, refused, passed = (sum(r[i] for r in rows) for i in (1, 2, 3))
     saved = len(replay["packs"])
     ok = sum(p["as_saved"] == "passed" for p in replay["packs"].values())
-    body = "".join(f"<tr><td>{_e(name)}</td><td>{n}</td><td>{c}</td><td>{m}</td></tr>" for name, n, c, m in sorted(rows, key=lambda r: -r[3]))
-    link = lambda path, text: f"<a style='color:#1d4a4f' href='{REPO}{path}'>{_e(text)}</a>"  # noqa: E731
+    body = ""
+    for _, title, note, rs in groups:
+        n, c, m = (sum(r[i] for r in rs) for i in (1, 2, 3))
+        body += (f"<tr class='kind'><th scope='row' style='text-transform:none;letter-spacing:0;font-size:13px;color:#1a2233'>{_e(title)}"
+                 f"<div class='sub' style='font-weight:400'>{_e(note)}</div></th><th>{n}</th><th>{c}</th><th>{m}</th></tr>")
+        body += "".join(f"<tr><td>{_e(name)}</td><td>{n}</td><td>{c}</td><td>{m}</td></tr>" for name, n, c, m in rs)
+    own = next(rs for key, _, _, rs in groups if key == "absent")
+    own_made, own_refused = sum(r[1] for r in own), sum(r[2] for r in own)
+    through = [name for name, _, _, m in own if m]
+    holes = (f" In its own job it refused {own_refused} of {own_made}." +
+             (f" {len(through)} of its {len(own)} kinds of fault got through there." if through else ""))
     return f"""
-<h2>What the grounding check catches, and where it stops</h2>
-<p class="lead">A model drafts the weekly steering pack. Code compares every number and date in it with the facts, and a person approves it by
-merging a pull request. Below is that check put to the test on the packs it has already passed. Live on this page means a scheduled job that
-reads a Jira project and GitHub every week. The company and its data are invented.</p>
+<h2>What the grounding check refuses, and what it leaves to a person</h2>
+<p class="lead">A model drafts the weekly steering pack. The grounding check is a tripwire on figures. It refuses a pack when a number or a
+date in it is not in the facts. It does not read what a figure is about, whether a line is missing, or whether a word is right. Those are
+left to the person who approves the pack by merging its pull request. The table shows where that line falls on the {saved} saved packs,
+the newest {_e(max(replay["packs"])[:10])}. Code made {made} faulty copies of them, one fault in each.{holes}</p>
 <div class="tiles">
-{_tile_x("Saved packs that pass as written", f"{ok} of {saved}", "each against the facts it was written from")}
-{_tile_x("Wrong copies made", str(made), "one small fault in each, made by code")}
-{_tile_x("Caught by the check", str(caught), "the pack was refused")}
-{_tile_x("Not caught", str(missed), "the pack passed with the fault in it")}
+{_tile_x("Saved packs accepted as written", f"{ok} of {saved}", "each checked against the facts it was written from")}
+{_tile_x("Faulty copies", str(made), "one fault in each, made by code")}
+{_tile_x("Refused by the check", str(refused), "the pack could not go to a person as it was")}
+{_tile_x("Passed the check", str(passed), "left to the person who merges")}
 </div>
 <h2>Fault by fault</h2>
-<table><tr><th>Fault made in a saved pack</th><th>Packs where it could be made</th><th>Caught</th><th>Not caught</th></tr>{body}</table>
-<div class="sub" style="margin-top:6px">The check knows a figure is in the facts. It does not know what the figure is said of. A person reads every
-pack before merging it, and that reading is what catches a swap today. The faults were written by the person who wrote the check, so real
-mistakes may be missed more often than this. Every verdict is kept in {link("packs/replay.json", "packs/replay.json")}, and a change to the check
-that moves one has to show it.</div>
+<table><caption class="sub" style="text-align:left;margin-bottom:6px">Faults made by code in the saved packs, by kind, and whether the check refused the pack.</caption>
+<thead><tr><th scope="col">Fault made in a saved pack</th><th scope="col">Packs where it could be made</th><th scope="col">Refused</th><th scope="col">Passed</th></tr></thead>
+<tbody>{body}</tbody></table>
+<div class="sub" style="margin-top:6px">The review at the merge is the control for what passes, and this replay does not measure how often a reviewer
+catches it. The faults were written by the author of the check. They are not a sample of real mistakes, so these counts do not estimate how the
+check does on real ones. The verdicts are kept in {_link("packs/replay.json", "packs/replay.json")} and written by {_link("replay.py", "replay.py")}.
+A change to the check that moves a verdict fails the build until the new file is committed, so the before and after can be read.</div>
 <div class="grid2" style="margin-top:14px">
 <div class="card"><h3 style="margin-top:0">What a person approves, and what code holds</h3>
-<ul><li>Nothing is published until the pack's pull request is merged. The merge is the approval, with the facts, the draft and the check beside it.</li>
-<li>The page is written from committed files by one command, and a test fails if the committed page is not what that command gives.</li>
-<li>No figure is about one person. A client file with a field about an individual is refused.</li>
-<li>The repository is built with an AI coding tool under a hook that refuses it the data of the live run, the build and any approval, in the forms the hook can read.</li></ul></div>
+<ul><li>Merging a pack's pull request is the approval that publishes it, with the facts, the draft and the check's verdict in that pull request. {_link("docs/adr/0005-human-approval-is-a-merge.md", "The decision record")}.</li>
+<li>This page is written from committed files by one command, and {_link("tests/test_render.py", "a test")} fails when the committed page is not what that command gives.</li>
+<li>The page reports teams and initiatives. {_link("operate/client.py", "The loader")} refuses a client file that holds a field about one person or a secret.</li>
+<li>The repository is built with an AI coding tool under {_link("tools/guard.py", "a hook")} that refuses it the data of the live run, the build and any approval. The hook stops what it can recognise. It is a seatbelt, and review of every pull request is the control.</li></ul></div>
 <div class="card"><h3 style="margin-top:0">Run it for your own team</h3>
-<ul><li>One {link("clients/example.toml", "client file")} names the Jira projects to read, the role that approves, when the working day starts,
-and the criteria to continue or stop, agreed before the first run.</li>
-<li>Every scheduled run leaves one line in a {link("operate/ledger.py", "ledger")}: when it started, how late, what it cost.</li>
-<li>A {link("operate/heartbeat.py", "heartbeat")} checks that the day's job finished before the working day began, and it can be drilled on any day.</li>
-<li>The {link("docs/production/ONBOARDING.md", "onboarding list")} and the {link("docs/production/RUNBOOK.md", "runbook")} say what is agreed first and what to do for each status.</li>
-<li>A team brings read access to its own Jira, a named approver and its own criteria. It starts in shadow mode, where nothing is sent.</li></ul></div>
+<div class="sub" style="margin-bottom:6px">A live run here means the scheduled jobs that read a Jira project and GitHub, an early warning each working day
+and a steering pack each week. This page runs them on a demo project, and the company and its data are invented.</div>
+<ul><li>You run it in a private repository of your own. One {_link("clients/example.toml", "client file")} sets the Jira projects to read, the role
+that approves, when the working day starts, and the criteria to continue or stop.</li>
+<li>Before the first run the {_link("docs/production/ONBOARDING.md", "onboarding list")} is ticked. It holds the data agreement, the model provider's terms,
+a read-only service account, and what is read and what never is.</li>
+<li>Each run that reaches its job writes one line in a {_link("operate/ledger.py", "ledger")} with when it started, how late the scheduler was and what
+the model cost. A paused run writes none.</li>
+<li>A {_link("operate/heartbeat.py", "heartbeat")} checks that the early warning succeeded before the working day began. If it did not, it opens one issue
+and starts the job, and the alarm can be drilled on any day.</li>
+<li>One repository variable pauses every job, and the {_link("docs/production/RUNBOOK.md", "runbook")} says what to do for each status.</li>
+<li>The first four weeks are {_link("docs/production/README.md", "shadow mode")}. In week 1 warnings and packs go to the PMO only. From week 2 the approver
+merges or rejects each pack and warnings go to the initiative owners. After week 4 the client's sponsor decides to continue, change or stop
+against the criteria.</li></ul></div>
 </div>"""
 
 
