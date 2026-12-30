@@ -76,6 +76,32 @@ On 8 December 2026 the weekly workflow ran on live data for the first time.
 
 </details>
 
+<details><summary><b>What the grounding check catches, and what it does not</b></summary>
+
+The check refuses a figure that is not in the facts. It cannot tell whether a real figure is said of the wrong thing, and this table measures that. A person still reads every pack before merging it, and that reading is what catches a swap today.
+
+<!-- boundary:start -->
+Measured on 6 saved packs, the newest 2026-12-21, by `python replay.py`. Do not edit by hand.
+
+| A fault made in a saved pack | Packs it could be made in | Refused by the check | Let through |
+|---|---|---|---|
+| Two real percentages swapped | 6 | 0 | 6 |
+| An initiative given another initiative's odds | 6 | 0 | 6 |
+| An initiative given another initiative's target date | 6 | 0 | 6 |
+| A percentage turned into days | 6 | 0 | 6 |
+| An invented figure that equals a number the check always allows | 6 | 0 | 6 |
+| A real number said of something the facts do not hold | 6 | 0 | 6 |
+| A decision and a risk that are in no fact | 6 | 0 | 6 |
+| A month with no day, in no fact | 6 | 6 | 0 |
+| An invented percentage | 6 | 6 | 0 |
+
+6 of the 6 packs pass as they were saved. Of the 54 faulty copies, the check let 42 through. Every fault was made by code in replay.py, written by the person who wrote the check, so the count of what gets through is a floor.
+<!-- boundary:end -->
+
+The verdict on every saved pack and every faulty copy is kept in [packs/replay.json](packs/replay.json). A change to the check that moves one of them fails CI until the new verdicts are committed, so the before and after can be read in the pull request.
+
+</details>
+
 <details><summary><b>Five minutes, and where to look in the code</b></summary>
 
 | File | What to look for |
