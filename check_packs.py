@@ -20,12 +20,19 @@ from pathlib import Path
 from pmo.steering import check
 
 
-def facts_for(pack: Path) -> dict:
+def facts_for(pack: Path, require_snapshot: bool = False) -> dict | None:
+    """The facts a pack was written from. While a pack is being drafted its snapshot does not exist yet, so the newest
+    facts stand in. With `--require-snapshots`, as CI runs it, a pack with no snapshot of its own is a failure: the
+    newest facts are another week's and would pass or fail it for the wrong reason."""
     snapshot = pack.with_suffix(".facts.json")
+    if not snapshot.exists() and require_snapshot:
+        return None
     return json.loads((snapshot if snapshot.exists() else Path("data/facts.json")).read_text())
 
 
 def main(paths: list[str]) -> int:
+    strict = "--require-snapshots" in paths
+    paths = [p for p in paths if p != "--require-snapshots"]
     packs = [Path(p) for p in paths] or [Path(p) for p in sorted(glob.glob("packs/*.md"))
                                          if not p.endswith(("README.md", "AGENT_PROMPT.md"))]
     memos = [] if paths else [Path(p) for p in sorted(glob.glob("docs/decisions/*.md") + glob.glob("docs/customers/*.md"))]
@@ -35,7 +42,12 @@ def main(paths: list[str]) -> int:
         print(f"{memo}: {'PASS' if result['passed'] else 'FAIL'} {json.dumps(result)}")
         failed += not result["passed"]
     for pack in packs:
-        result = check(pack.read_text(), facts_for(pack))
+        facts = facts_for(pack, strict)
+        if facts is None:
+            print(f"{pack}: FAIL it has no {pack.with_suffix('.facts.json').name}, the facts it was written from")
+            failed += 1
+            continue
+        result = check(pack.read_text(), facts)
         print(f"{pack}: {'PASS' if result['passed'] else 'FAIL'} {json.dumps(result)}")
         failed += not result["passed"]
     return 1 if failed else 0

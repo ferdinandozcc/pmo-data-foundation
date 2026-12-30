@@ -1,0 +1,113 @@
+{
+ "written_by": "code in replay.py, by the author of the check",
+ "packs": {
+  "2026-11-27-example.md": {
+   "as_saved": "passed",
+   "faults": {
+    "Two real percentages swapped": "passed",
+    "An initiative given another initiative's odds": "passed",
+    "An initiative given another initiative's target date": "passed",
+    "An off-track initiative called on track": "passed",
+    "The line of an off-track initiative left out": "refused",
+    "A percentage turned into days": "passed",
+    "A percentage rounded to a whole number": "refused",
+    "The sprint number moved by one": "passed",
+    "An invented count of 180, a number the check always allows": "passed",
+    "A real number said of something the facts do not hold": "passed",
+    "A decision and a risk that are in no fact": "passed",
+    "A month with no day, in no fact": "refused",
+    "An invented percentage": "refused"
+   }
+  },
+  "2026-12-08.md": {
+   "as_saved": "passed",
+   "faults": {
+    "Two real percentages swapped": "passed",
+    "An initiative given another initiative's odds": "passed",
+    "An initiative given another initiative's target date": "passed",
+    "An off-track initiative called on track": "passed",
+    "The line of an off-track initiative left out": "passed",
+    "A percentage turned into days": "passed",
+    "A percentage rounded to a whole number": "refused",
+    "The sprint number moved by one": "passed",
+    "An invented count of 180, a number the check always allows": "passed",
+    "A real number said of something the facts do not hold": "passed",
+    "A decision and a risk that are in no fact": "passed",
+    "A month with no day, in no fact": "refused",
+    "An invented percentage": "refused"
+   }
+  },
+  "2026-12-10.md": {
+   "as_saved": "passed",
+   "faults": {
+    "Two real percentages swapped": "passed",
+    "An initiative given another initiative's odds": "passed",
+    "An initiative given another initiative's target date": "passed",
+    "An off-track initiative called on track": "passed",
+    "The line of an off-track initiative left out": "passed",
+    "A percentage turned into days": "passed",
+    "A percentage rounded to a whole number": "refused",
+    "The sprint number moved by one": "passed",
+    "An invented count of 180, a number the check always allows": "passed",
+    "A real number said of something the facts do not hold": "passed",
+    "A decision and a risk that are in no fact": "passed",
+    "A month with no day, in no fact": "refused",
+    "An invented percentage": "refused"
+   }
+  },
+  "2026-12-14.md": {
+   "as_saved": "passed",
+   "faults": {
+    "Two real percentages swapped": "passed",
+    "An initiative given another initiative's odds": "passed",
+    "An initiative given another initiative's target date": "passed",
+    "An off-track initiative called on track": "passed",
+    "The line of an off-track initiative left out": "passed",
+    "A percentage turned into days": "passed",
+    "A percentage rounded to a whole number": "refused",
+    "The sprint number moved by one": "passed",
+    "An invented count of 180, a number the check always allows": "passed",
+    "A real number said of something the facts do not hold": "passed",
+    "A decision and a risk that are in no fact": "passed",
+    "A month with no day, in no fact": "refused",
+    "An invented percentage": "refused"
+   }
+  },
+  "2026-12-15.md": {
+   "as_saved": "passed",
+   "faults": {
+    "Two real percentages swapped": "passed",
+    "An initiative given another initiative's odds": "passed",
+    "An initiative given another initiative's target date": "passed",
+    "An off-track initiative called on track": "passed",
+    "The line of an off-track initiative left out": "passed",
+    "A percentage turned into days": "passed",
+    "A percentage rounded to a whole number": "refused",
+    "The sprint number moved by one": "passed",
+    "An invented count of 180, a number the check always allows": "passed",
+    "A real number said of something the facts do not hold": "passed",
+    "A decision and a risk that are in no fact": "passed",
+    "A month with no day, in no fact": "refused",
+    "An invented percentage": "refused"
+   }
+  },
+  "2026-12-21.md": {
+   "as_saved": "passed",
+   "faults": {
+    "Two real percentages swapped": "passed",
+    "An initiative given another initiative's odds": "passed",
+    "An initiative given another initiative's target date": "passed",
+    "An off-track initiative called on track": "passed",
+    "The line of an off-track initiative left out": "passed",
+    "A percentage turned into days": "passed",
+    "A percentage rounded to a whole number": "refused",
+    "The sprint number moved by one": "passed",
+    "An invented count of 180, a number the check always allows": "passed",
+    "A real number said of something the facts do not hold": "passed",
+    "A decision and a risk that are in no fact": "passed",
+    "A month with no day, in no fact": "refused",
+    "An invented percentage": "refused"
+   }
+  }
+ }
+}
