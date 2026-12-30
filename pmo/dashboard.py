@@ -148,7 +148,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <h1>Portfolio dashboard</h1>
 <div class="meta">As of {_e(f['as_of'])} · sprint {_e(f['sprint'])} · built automatically from the portfolio data model</div>
 <div class="banner">Synthetic data for a fictional core-insurance-platform vendor. Every number below is computed from the data model; nothing is typed by hand.</div>
-<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="decisions">Decisions</a><a data-t="engineering">Engineering (DORA)</a><a data-t="ai">AI in the PMO</a><a data-t="plan">First 120 days and 12 months</a></nav>
+<nav class="tabs"><a data-t="portfolio">Portfolio</a><a data-t="operating">Operating model</a><a data-t="planning">Planning and capacity</a><a data-t="risk">Risk and releases</a><a data-t="decisions">Decisions</a><a data-t="engineering">Engineering (DORA)</a><a data-t="ai">AI in the PMO</a><a data-t="proof">Grounding check, tested</a><a data-t="plan">First 120 days and 12 months</a></nav>
 <section id="portfolio">
 <div class="tiles">{tiles}</div>
 <h2>Delivery forecast (Monte Carlo, 5,000 runs on each team's own throughput)</h2>
@@ -190,6 +190,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 <div class="sub" style="margin-top:6px">Synthetic data. In a real rollout the adoption date comes from the AI steering forum's decision log and the items from Jira; the same test runs every sprint.</div>
 
 </section>
+<section id="proof">{dx.proof_tab(ext)}</section>
 <section id="plan">
 <h2>First 120 days: 30, 60, 90, 120</h2>
 <p class="lead">A lean PMO built in four steps. Listen first, then one source of truth, then AI with control, then the first quarterly planning cycle run on measured capacity. Each step starts from something that already works in this repo.</p>
@@ -204,7 +205,7 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 function go(id){{s.forEach(function(x){{x.classList.toggle('on',x.id===id)}});t.forEach(function(a){{a.classList.toggle('on',a.dataset.t===id)}});}}
 t.forEach(function(a){{a.onclick=function(){{location.hash=a.dataset.t;go(a.dataset.t)}}}});
 window.addEventListener('hashchange',function(){{go(location.hash.slice(1)||'portfolio')}});
-go(['portfolio','operating','planning','risk','decisions','engineering','ai','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
+go(['portfolio','operating','planning','risk','decisions','engineering','ai','proof','plan'].indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'portfolio');}})();
 </script>
 {_ui("body")}
 </body></html>"""

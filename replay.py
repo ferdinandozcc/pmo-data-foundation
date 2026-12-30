@@ -126,6 +126,23 @@ FAULTS: dict[str, Fault] = {
     "An invented percentage": invented,
 }
 WRITTEN_BY = "code in replay.py, by the author of the check"
+# What kind of fault each one is. "absent" is the check's own job: a figure that is in no fact. The other two are outside it.
+ABSENT, MISPLACED, WORDS = "absent", "misplaced", "words"
+KINDS: dict[str, str] = {
+    "An invented percentage": ABSENT,
+    "A month with no day, in no fact": ABSENT,
+    "A percentage rounded to a whole number": ABSENT,
+    "A decision and a risk that are in no fact": ABSENT,
+    "An invented count of 180, a number the check always allows": ABSENT,
+    "Two real percentages swapped": MISPLACED,
+    "An initiative given another initiative's odds": MISPLACED,
+    "An initiative given another initiative's target date": MISPLACED,
+    "A real number said of something the facts do not hold": MISPLACED,
+    "A percentage turned into days": MISPLACED,
+    "The sprint number moved by one": MISPLACED,
+    "An off-track initiative called on track": WORDS,
+    "The line of an off-track initiative left out": WORDS,
+}
 
 
 def saved() -> list[Path]:
@@ -135,7 +152,7 @@ def saved() -> list[Path]:
 def verdicts(only: set[str] | None = None) -> dict:
     """Verdicts on every saved pack, or on the named ones. The weekly job adds a pack without running this, so a
     pack that is not in the kept file yet is no fault. It is taken in the next time `python replay.py` is run."""
-    out: dict = {"written_by": WRITTEN_BY, "packs": {}}
+    out: dict = {"written_by": WRITTEN_BY, "kinds": KINDS, "packs": {}}
     for pack in saved():
         if only is not None and pack.name not in only:
             continue

@@ -194,3 +194,8 @@ def test_ci_checks_the_committed_page_and_builds_only_in_a_scratch_copy():
     assert "run: python render.py --check" in ci
     build = ci[ci.index("python build.py") - 120:ci.index("python build.py")]
     assert "cp -r . /tmp/build && cd /tmp/build" in build                      # so the check reads the committed files, not rebuilt ones
+
+
+def test_a_replay_file_with_no_pack_in_it_is_refused(copy, capsys):
+    (copy / "packs/replay.json").write_text(json.dumps({"written_by": "", "packs": {}}), encoding="utf-8")
+    assert render.main(["--check"], copy) == 1 and "packs/replay.json holds no saved pack" in capsys.readouterr().err
