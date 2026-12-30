@@ -8,6 +8,7 @@
 Exits 1 if the narrative fails the grounding check, so CI blocks an ungrounded pack.
 """
 import datetime
+import hashlib
 import json
 import os
 import sys
@@ -75,6 +76,9 @@ ext["ai_ledger"] = ai_ledger.ledger(reg, runs, pack["facts"]["ai_impact"])
 ext["dora"], ext["sources"] = dora, sources
 json.dump({k: v for k, v in ext.items() if k not in ("dora", "sources")}, open("data/operating.json", "w"),
           indent=1, default=str)
+# What the page needs and no other file holds. render.py reads it, so the page can be rendered again without this build.
+json.dump({"schema": 1, "sources": sources, "target_split": p.target_split,
+           "narrative_sha256": hashlib.sha256(pack["narrative"].encode("utf-8")).hexdigest()}, open("data/page.json", "w"), indent=1)
 open("docs/index.html", "w").write(render(pack, p.target_split, ext))
 print(pack["narrative"])
 print("check:", pack["check"])
