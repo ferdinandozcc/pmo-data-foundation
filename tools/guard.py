@@ -47,7 +47,7 @@ def check(call: dict) -> str | None:
         if DECISIONS.search(cmd):
             return ("Refused: a person approves, merges, records a run and decides what runs (CLAUDE.md, "
                     "docs/adr/0005). Say in the PR what should happen and who decides.")
-                  if BUILD.search(cmd) and not re.search(r"\bcd\s+/tmp\b", cmd):
+        if BUILD.search(cmd) and not re.search(r"\bcd\s+/tmp\b", cmd):
             return ("Refused: build.py replaces data/ with the recorded dataset, and committed data comes from the weekly live "
                     "run (CLAUDE.md). Use `python render.py` for the page, or run the build in a copy under /tmp.")
         if WRITES.search(cmd):
