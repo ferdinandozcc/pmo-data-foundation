@@ -109,22 +109,55 @@ def llm_narrative(f):
     return "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "text") == "text").strip()
 
 
-def _numbers_in(obj):
-    s = json.dumps(obj)
-    return set(re.findall(r"\d+(?:\.\d+)?", s))
+NUM = re.compile(r"\d+(?:\.\d+)?")
+DATE = re.compile(r"(\d{4})-\d{2}-\d{2}(?:T[\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?")
+ID_ANY = re.compile(r"\b[A-Za-z]{1,3}\d+(?:\.\d+)*\b")
+
+
+def _numbers_in(obj, out=None):
+    """The numbers the facts state: every numeric value, the numbers in the words of a value, the number in the name of
+    a key (p85 states 85) and the year of a date. The day and month of a date and the digits of an identifier are not
+    numbers the facts state, so they do not make a count true."""
+    out = set() if out is None else out
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            out.update(NUM.findall(str(key)))
+            _numbers_in(value, out)
+    elif isinstance(obj, list | tuple):
+        for value in obj:
+            _numbers_in(value, out)
+    elif isinstance(obj, bool) or obj is None:
+        pass
+    elif isinstance(obj, int | float):
+        out.update(NUM.findall(json.dumps(obj)))
+    elif isinstance(obj, str):
+        out.update(m.group(1) for m in DATE.finditer(obj))
+        out.update(NUM.findall(ID_ANY.sub(" ", DATE.sub(" ", obj))))
+    return out
+
+
+ID = re.compile(r"\b[A-Z]{1,3}\d+(?:\.\d+)*\b")          # ids like R1, D1.5, I3
+
+
+def _ids_in(obj):
+    """Every identifier the facts hold, in capitals, so a key such as p85 answers for P85."""
+    return {m.upper() for m in ID_ANY.findall(json.dumps(obj))}
 
 
 def check(narrative, f, full_pack=True):
-    """Grounding eval: no number that isn't in the facts. For a full steering pack (the default), every off-track or
-    at-risk initiative, the top RAID item and every open decision in the log must also be covered; a short answer is only checked for its numbers."""
+    """Grounding eval: no number, date or identifier that isn't in the facts, and no number is allowed by name. For a
+    full steering pack (the default), every off-track or at-risk initiative, the top RAID item and every open decision
+    in the log must also be covered; a short answer is only checked for its numbers, dates and identifiers."""
     fact_text = json.dumps(f)
     dates = re.findall(r"\d{4}-\d{2}-\d{2}", narrative)
     bad_dates = [d for d in dates if d not in fact_text]
     rest = re.sub(r"\d{4}-\d{2}-\d{2}", " ", narrative)
-    rest = re.sub(r"\b[A-Z]{1,3}\d+\b", " ", rest)          # ids like R1, I3
-    allowed = _numbers_in(f) | {"85", "6", "180"}
+    unknown_ids = sorted(set(ID.findall(rest)) - _ids_in(f))
+    rest = ID.sub(" ", rest)
     found = set(re.findall(r"\d+(?:\.\d+)?", rest))
-    ungrounded = sorted(set(bad_dates) | {n for n in found if n not in allowed})
+    # Identifiers are listed with the numbers and dates. The saved packs keep this result beside them, so its keys stay as they were.
+    stated = _numbers_in(f)
+    ungrounded = sorted(set(bad_dates) | {n for n in found if n not in stated} | set(unknown_ids))
     if not full_pack:
         return {"passed": not ungrounded, "ungrounded_numbers": ungrounded}
     must = [x["name"] for x in f["forecast"] if x["status"] in ("off track", "at risk")]

@@ -5,7 +5,8 @@
   "A month with no day, in no fact": "absent",
   "A percentage rounded to a whole number": "absent",
   "A decision and a risk that are in no fact": "absent",
-  "An invented count of 180, a number the check always allows": "absent",
+  "An invented count, in no fact": "absent",
+  "A count that is only the day of a date in the facts": "absent",
   "Two real percentages swapped": "misplaced",
   "An initiative given another initiative's odds": "misplaced",
   "An initiative given another initiative's target date": "misplaced",
@@ -27,9 +28,10 @@
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
-    "An invented count of 180, a number the check always allows": "passed",
+    "An invented count, in no fact": "refused",
+    "A count that is only the day of a date in the facts": "refused",
     "A real number said of something the facts do not hold": "passed",
-    "A decision and a risk that are in no fact": "passed",
+    "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
    }
@@ -45,9 +47,10 @@
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
-    "An invented count of 180, a number the check always allows": "passed",
+    "An invented count, in no fact": "refused",
+    "A count that is only the day of a date in the facts": "refused",
     "A real number said of something the facts do not hold": "passed",
-    "A decision and a risk that are in no fact": "passed",
+    "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
    }
@@ -63,9 +66,10 @@
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
-    "An invented count of 180, a number the check always allows": "passed",
+    "An invented count, in no fact": "refused",
+    "A count that is only the day of a date in the facts": "refused",
     "A real number said of something the facts do not hold": "passed",
-    "A decision and a risk that are in no fact": "passed",
+    "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
    }
@@ -81,9 +85,10 @@
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
-    "An invented count of 180, a number the check always allows": "passed",
+    "An invented count, in no fact": "refused",
+    "A count that is only the day of a date in the facts": "refused",
     "A real number said of something the facts do not hold": "passed",
-    "A decision and a risk that are in no fact": "passed",
+    "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
    }
@@ -99,9 +104,10 @@
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
-    "An invented count of 180, a number the check always allows": "passed",
+    "An invented count, in no fact": "refused",
+    "A count that is only the day of a date in the facts": "refused",
     "A real number said of something the facts do not hold": "passed",
-    "A decision and a risk that are in no fact": "passed",
+    "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
    }
@@ -117,9 +123,10 @@
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
-    "An invented count of 180, a number the check always allows": "passed",
+    "An invented count, in no fact": "refused",
+    "A count that is only the day of a date in the facts": "refused",
     "A real number said of something the facts do not hold": "passed",
-    "A decision and a risk that are in no fact": "passed",
+    "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
    }
@@ -135,9 +142,10 @@
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
-    "An invented count of 180, a number the check always allows": "passed",
+    "An invented count, in no fact": "refused",
+    "A count that is only the day of a date in the facts": "refused",
     "A real number said of something the facts do not hold": "passed",
-    "A decision and a risk that are in no fact": "passed",
+    "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
    }

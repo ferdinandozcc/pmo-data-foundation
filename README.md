@@ -93,13 +93,14 @@ Measured on 7 saved packs, the newest 2026-12-28, by `python replay.py`. Do not 
 | A percentage turned into days | 7 | 0 | 7 |
 | A percentage rounded to a whole number | 7 | 7 | 0 |
 | The sprint number moved by one | 7 | 0 | 7 |
-| An invented count of 180, a number the check always allows | 7 | 0 | 7 |
+| An invented count, in no fact | 7 | 7 | 0 |
+| A count that is only the day of a date in the facts | 7 | 7 | 0 |
 | A real number said of something the facts do not hold | 7 | 0 | 7 |
-| A decision and a risk that are in no fact | 7 | 0 | 7 |
+| A decision and a risk that are in no fact | 7 | 7 | 0 |
 | A month with no day, in no fact | 7 | 7 | 0 |
 | An invented percentage | 7 | 7 | 0 |
 
-7 of the 7 saved packs pass as they were written. From them 91 wrong copies were made, one fault each. The check caught 22 and missed 69. The faults were written by the person who wrote the check, so real mistakes may be missed more often than this.
+7 of the 7 saved packs pass as they were written. From them 98 wrong copies were made, one fault each. The check caught 43 and missed 55. The faults were written by the person who wrote the check, so real mistakes may be missed more often than this.
 <!-- boundary:end -->
 
 The verdict on every saved pack and every faulty copy is kept in [packs/replay.json](packs/replay.json). A change to the check that moves one of them fails CI until the new verdicts are committed, so the before and after can be read in the pull request.
