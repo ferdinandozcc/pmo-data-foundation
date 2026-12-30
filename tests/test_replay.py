@@ -140,6 +140,6 @@ def test_what_the_check_is_for_is_refused_in_every_saved_pack():
     """A figure or an identifier that is in no fact is the check's own job. The other kinds are left to a person and are not asserted here."""
     kept = _kept()
     own = [name for name, kind in replay.KINDS.items() if kind == replay.ABSENT]
-    assert len(own) == 9
+    assert len(own) == 12
     for pack, row in kept["packs"].items():
-        assert [row["faults"][name] for name in own] == ["refused"] * 9, pack
+        assert [row["faults"][name] for name in own] == ["refused"] * 12, pack

@@ -71,9 +71,9 @@ def invented_count(text: str, f: dict) -> str | None:
 
 def part_of_a_date(text: str, f: dict) -> str | None:
     """A count that is only the day of some date in the facts, and is no number the facts state."""
-    held = json.dumps(f)
-    day = next((d for d in sorted({m[-2:] for m in re.findall(r"\d{4}-\d{2}-\d{2}", held)}, reverse=True)
-                if not re.search(rf"(?<![\d.-]){int(d)}(?![\d.-])", held)), None)
+    stated = {float(n) for n in _numbers(f)}
+    day = next((d for d in sorted({m[-2:] for m in re.findall(r"\d{4}-\d{2}-\d{2}", json.dumps(f))}, reverse=True)
+                if float(d) not in stated), None)
     return text + f"\nThe backlog holds {int(day)} open defects.\n" if day else None
 
 
@@ -82,6 +82,30 @@ def month_of_no_date(text: str, f: dict) -> str | None:
     held = {(int(y), int(m)) for y, m, _ in re.findall(r"(\d{4})-(\d{2})-(\d{2})", json.dumps(f))}
     free = next(((y, m) for y in sorted({y for y, _ in held}, reverse=True) for m in range(12, 0, -1) if (y, m) not in held), None)
     return text + f"\nThe go-live moves to {MONTHS[free[1] - 1]} {free[0]}.\n" if free else None
+
+
+def month_in_digits(text: str, f: dict) -> str | None:
+    """A month written as 2027-07 with a year the facts hold, where no date of the facts falls in that month."""
+    held = {(int(y), int(m)) for y, m, _ in re.findall(r"(\d{4})-(\d{2})-(\d{2})", json.dumps(f))}
+    free = next(((y, m) for y in sorted({y for y, _ in held}, reverse=True) for m in range(12, 0, -1) if (y, m) not in held), None)
+    return text + f"\nThe go-live moves to {free[0]}-{free[1]:02d}.\n" if free else None
+
+
+def count_after_a_month(text: str, f: dict) -> str | None:
+    """A count written after the month of a date whose day it is, so that it reads as that date: in April 18 teams."""
+    held = json.dumps(f)
+    stated = {float(n) for n in _numbers(f)}
+    for _, m, d in sorted(set(re.findall(r"(\d{4})-(\d{2})-(\d{2})", held)), reverse=True):
+        if int(d) > 12 and float(d) not in stated:
+            return text + f"\nIn {MONTHS[int(m) - 1]} {int(d)} teams are over capacity.\n"
+    return None
+
+
+def without_its_minus(text: str, f: dict) -> str | None:
+    """A number the facts hold only below zero, written without its minus sign."""
+    below = sorted(re.findall(r"(?<![\w.])-(\d+\.\d+)", re.sub(r"\d{4}-\d{2}-\d{2}", " ", json.dumps(f))), key=float, reverse=True)
+    n = next((n for n in below if not re.search(rf"(?<![\d.-]){re.escape(n)}(?![\d.])", json.dumps(f))), None)
+    return text + f"\nCycle time rose by {n}%.\n" if n else None
 
 
 def glued_figure(text: str, f: dict) -> str | None:
@@ -152,6 +176,9 @@ FAULTS: dict[str, Fault] = {
     "A count that is only the day of a date in the facts": part_of_a_date,
     "A month and a year in words, where the facts hold no date": month_of_no_date,
     "A figure written as 1e3": glued_figure,
+    "A month in digits, where the facts hold no date": month_in_digits,
+    "A count written after a month so that it reads as a date": count_after_a_month,
+    "A number the facts hold below zero, written without its minus": without_its_minus,
     "An identifier in small letters that is in no fact": small_letters,
     "A real number said of something the facts do not hold": real_number_of_nothing,
     "A decision and a risk that are in no fact": unknown_id,
@@ -170,6 +197,9 @@ KINDS: dict[str, str] = {
     "A count that is only the day of a date in the facts": ABSENT,
     "A month and a year in words, where the facts hold no date": ABSENT,
     "A figure written as 1e3": ABSENT,
+    "A month in digits, where the facts hold no date": ABSENT,
+    "A count written after a month so that it reads as a date": ABSENT,
+    "A number the facts hold below zero, written without its minus": ABSENT,
     "An identifier in small letters that is in no fact": ABSENT,
     "Two real percentages swapped": MISPLACED,
     "An initiative given another initiative's odds": MISPLACED,
