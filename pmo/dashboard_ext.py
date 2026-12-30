@@ -364,3 +364,62 @@ def ai_ledger_html(led):
             f"<div class='sub' style='margin-top:6px'>{_e(led['note'])} The PMO's run costs come from {_e(led['runs_source'])}, "
             f"refreshed {_e(led['runs_refreshed'])}, at {led['usd_to_eur']} euros per dollar. The decision is computed from "
             f"the evidence and the controls, never typed.</div>")
+
+
+REPO = "https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/"
+
+
+def replay_counts(replay):
+    """Per fault, in how many saved packs it could be made, was refused, and was let through. Read from packs/replay.json."""
+    packs = list(replay["packs"].values())
+    rows = []
+    for name in packs[0]["faults"] if packs else []:
+        got = [p["faults"].get(name) for p in packs]
+        rows.append((name, sum(g in ("refused", "passed") for g in got), got.count("refused"), got.count("passed")))
+    return rows
+
+
+def proof_tab(ext):
+    """What the grounding check catches and where it stops, measured on the saved packs, and what running this for a team takes."""
+    replay = ext.get("replay") or {"packs": {}}
+    rows = replay_counts(replay)
+    made, caught, missed = (sum(r[i] for r in rows) for i in (1, 2, 3))
+    saved = len(replay["packs"])
+    ok = sum(p["as_saved"] == "passed" for p in replay["packs"].values())
+    body = "".join(f"<tr><td>{_e(name)}</td><td>{n}</td><td>{c}</td><td>{m}</td></tr>" for name, n, c, m in sorted(rows, key=lambda r: -r[3]))
+    link = lambda path, text: f"<a style='color:#1d4a4f' href='{REPO}{path}'>{_e(text)}</a>"  # noqa: E731
+    return f"""
+<h2>What the grounding check catches, and where it stops</h2>
+<p class="lead">A model drafts the weekly steering pack. Code compares every number and date in it with the facts, and a person approves it by
+merging a pull request. Below is that check put to the test on the packs it has already passed. Live on this page means a scheduled job that
+reads a Jira project and GitHub every week. The company and its data are invented.</p>
+<div class="tiles">
+{_tile_x("Saved packs that pass as written", f"{ok} of {saved}", "each against the facts it was written from")}
+{_tile_x("Wrong copies made", str(made), "one small fault in each, made by code")}
+{_tile_x("Caught by the check", str(caught), "the pack was refused")}
+{_tile_x("Not caught", str(missed), "the pack passed with the fault in it")}
+</div>
+<h2>Fault by fault</h2>
+<table><tr><th>Fault made in a saved pack</th><th>Packs where it could be made</th><th>Caught</th><th>Not caught</th></tr>{body}</table>
+<div class="sub" style="margin-top:6px">The check knows a figure is in the facts. It does not know what the figure is said of. A person reads every
+pack before merging it, and that reading is what catches a swap today. The faults were written by the person who wrote the check, so real
+mistakes may be missed more often than this. Every verdict is kept in {link("packs/replay.json", "packs/replay.json")}, and a change to the check
+that moves one has to show it.</div>
+<div class="grid2" style="margin-top:14px">
+<div class="card"><h3 style="margin-top:0">What a person approves, and what code holds</h3>
+<ul><li>Nothing is published until the pack's pull request is merged. The merge is the approval, with the facts, the draft and the check beside it.</li>
+<li>The page is written from committed files by one command, and a test fails if the committed page is not what that command gives.</li>
+<li>No figure is about one person. A client file with a field about an individual is refused.</li>
+<li>The repository is built with an AI coding tool under a hook that refuses it the data of the live run, the build and any approval, in the forms the hook can read.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Run it for your own team</h3>
+<ul><li>One {link("clients/example.toml", "client file")} names the Jira projects to read, the role that approves, when the working day starts,
+and the criteria to continue or stop, agreed before the first run.</li>
+<li>Every scheduled run leaves one line in a {link("operate/ledger.py", "ledger")}: when it started, how late, what it cost.</li>
+<li>A {link("operate/heartbeat.py", "heartbeat")} checks that the day's job finished before the working day began, and it can be drilled on any day.</li>
+<li>The {link("docs/production/ONBOARDING.md", "onboarding list")} and the {link("docs/production/RUNBOOK.md", "runbook")} say what is agreed first and what to do for each status.</li>
+<li>A team brings read access to its own Jira, a named approver and its own criteria. It starts in shadow mode, where nothing is sent.</li></ul></div>
+</div>"""
+
+
+def _tile_x(label, value, note):
+    return f"<div class='tile'><div class='lab'>{_e(label)}</div><div class='val'>{_e(value)}</div><div class='note'>{_e(note)}</div></div>"

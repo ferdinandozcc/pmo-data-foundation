@@ -81,25 +81,25 @@ On 8 December 2026 the weekly workflow ran on live data for the first time.
 The check compares the numbers and dates in a pack with the facts. It cannot tell when a real number is attached to the wrong thing, and this table shows how often it misses that. A person still reads every pack before merging it, and that reading is what catches a swap today.
 
 <!-- boundary:start -->
-Measured on 6 saved packs, the newest 2026-12-21, by `python replay.py`. Do not edit by hand.
+Measured on 7 saved packs, the newest 2026-12-28, by `python replay.py`. Do not edit by hand.
 
 | Fault made in a saved pack | Packs where it could be made | Caught | Missed |
 |---|---|---|---|
-| Two real percentages swapped | 6 | 0 | 6 |
-| An initiative given another initiative's odds | 6 | 0 | 6 |
-| An initiative given another initiative's target date | 6 | 0 | 6 |
-| An off-track initiative called on track | 6 | 0 | 6 |
-| The line of an off-track initiative left out | 6 | 1 | 5 |
-| A percentage turned into days | 6 | 0 | 6 |
-| A percentage rounded to a whole number | 6 | 6 | 0 |
-| The sprint number moved by one | 6 | 0 | 6 |
-| An invented count of 180, a number the check always allows | 6 | 0 | 6 |
-| A real number said of something the facts do not hold | 6 | 0 | 6 |
-| A decision and a risk that are in no fact | 6 | 0 | 6 |
-| A month with no day, in no fact | 6 | 6 | 0 |
-| An invented percentage | 6 | 6 | 0 |
+| Two real percentages swapped | 7 | 0 | 7 |
+| An initiative given another initiative's odds | 7 | 0 | 7 |
+| An initiative given another initiative's target date | 7 | 0 | 7 |
+| An off-track initiative called on track | 7 | 0 | 7 |
+| The line of an off-track initiative left out | 7 | 1 | 6 |
+| A percentage turned into days | 7 | 0 | 7 |
+| A percentage rounded to a whole number | 7 | 7 | 0 |
+| The sprint number moved by one | 7 | 0 | 7 |
+| An invented count of 180, a number the check always allows | 7 | 0 | 7 |
+| A real number said of something the facts do not hold | 7 | 0 | 7 |
+| A decision and a risk that are in no fact | 7 | 0 | 7 |
+| A month with no day, in no fact | 7 | 7 | 0 |
+| An invented percentage | 7 | 7 | 0 |
 
-6 of the 6 saved packs pass as they were written. From them 78 wrong copies were made, one fault each. The check caught 19 and missed 59. The faults were written by the person who wrote the check, so real mistakes may be missed more often than this.
+7 of the 7 saved packs pass as they were written. From them 91 wrong copies were made, one fault each. The check caught 22 and missed 69. The faults were written by the person who wrote the check, so real mistakes may be missed more often than this.
 <!-- boundary:end -->
 
 The verdict on every saved pack and every faulty copy is kept in [packs/replay.json](packs/replay.json). A change to the check that moves one of them fails CI until the new verdicts are committed, so the before and after can be read in the pull request.

@@ -74,7 +74,8 @@ ext["requests"] = intake.triage(intake.load())
 reg, runs = ai_ledger.load()
 ext["ai_ledger"] = ai_ledger.ledger(reg, runs, pack["facts"]["ai_impact"])
 ext["dora"], ext["sources"] = dora, sources
-json.dump({k: v for k, v in ext.items() if k not in ("dora", "sources")}, open("data/operating.json", "w"),
+ext["replay"] = json.load(open("packs/replay.json"))      # the kept verdicts of the check, shown on the page as they are
+json.dump({k: v for k, v in ext.items() if k not in ("dora", "sources", "replay")}, open("data/operating.json", "w"),
           indent=1, default=str)
 # What the page needs and no other file holds. render.py reads it, so the page can be rendered again without this build.
 json.dump({"schema": 1, "sources": sources, "target_split": p.target_split,

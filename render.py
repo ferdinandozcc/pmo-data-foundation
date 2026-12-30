@@ -29,7 +29,8 @@ from pmo.steering import check, template_narrative
 
 ROOT = Path(__file__).resolve().parent
 PAGE = "docs/index.html"
-INPUTS = ("data/facts.json", "data/operating.json", "data/dora.json", "data/portfolio.json", "data/page.json", "docs/steering-pack.md")
+INPUTS = ("data/facts.json", "data/operating.json", "data/dora.json", "data/portfolio.json", "data/page.json", "docs/steering-pack.md",
+          "packs/replay.json")
 SCHEMA = 1
 HEAD = "# Steering pack (draft for human review)\n\n"
 MARK = "\n\nGrounding check: "
@@ -104,7 +105,10 @@ def inputs(root: Path = ROOT) -> tuple[dict, dict, dict]:
     page = page_file(_json(root, "data/page.json"), portfolio)
     narrative, verdict = saved_pack(_read(root, "docs/steering-pack.md"), facts, page)
     pack = {"facts": facts, "narrative": narrative, "check": verdict, "review": REVIEW}
-    return pack, page["target_split"], {**extras, "dora": dora, "sources": page["sources"]}
+    replay = _json(root, "packs/replay.json")
+    if not isinstance(replay.get("packs"), dict) or not replay["packs"]:
+        raise Missing("packs/replay.json holds no saved pack. Run `python replay.py`.")
+    return pack, page["target_split"], {**extras, "dora": dora, "sources": page["sources"], "replay": replay}
 
 
 def page(root: Path = ROOT) -> str:
