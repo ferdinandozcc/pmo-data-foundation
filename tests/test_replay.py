@@ -6,10 +6,19 @@ import pytest
 import replay
 
 
+def _kept() -> dict:
+    return json.loads(replay.REPLAY.read_text(encoding="utf-8"))
+
+
+def _newest_kept():
+    """The newest pack that is in the kept file. A pack the weekly job added since is not, and the tests must not lean on it."""
+    return replay.PACKS / max(_kept()["packs"])
+
+
 def test_the_kept_verdicts_and_the_readme_table_are_what_the_check_says_today(capsys):
     assert replay.main(["--check"]) == 0
     kept = json.loads(replay.REPLAY.read_text(encoding="utf-8"))
-    assert set(kept["packs"]) == {p.name for p in replay.saved()} and len(kept["packs"]) >= 6
+    assert set(kept["packs"]) <= {p.name for p in replay.saved()} and len(kept["packs"]) >= 6
     assert all(row["as_saved"] == "passed" for row in kept["packs"].values())          # every merged pack still passes
     assert all(set(row["faults"]) == set(replay.FAULTS) for row in kept["packs"].values())
 
@@ -48,8 +57,9 @@ def test_a_check_that_changes_its_mind_fails_until_the_new_verdicts_are_committe
 
 
 def test_a_table_typed_by_hand_fails(tmp_path, monkeypatch):
-    built = replay.table(replay.verdicts())
-    ok, made, through = replay.counts(replay.verdicts())
+    now = replay.verdicts(set(_kept()["packs"]))
+    built = replay.table(now)
+    ok, made, through = replay.counts(now)
     typed = built.replace(f"missed {through}.", f"missed {through - 1}.")
     assert typed != built
     copy = tmp_path / "README.md"
@@ -60,7 +70,7 @@ def test_a_table_typed_by_hand_fails(tmp_path, monkeypatch):
 
 def test_a_pack_that_stops_passing_as_saved_is_named(monkeypatch, capsys):
     real = replay.check
-    newest = replay.saved()[-1].read_text(encoding="utf-8")
+    newest = _newest_kept().read_text(encoding="utf-8")
     monkeypatch.setattr(replay, "check", lambda text, facts, *a, **k: {"passed": False} if text == newest else real(text, facts, *a, **k))
     assert replay.main(["--check"]) == 1 and "as saved: was passed, is refused" in capsys.readouterr().err
 
@@ -105,7 +115,7 @@ def test_a_pack_the_weekly_job_adds_does_not_fail_the_check_and_is_named(tmp_pat
     import shutil
     packs = tmp_path / "packs"
     shutil.copytree(replay.PACKS, packs)
-    newest = replay.saved()[-1]
+    newest = _newest_kept()
     shutil.copy(newest, packs / "2031-01-06.md")
     shutil.copy(newest.with_suffix(".facts.json"), packs / "2031-01-06.facts.json")
     monkeypatch.setattr(replay, "PACKS", packs)
