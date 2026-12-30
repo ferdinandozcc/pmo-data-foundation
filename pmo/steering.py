@@ -9,6 +9,7 @@ import re
 
 from . import metrics as m
 from .forecast import forecast
+from .model import REVIEW
 
 
 def facts(p, today=None):
@@ -143,4 +144,4 @@ def build_pack(p, use_llm=False):
     f = facts(p)
     text = llm_narrative(f) if use_llm else template_narrative(f)
     return {"facts": f, "narrative": text, "check": check(text, f),
-            "review": "Draft for human review. Nothing is sent until the PMO lead approves it."}
+            "review": REVIEW}

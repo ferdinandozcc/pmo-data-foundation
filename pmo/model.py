@@ -5,6 +5,9 @@ Links: Objective -> Initiative -> Item; Item -> Team, Sprint, Release; Initiativ
 from dataclasses import dataclass, field
 from datetime import date
 
+# Shown under every drafted pack. The build and the page both read it from here.
+REVIEW = "Draft for human review. Nothing is sent until the PMO lead approves it."
+
 WORK_STREAMS = ["strategic", "support", "tech_debt", "training", "unplanned"]
 INVESTMENT_CATEGORIES = ["grow", "run", "transform"]
 

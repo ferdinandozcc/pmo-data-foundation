@@ -32,6 +32,8 @@ jobs:
           python build.py > /dev/null
       - name: Grounding check on agent-drafted steering packs (packs/*.md)
         run: python check_packs.py --require-snapshots
+      - name: The committed page is what the code renders from the committed files
+        run: python render.py --check
       - name: The kept verdicts on every saved pack are what the grounding check says today
         run: python replay.py --check
       - name: README images match the script
