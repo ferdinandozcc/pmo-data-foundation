@@ -88,6 +88,7 @@ def template_narrative(f):
 
 PROMPT = """You write the weekly steering summary for a software product portfolio.
 Use ONLY the facts in the JSON. Do not invent numbers, dates or names. Every number you write must appear in the JSON.
+Write every date as YYYY-MM-DD and every identifier exactly as the JSON has it.
 Lead with decisions the steering forum must take. Mention every initiative whose status is "off track" or "at risk",
 and the highest-scoring RAID item. Plain English, at most 180 words.
 
@@ -110,61 +111,126 @@ def llm_narrative(f):
 
 
 NUM = re.compile(r"\d+(?:\.\d+)?")
-DATE = re.compile(r"(\d{4})-\d{2}-\d{2}(?:T[\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?")
-ID_ANY = re.compile(r"\b[A-Za-z]{1,3}\d+(?:\.\d+)*\b")
+ISO = re.compile(r"(?<![\d-])(\d{4})-(\d{2})-(\d{2})(?![\d-])")
+STAMP = re.compile(r"(?<![\d-])\d{4}-\d{2}-\d{2}T[\d:.]+(?:Z|[+-]\d{2}:?\d{2})?")   # a time in the facts states no number
+# A token that mixes letters and digits: R8, D1.5, p85, V2, 1e3, 5k, ISO27001. It is read whole, never for its digits.
+MIXED = re.compile(r"(?<![A-Za-z0-9.])(?=[A-Za-z0-9.]*[A-Za-z])(?=[A-Za-z0-9.]*\d)[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*(?![A-Za-z0-9])")
+PERCENTILE = re.compile(r"p(\d+)", re.I)                  # the key p85 states the number 85, and no other key states one
+THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
+MONTH = {name: i for i, name in enumerate(_MONTHS, 1)} | {name[:3]: i for i, name in enumerate(_MONTHS, 1)} | {"sept": 9}
+# A month is read only with its capital, so that "may 3 teams" is not a date.
+_M = "(" + "|".join(name.capitalize() for name in sorted(MONTH, key=len, reverse=True)) + r")\.?"
+_D = r"(\d{1,2})(?:st|nd|rd|th)?"
+# How a date may be written in words, most complete first: 19 March 2027, March 19, 2027, March 2027, 19 March, March 19.
+WRITTEN = tuple((re.compile(rx), order) for rx, order in (
+    (rf"\b{_D}\s+(?:of\s+)?{_M}\s+(\d{{4}})\b", "dmy"), (rf"\b{_M}\s+{_D},?\s+(\d{{4}})\b", "mdy"), (rf"\b{_M}\s+(?:of\s+)?(\d{{4}})\b", "my"),
+    (rf"\b{_D}\s+(?:of\s+)?{_M}\b", "dm"), (rf"\b{_M}\s+{_D}\b(?!\s*%)", "md")))
+PERIOD = re.compile(r"\b([QH])([1-4])(?:\s+(?:of\s+)?(\d{4}))?\b")   # Q1 2027, H2: a stretch of the calendar, not an identifier
 
 
-def _numbers_in(obj, out=None):
-    """The numbers the facts state: every numeric value, the numbers in the words of a value, the number in the name of
-    a key (p85 states 85) and the year of a date. The day and month of a date and the digits of an identifier are not
-    numbers the facts state, so they do not make a count true."""
-    out = set() if out is None else out
-    if isinstance(obj, dict):
-        for key, value in obj.items():
-            out.update(NUM.findall(str(key)))
-            _numbers_in(value, out)
-    elif isinstance(obj, list | tuple):
-        for value in obj:
-            _numbers_in(value, out)
-    elif isinstance(obj, bool) or obj is None:
-        pass
-    elif isinstance(obj, int | float):
-        out.update(NUM.findall(json.dumps(obj)))
-    elif isinstance(obj, str):
-        out.update(m.group(1) for m in DATE.finditer(obj))
-        out.update(NUM.findall(ID_ANY.sub(" ", DATE.sub(" ", obj))))
+def _plain(text):
+    """The text with every ISO date and every token of letters and digits taken out, so only loose numbers are left."""
+    return THOUSANDS.sub("", MIXED.sub(" ", ISO.sub(" ", text)))
+
+
+def _numbers_in(obj):
+    """The numbers the facts state: every numeric value, the numbers in the words of a value, the number a percentile
+    key names (p85 states 85) and the year of a date. The day and month of a date, the digits of an identifier and the
+    digits in any other key are not numbers the facts state, so they do not make a count true."""
+    out: set[str] = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            for key, value in x.items():
+                named = PERCENTILE.fullmatch(str(key))
+                if named:
+                    out.add(named.group(1))
+                walk(value)
+        elif isinstance(x, list | tuple):
+            for value in x:
+                walk(value)
+        elif isinstance(x, bool) or x is None:
+            return
+        elif isinstance(x, int | float):
+            out.update(NUM.findall(json.dumps(x)))
+        elif isinstance(x, str):
+            out.update(m.group(1) for m in ISO.finditer(x))
+            out.update(NUM.findall(_plain(STAMP.sub(" ", x))))
+
+    walk(obj)
     return out
 
 
-ID = re.compile(r"\b[A-Z]{1,3}\d+(?:\.\d+)*\b")          # ids like R1, D1.5, I3
+def _tokens_in(obj):
+    """Every token of letters and digits the facts hold, in capitals, so the key p85 answers for P85."""
+    return {t.upper() for t in MIXED.findall(json.dumps(obj).replace("_", " "))}
 
 
-def _ids_in(obj):
-    """Every identifier the facts hold, in capitals, so a key such as p85 answers for P85."""
-    return {m.upper() for m in ID_ANY.findall(json.dumps(obj))}
+def _dates_in(obj):
+    return {(int(y), int(m), int(d)) for y, m, d in ISO.findall(json.dumps(obj))}
+
+
+def _written_dates(text, held):
+    """Dates written in words. Each has to be a date of the facts, as far as it goes: day, month and year, or the part
+    of them that is written. Returns the ones that are not, and the text without any of them."""
+    bad = []
+
+    def judge(order):
+        def one(m):
+            g = dict(zip(order, m.groups(), strict=True))        # "dmy" names the groups in the order they were written
+            day, month, year = g.get("d"), g["m"], g.get("y")
+            want = (int(year) if year else None, MONTH[month.lower()], int(day) if day else None)
+            if not any(all(w is None or w == h for w, h in zip(want, (y, mo, d), strict=True)) for y, mo, d in held):
+                bad.append(" ".join(m.group(0).split()))
+            return " "
+        return one
+
+    for rx, order in WRITTEN:
+        text = rx.sub(judge(order), text)
+    return bad, text
+
+
+def _periods(text, held):
+    """Quarters and halves. Q1 2027 is true when a date of the facts falls in it, and Q1 alone when one falls in a first quarter."""
+    bad = []
+
+    def one(m):
+        kind, n, year = m.group(1), int(m.group(2)), m.group(3)
+        months = range(3 * n - 2, 3 * n + 1) if kind == "Q" else range(6 * n - 5, 6 * n + 1)
+        if not any(mo in months and (year is None or y == int(year)) for y, mo, _ in held):
+            bad.append(" ".join(m.group(0).split()))
+        return " "
+
+    return bad, PERIOD.sub(one, text)
+
+
+def _there(identifier, text):
+    """Whether the identifier is in the text as itself, so that D1.5 or D10 does not answer for D1."""
+    return re.search(rf"(?<![A-Za-z0-9.]){re.escape(identifier)}(?!\.?[A-Za-z0-9])", text) is not None
 
 
 def check(narrative, f, full_pack=True):
-    """Grounding eval: no number, date or identifier that isn't in the facts, and no number is allowed by name. For a
-    full steering pack (the default), every off-track or at-risk initiative, the top RAID item and every open decision
-    in the log must also be covered; a short answer is only checked for its numbers, dates and identifiers."""
-    fact_text = json.dumps(f)
-    dates = re.findall(r"\d{4}-\d{2}-\d{2}", narrative)
-    bad_dates = [d for d in dates if d not in fact_text]
-    rest = re.sub(r"\d{4}-\d{2}-\d{2}", " ", narrative)
-    unknown_ids = sorted(set(ID.findall(rest)) - _ids_in(f))
-    rest = ID.sub(" ", rest)
-    found = set(re.findall(r"\d+(?:\.\d+)?", rest))
-    # Identifiers are listed with the numbers and dates. The saved packs keep this result beside them, so its keys stay as they were.
-    stated = _numbers_in(f)
-    ungrounded = sorted(set(bad_dates) | {n for n in found if n not in stated} | set(unknown_ids))
+    """Grounding eval: no number, date, period or token of letters and digits that isn't in the facts, and no number is
+    allowed by name. For a full steering pack (the default), every off-track or at-risk initiative, the top RAID item
+    and every open decision in the log must also be covered; a short answer is only checked for what it states.
+    Everything refused is listed under `ungrounded_numbers`. The name is older than the dates and identifiers in it,
+    and it is kept because every saved pack keeps this result beside it."""
+    held = _dates_in(f)
+    bad = ["-".join(m.groups()) for m in ISO.finditer(narrative) if tuple(int(x) for x in m.groups()) not in held]
+    words, rest = _written_dates(ISO.sub(" ", narrative), held)
+    periods, rest = _periods(rest, held)
+    tokens = sorted({t for t in MIXED.findall(rest) if t.upper() not in _tokens_in(f)})
+    stated = {float(n) for n in _numbers_in(f)}
+    loose = {n for n in NUM.findall(_plain(rest)) if float(n) not in stated}
+    ungrounded = sorted(set(bad) | set(words) | set(periods) | set(tokens) | loose)
     if not full_pack:
         return {"passed": not ungrounded, "ungrounded_numbers": ungrounded}
     must = [x["name"] for x in f["forecast"] if x["status"] in ("off track", "at risk")]
     missing = [n for n in must if n.lower() not in narrative.lower()]
-    top_missing = f["raid"][0]["id"] not in narrative and f["raid"][0]["description"][:30].lower() not in narrative.lower()
+    top_missing = not _there(f["raid"][0]["id"], narrative) and f["raid"][0]["description"][:30].lower() not in narrative.lower()
     open_decisions = [d["id"] for d in f.get("decision_log", {}).get("decisions", []) if d["state"] != "done"]
-    missing_decisions = [d for d in open_decisions if d not in narrative]
+    missing_decisions = [d for d in open_decisions if not _there(d, narrative)]
     passed = not ungrounded and not missing and not top_missing and not missing_decisions
     out = {"passed": passed, "ungrounded_numbers": ungrounded, "missing_initiatives": missing,
            "top_risk_missing": top_missing}

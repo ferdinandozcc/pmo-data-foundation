@@ -2,13 +2,13 @@
 
 Each pack is checked against the facts it was written from: packs/<name>.facts.json, a snapshot the
 weekly workflow saves next to the pack. Packs without a snapshot are checked against data/facts.json.
-A pack fails if it quotes a number or date that isn't in its facts, leaves out an off-track or at-risk
+A pack fails if it quotes a number, a date or an identifier that isn't in its facts, leaves out an off-track or at-risk
 initiative, or misses the top RAID item.
 
   python check_packs.py                        # every pack in packs/
   python check_packs.py packs/2026-12-08.md    # only the packs given
 
-Decision memos in docs/decisions/ and notes to insurers in docs/customers/ are checked too, against the facts saved next to each one (numbers only).
+Decision memos in docs/decisions/ and notes to insurers in docs/customers/ are checked too, against the facts saved next to each one (what they state only, not what they cover).
 
 Exits 1 if any pack fails, so CI blocks an ungrounded pack.
 """

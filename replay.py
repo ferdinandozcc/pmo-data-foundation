@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent
 PACKS, REPLAY, README = ROOT / "packs", ROOT / "packs" / "replay.json", ROOT / "README.md"
 START, END = "<!-- boundary:start -->", "<!-- boundary:end -->"
 PCT = re.compile(r"\d+(?:\.\d+)?%")
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 Fault = Callable[[str, dict], "str | None"]
 
 
@@ -74,6 +75,24 @@ def part_of_a_date(text: str, f: dict) -> str | None:
     day = next((d for d in sorted({m[-2:] for m in re.findall(r"\d{4}-\d{2}-\d{2}", held)}, reverse=True)
                 if not re.search(rf"(?<![\d.-]){int(d)}(?![\d.-])", held)), None)
     return text + f"\nThe backlog holds {int(day)} open defects.\n" if day else None
+
+
+def month_of_no_date(text: str, f: dict) -> str | None:
+    """A month written in words with a year the facts do hold, where no date of the facts falls in that month."""
+    held = {(int(y), int(m)) for y, m, _ in re.findall(r"(\d{4})-(\d{2})-(\d{2})", json.dumps(f))}
+    free = next(((y, m) for y in sorted({y for y, _ in held}, reverse=True) for m in range(12, 0, -1) if (y, m) not in held), None)
+    return text + f"\nThe go-live moves to {MONTHS[free[1] - 1]} {free[0]}.\n" if free else None
+
+
+def glued_figure(text: str, f: dict) -> str | None:
+    return text + "\nThe backlog holds 1e3 open defects.\n"
+
+
+def small_letters(text: str, f: dict) -> str | None:
+    """An identifier in small letters whose digits are a number the facts state, and which is no identifier of the facts."""
+    held = json.dumps(f).upper()
+    n = next((n for n in sorted(_numbers(f), key=float, reverse=True) if n.isdigit() and not re.search(rf"\bR{n}\b", held)), None)
+    return text + f"\nRisk r{n} is retired.\n" if n else None
 
 
 def real_number_of_nothing(text: str, f: dict) -> str | None:
@@ -131,6 +150,9 @@ FAULTS: dict[str, Fault] = {
     "The sprint number moved by one": other_sprint,
     "An invented count, in no fact": invented_count,
     "A count that is only the day of a date in the facts": part_of_a_date,
+    "A month and a year in words, where the facts hold no date": month_of_no_date,
+    "A figure written as 1e3": glued_figure,
+    "An identifier in small letters that is in no fact": small_letters,
     "A real number said of something the facts do not hold": real_number_of_nothing,
     "A decision and a risk that are in no fact": unknown_id,
     "A month with no day, in no fact": month_only,
@@ -146,6 +168,9 @@ KINDS: dict[str, str] = {
     "A decision and a risk that are in no fact": ABSENT,
     "An invented count, in no fact": ABSENT,
     "A count that is only the day of a date in the facts": ABSENT,
+    "A month and a year in words, where the facts hold no date": ABSENT,
+    "A figure written as 1e3": ABSENT,
+    "An identifier in small letters that is in no fact": ABSENT,
     "Two real percentages swapped": MISPLACED,
     "An initiative given another initiative's odds": MISPLACED,
     "An initiative given another initiative's target date": MISPLACED,

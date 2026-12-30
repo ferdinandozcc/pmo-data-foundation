@@ -429,8 +429,8 @@ def proof_tab(ext):
              (f" {len(through)} of its {len(own)} kinds of fault got through there." if through else ""))
     return f"""
 <h2>What the grounding check refuses, and what it leaves to a person</h2>
-<p class="lead">A model drafts the weekly steering pack. The grounding check is a tripwire on figures. It refuses a pack when a number or a
-date in it is not in the facts. It does not read what a figure is about, whether a line is missing, or whether a word is right. Those are
+<p class="lead">A model drafts the weekly steering pack. The grounding check is a tripwire on figures. It refuses a pack when a number, a date or
+an identifier in it is not in the facts. It does not read what a figure is about, whether a line is missing, or whether a word is right. Those are
 left to the person who approves the pack by merging its pull request. The table shows where that line falls on the {saved} saved packs,
 the newest {_e(max(replay["packs"])[:10])}. Code made {made} faulty copies of them, one fault in each.{holes}</p>
 <div class="tiles">
@@ -445,7 +445,7 @@ the newest {_e(max(replay["packs"])[:10])}. Code made {made} faulty copies of th
 <tbody>{body}</tbody></table>
 <div class="sub" style="margin-top:6px">The review at the merge is the control for what passes, and this replay does not measure how often a reviewer
 catches it. The faults were written by the author of the check. They are not a sample of real mistakes, so these counts do not estimate how the
-check does on real ones. The verdicts are kept in {_link("packs/replay.json", "packs/replay.json")} and written by {_link("replay.py", "replay.py")}.
+check does on real ones, and a fault nobody has written yet is not in them. The verdicts are kept in {_link("packs/replay.json", "packs/replay.json")} and written by {_link("replay.py", "replay.py")}.
 A change to the check that moves a verdict fails the build until the new file is committed, so the before and after can be read.</div>
 <div class="grid2" style="margin-top:14px">
 <div class="card"><h3 style="margin-top:0">What a person approves, and what code holds</h3>
