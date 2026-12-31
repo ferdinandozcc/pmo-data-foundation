@@ -124,3 +124,22 @@ def test_a_pack_the_weekly_job_adds_does_not_fail_the_check_and_is_named(tmp_pat
     assert "Not in the kept file yet: 2031-01-06.md. As saved it passed." in said and "the check missed" in said
     (packs / newest.name).unlink()
     assert replay.main(["--check"]) == 1 and "is no longer a saved pack" in capsys.readouterr().err
+
+
+def test_a_fault_that_was_renamed_is_said_and_does_not_crash_the_check(monkeypatch, tmp_path, capsys):
+    kept = _kept()
+    for row in kept["packs"].values():
+        row["faults"]["A fault of an older day"] = "passed"
+    copy = tmp_path / "replay.json"
+    copy.write_text(json.dumps(kept, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    monkeypatch.setattr(replay, "REPLAY", copy)
+    assert replay.main(["--check"]) == 1 and "A fault of an older day: was passed, is no longer a fault" in capsys.readouterr().err
+
+
+def test_what_the_check_is_for_is_refused_in_every_saved_pack():
+    """A figure or an identifier that is in no fact is the check's own job. The other kinds are left to a person and are not asserted here."""
+    kept = _kept()
+    own = [name for name, kind in replay.KINDS.items() if kind == replay.ABSENT]
+    assert len(own) == 12
+    for pack, row in kept["packs"].items():
+        assert [row["faults"][name] for name in own] == ["refused"] * 12, pack

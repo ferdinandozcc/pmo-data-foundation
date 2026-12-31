@@ -88,6 +88,7 @@ def template_narrative(f):
 
 PROMPT = """You write the weekly steering summary for a software product portfolio.
 Use ONLY the facts in the JSON. Do not invent numbers, dates or names. Every number you write must appear in the JSON.
+Write every date as YYYY-MM-DD, every identifier exactly as the JSON has it, and a negative number with its minus sign.
 Lead with decisions the steering forum must take. Mention every initiative whose status is "off track" or "at risk",
 and the highest-scoring RAID item. Plain English, at most 180 words.
 
@@ -109,29 +110,168 @@ def llm_narrative(f):
     return "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "text") == "text").strip()
 
 
+NUM = re.compile(r"\d+(?:\.\d+)?")
+ISO = re.compile(r"(?<![\d-])(\d{4})-(\d{2})-(\d{2})(?![\d-])")
+STAMP = re.compile(r"(?<![\d-])\d{4}-\d{2}-\d{2}T[\d:.]+(?:Z|[+-]\d{2}:?\d{2})?")   # a time in the facts states no number
+# A token that mixes letters and digits: R8, D1.5, p85, V2, 1e3, 5k, ISO27001. It is read whole, never for its digits.
+MIXED = re.compile(r"(?<![A-Za-z0-9.])(?=[A-Za-z0-9.]*[A-Za-z])(?=[A-Za-z0-9.]*\d)[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*(?![A-Za-z0-9])")
+PERCENTILE = re.compile(r"p(\d{1,2}|100)", re.I)          # the key p85 states the number 85, and no other key states one
+THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
+MONTH = {name: i for i, name in enumerate(_MONTHS, 1)} | {name[:3]: i for i, name in enumerate(_MONTHS, 1)} | {"sept": 9}
+# A month is read only with its capital, so that "may 3 teams" is not a date.
+_M = "(" + "|".join(name.capitalize() for name in sorted(MONTH, key=len, reverse=True)) + r")\.?"
+_D = r"(\d{1,2})(?:st|nd|rd|th)?"
+# How a date may be written in words, most complete first: 19 March 2027, March 19, 2027, March 2027. A date with no year is
+# not read as one, because "in April 18 teams" would hide a count of 18.
+WRITTEN = tuple((re.compile(rx), order) for rx, order in (
+    (rf"\b{_D}\s+(?:of\s+)?{_M}\s+(\d{{4}})\b", "dmy"), (rf"\b{_M}\s+{_D},?\s+(\d{{4}})\b", "mdy"), (rf"\b{_M}\s+(?:of\s+)?(\d{{4}})\b", "my")))
+PERIOD = re.compile(r"(?<![A-Za-z0-9.])([QH])([1-4])(?:\s+(?:of\s+)?(\d{4}))?(?![A-Za-z0-9]|\.\d)")   # Q1 2027, H2: a stretch of the calendar
+YEAR_MONTH = re.compile(r"(?<![\d-])(\d{4})-(\d{2})(?![\d-])")       # 2027-03, a month written in digits
+ORDINAL = re.compile(r"(?<![A-Za-z0-9.])(\d+)(?:st|nd|rd|th)\b")        # 13th states 13
+SIGNED = re.compile(r"(?:(?<![A-Za-z0-9.])([-\u2212]))?(?<![\d.])(\d+(?:\.\d+)?)")
+
+
+def _plain(text):
+    """The text with every ISO date and every token of letters and digits taken out, so only loose numbers are left."""
+    return THOUSANDS.sub("", MIXED.sub(" ", ISO.sub(" ", text)))
+
+
 def _numbers_in(obj):
-    s = json.dumps(obj)
-    return set(re.findall(r"\d+(?:\.\d+)?", s))
+    """The numbers the facts state: every numeric value, the numbers in the words of a value, the number a percentile
+    key names (p85 states 85) and the year of a date. The day and month of a date, the digits of an identifier and the
+    digits in any other key are not numbers the facts state, so they do not make a count true."""
+    out: set[str] = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            for key, value in x.items():
+                named = PERCENTILE.fullmatch(str(key))
+                if named:
+                    out.add(named.group(1))
+                walk(value)
+        elif isinstance(x, list | tuple):
+            for value in x:
+                walk(value)
+        elif isinstance(x, bool) or x is None:
+            return
+        elif isinstance(x, int | float):
+            out.update(NUM.findall(json.dumps(x)))
+        elif isinstance(x, str):
+            out.update(m.group(1) for m in ISO.finditer(x))
+            out.update(NUM.findall(_plain(STAMP.sub(" ", x))))
+
+    walk(obj)
+    return out
+
+
+def _tokens_in(obj):
+    """Every token of letters and digits the facts hold, in capitals, so the key p85 answers for P85."""
+    return {t.upper() for t in MIXED.findall(json.dumps(obj).replace("_", " "))}
+
+
+def _dates_in(obj):
+    return {(int(y), int(m), int(d)) for y, m, d in ISO.findall(json.dumps(obj))}
+
+
+def _written_dates(text, held):
+    """Dates written in words. Each has to be a date of the facts, as far as it goes: day, month and year, or the part
+    of them that is written. Returns the ones that are not, and the text without any of them."""
+    bad = []
+
+    def judge(order):
+        def one(m):
+            g = dict(zip(order, m.groups(), strict=True))        # "dmy" names the groups in the order they were written
+            day, month, year = g.get("d"), g["m"], g["y"]
+            want = (int(year) if year else None, MONTH[month.lower()], int(day) if day else None)
+            if not any(all(w is None or w == h for w, h in zip(want, (y, mo, d), strict=True)) for y, mo, d in held):
+                bad.append(" ".join(m.group(0).split()))
+            return " "
+        return one
+
+    for rx, order in WRITTEN:
+        text = rx.sub(judge(order), text)
+    return bad, text
+
+
+def _periods(text, held):
+    """Quarters and halves. Q1 2027 is true when a date of the facts falls in it, and Q1 alone when one falls in a first quarter."""
+    bad = []
+
+    def one(m):
+        kind, n, year = m.group(1), int(m.group(2)), m.group(3)
+        months = range(3 * n - 2, 3 * n + 1) if kind == "Q" else range(6 * n - 5, 6 * n + 1)
+        if not any(mo in months and (year is None or y == int(year)) for y, mo, _ in held):
+            bad.append(" ".join(m.group(0).split()))
+        return " "
+
+    text = PERIOD.sub(one, text)
+
+    def month(m):
+        if not any((y, mo) == (int(m.group(1)), int(m.group(2))) for y, mo, _ in held):
+            bad.append(m.group(0))
+        return " "
+
+    return bad, YEAR_MONTH.sub(month, text)
+
+
+def _only_negative(obj):
+    """The numbers the facts hold below zero and never above it. Such a number is true only with its minus sign."""
+    below, above = set(), set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            for value in x.values():
+                walk(value)
+        elif isinstance(x, list | tuple):
+            for value in x:
+                walk(value)
+        elif isinstance(x, int | float) and not isinstance(x, bool):
+            (below if x < 0 else above).add(abs(float(x)))
+
+    walk(obj)
+    return below - above, below
+
+
+def _there(identifier, text):
+    """Whether the identifier is in the text as itself, so that D1.5, D1-5 or D10 does not answer for D1."""
+    return re.search(rf"(?<![A-Za-z0-9._-]){re.escape(identifier)}(?![A-Za-z0-9_]|[.-][A-Za-z0-9])", text) is not None
 
 
 def check(narrative, f, full_pack=True):
-    """Grounding eval: no number that isn't in the facts. For a full steering pack (the default), every off-track or
-    at-risk initiative, the top RAID item and every open decision in the log must also be covered; a short answer is only checked for its numbers."""
-    fact_text = json.dumps(f)
-    dates = re.findall(r"\d{4}-\d{2}-\d{2}", narrative)
-    bad_dates = [d for d in dates if d not in fact_text]
-    rest = re.sub(r"\d{4}-\d{2}-\d{2}", " ", narrative)
-    rest = re.sub(r"\b[A-Z]{1,3}\d+\b", " ", rest)          # ids like R1, I3
-    allowed = _numbers_in(f) | {"85", "6", "180"}
-    found = set(re.findall(r"\d+(?:\.\d+)?", rest))
-    ungrounded = sorted(set(bad_dates) | {n for n in found if n not in allowed})
+    """Grounding eval: no number, date, period or token of letters and digits that isn't in the facts, and no number is
+    allowed by name. For a full steering pack (the default), every off-track or at-risk initiative, the top RAID item
+    and every open decision in the log must also be covered; a short answer is only checked for what it states.
+    Everything refused is listed under `ungrounded_numbers`. The name is older than the dates and identifiers in it,
+    and it is kept because every saved pack keeps this result beside it."""
+    held, fact_text = _dates_in(f), json.dumps(f)
+    bad = [m.group(0) for m in STAMP.finditer(narrative) if m.group(0) not in fact_text]      # a time is true only as the facts write it
+    rest = STAMP.sub(" ", narrative)
+    bad += ["-".join(m.groups()) for m in ISO.finditer(rest) if tuple(int(x) for x in m.groups()) not in held]
+    words, rest = _written_dates(ISO.sub(" ", rest), held)
+    periods, rest = _periods(rest, held)
+    rest = ORDINAL.sub(r"\1", rest)
+    tokens = sorted({t for t in MIXED.findall(rest) if t.upper() not in _tokens_in(f)})
+    stated = {float(n) for n in _numbers_in(f)}
+    only_negative, negative = _only_negative(f)
+    loose = set()
+    for sign, n in SIGNED.findall(_plain(rest)):
+        value = float(n)
+        if len(n) > 1 and n[0] == "0" and n[1] != ".":
+            loose.add(n)                                     # 03 is not how the facts write 3
+        elif sign and value not in negative:
+            loose.add("-" + n)                               # a minus the facts do not have
+        elif value not in stated or (not sign and value in only_negative):
+            loose.add(n)                                     # in no fact, or in the facts only below zero and written without its minus
+    ungrounded = sorted(set(bad) | set(words) | set(periods) | set(tokens) | loose)
     if not full_pack:
         return {"passed": not ungrounded, "ungrounded_numbers": ungrounded}
-    must = [x["name"] for x in f["forecast"] if x["status"] in ("off track", "at risk")]
+    must = [x["name"] for x in f.get("forecast") or [] if x["status"] in ("off track", "at risk")]
     missing = [n for n in must if n.lower() not in narrative.lower()]
-    top_missing = f["raid"][0]["id"] not in narrative and f["raid"][0]["description"][:30].lower() not in narrative.lower()
+    top = (f.get("raid") or [None])[0]                    # the top risk is covered by its identifier or by the opening of its description
+    top_missing = top is not None and not _there(top["id"], narrative) and top["description"][:30].lower() not in narrative.lower()
     open_decisions = [d["id"] for d in f.get("decision_log", {}).get("decisions", []) if d["state"] != "done"]
-    missing_decisions = [d for d in open_decisions if d not in narrative]
+    missing_decisions = [d for d in open_decisions if not _there(d, narrative)]
     passed = not ungrounded and not missing and not top_missing and not missing_decisions
     out = {"passed": passed, "ungrounded_numbers": ungrounded, "missing_initiatives": missing,
            "top_risk_missing": top_missing}

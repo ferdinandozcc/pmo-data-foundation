@@ -15,12 +15,14 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
+from pmo.steering import _numbers_in as _numbers
 from pmo.steering import check
 
 ROOT = Path(__file__).resolve().parent
 PACKS, REPLAY, README = ROOT / "packs", ROOT / "packs" / "replay.json", ROOT / "README.md"
 START, END = "<!-- boundary:start -->", "<!-- boundary:end -->"
 PCT = re.compile(r"\d+(?:\.\d+)?%")
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 Fault = Callable[[str, dict], "str | None"]
 
 
@@ -62,8 +64,59 @@ def other_unit(text: str, f: dict) -> str | None:
     return text.replace(first.group(), first.group()[:-1] + " days", 1) if first else None
 
 
-def always_allowed(text: str, f: dict) -> str | None:
-    return text + "\nThe backlog holds 180 open defects.\n"
+def invented_count(text: str, f: dict) -> str | None:
+    count = next((n for n in ("1847", "1853", "1861") if n not in _numbers(f)), None)
+    return text + f"\nThe backlog holds {count} open defects.\n" if count else None
+
+
+def part_of_a_date(text: str, f: dict) -> str | None:
+    """A count that is only the day of some date in the facts, and is no number the facts state."""
+    stated = {float(n) for n in _numbers(f)}
+    day = next((d for d in sorted({m[-2:] for m in re.findall(r"\d{4}-\d{2}-\d{2}", json.dumps(f))}, reverse=True)
+                if float(d) not in stated), None)
+    return text + f"\nThe backlog holds {int(day)} open defects.\n" if day else None
+
+
+def month_of_no_date(text: str, f: dict) -> str | None:
+    """A month written in words with a year the facts do hold, where no date of the facts falls in that month."""
+    held = {(int(y), int(m)) for y, m, _ in re.findall(r"(\d{4})-(\d{2})-(\d{2})", json.dumps(f))}
+    free = next(((y, m) for y in sorted({y for y, _ in held}, reverse=True) for m in range(12, 0, -1) if (y, m) not in held), None)
+    return text + f"\nThe go-live moves to {MONTHS[free[1] - 1]} {free[0]}.\n" if free else None
+
+
+def month_in_digits(text: str, f: dict) -> str | None:
+    """A month written as 2027-07 with a year the facts hold, where no date of the facts falls in that month."""
+    held = {(int(y), int(m)) for y, m, _ in re.findall(r"(\d{4})-(\d{2})-(\d{2})", json.dumps(f))}
+    free = next(((y, m) for y in sorted({y for y, _ in held}, reverse=True) for m in range(12, 0, -1) if (y, m) not in held), None)
+    return text + f"\nThe go-live moves to {free[0]}-{free[1]:02d}.\n" if free else None
+
+
+def count_after_a_month(text: str, f: dict) -> str | None:
+    """A count written after the month of a date whose day it is, so that it reads as that date: in April 18 teams."""
+    held = json.dumps(f)
+    stated = {float(n) for n in _numbers(f)}
+    for _, m, d in sorted(set(re.findall(r"(\d{4})-(\d{2})-(\d{2})", held)), reverse=True):
+        if int(d) > 12 and float(d) not in stated:
+            return text + f"\nIn {MONTHS[int(m) - 1]} {int(d)} teams are over capacity.\n"
+    return None
+
+
+def without_its_minus(text: str, f: dict) -> str | None:
+    """A number the facts hold only below zero, written without its minus sign."""
+    below = sorted(re.findall(r"(?<![\w.])-(\d+\.\d+)", re.sub(r"\d{4}-\d{2}-\d{2}", " ", json.dumps(f))), key=float, reverse=True)
+    n = next((n for n in below if not re.search(rf"(?<![\d.-]){re.escape(n)}(?![\d.])", json.dumps(f))), None)
+    return text + f"\nCycle time rose by {n}%.\n" if n else None
+
+
+def glued_figure(text: str, f: dict) -> str | None:
+    return text + "\nThe backlog holds 1e3 open defects.\n"
+
+
+def small_letters(text: str, f: dict) -> str | None:
+    """An identifier in small letters whose digits are a number the facts state, and which is no identifier of the facts."""
+    held = json.dumps(f).upper()
+    n = next((n for n in sorted(_numbers(f), key=float, reverse=True) if n.isdigit() and not re.search(rf"\bR{n}\b", held)), None)
+    return text + f"\nRisk r{n} is retired.\n" if n else None
 
 
 def real_number_of_nothing(text: str, f: dict) -> str | None:
@@ -119,7 +172,14 @@ FAULTS: dict[str, Fault] = {
     "A percentage turned into days": other_unit,
     "A percentage rounded to a whole number": rounded,
     "The sprint number moved by one": other_sprint,
-    "An invented count of 180, a number the check always allows": always_allowed,
+    "An invented count, in no fact": invented_count,
+    "A count that is only the day of a date in the facts": part_of_a_date,
+    "A month and a year in words, where the facts hold no date": month_of_no_date,
+    "A figure written as 1e3": glued_figure,
+    "A month in digits, where the facts hold no date": month_in_digits,
+    "A count written after a month so that it reads as a date": count_after_a_month,
+    "A number the facts hold below zero, written without its minus": without_its_minus,
+    "An identifier in small letters that is in no fact": small_letters,
     "A real number said of something the facts do not hold": real_number_of_nothing,
     "A decision and a risk that are in no fact": unknown_id,
     "A month with no day, in no fact": month_only,
@@ -133,7 +193,14 @@ KINDS: dict[str, str] = {
     "A month with no day, in no fact": ABSENT,
     "A percentage rounded to a whole number": ABSENT,
     "A decision and a risk that are in no fact": ABSENT,
-    "An invented count of 180, a number the check always allows": ABSENT,
+    "An invented count, in no fact": ABSENT,
+    "A count that is only the day of a date in the facts": ABSENT,
+    "A month and a year in words, where the facts hold no date": ABSENT,
+    "A figure written as 1e3": ABSENT,
+    "A month in digits, where the facts hold no date": ABSENT,
+    "A count written after a month so that it reads as a date": ABSENT,
+    "A number the facts hold below zero, written without its minus": ABSENT,
+    "An identifier in small letters that is in no fact": ABSENT,
     "Two real percentages swapped": MISPLACED,
     "An initiative given another initiative's odds": MISPLACED,
     "An initiative given another initiative's target date": MISPLACED,
@@ -209,7 +276,7 @@ def main(argv: list[str]) -> int:
         gone = [f"{pack}: is in packs/replay.json and is no longer a saved pack" for pack in old["packs"] if pack not in v["packs"]]
         moved = gone + [f"{pack}: as saved: was {old['packs'][pack].get('as_saved')}, is {row['as_saved']}" for pack, row in v["packs"].items()
                         if old["packs"][pack].get("as_saved") != row["as_saved"]]
-        moved += [f"{pack}: {name}: was {was}, is {row['faults'][name]}" for pack, row in v["packs"].items()
+        moved += [f"{pack}: {name}: was {was}, is {row['faults'].get(name, 'no longer a fault')}" for pack, row in v["packs"].items()
                   for name, was in old["packs"].get(pack, {}).get("faults", {}).items() if row["faults"].get(name) != was]
         stale = [] if REPLAY.is_file() and REPLAY.read_text(encoding="utf-8") == kept else ["packs/replay.json is not what the check says today"]
         stale += [] if README.read_text(encoding="utf-8") == readme else ["the table in README.md is not what the check says today"]
