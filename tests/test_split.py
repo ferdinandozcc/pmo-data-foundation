@@ -59,7 +59,7 @@ def test_each_secret_is_in_one_job_and_the_model_runs_in_one_job():
         assert checkout["with"]["persist-credentials"] is False
 
 
-def test_the_model_is_given_three_tools_of_its_own_and_no_shell():
+def test_the_list_of_tools_the_model_is_allowed_names_no_shell_and_its_three_tools_read_the_frozen_facts():
     model = _step("draft", "Draft with Claude Code")
     tools = model["with"]["claude_args"].split('--allowedTools "')[1].split('"')[0].split(",")
     assert tools == ["Read", "Write", "mcp__pmo__check_grounding", "mcp__pmo__portfolio_health", "mcp__pmo__forecast_initiative"]
@@ -103,12 +103,12 @@ def test_the_last_job_takes_the_facts_from_the_first_and_never_from_the_job_with
     assert "needs.draft.outputs.drafter == 'model'" in _step("publish", "Pull request description")["env"]["DRAFTER"]
 
 
-def test_the_actions_that_carry_files_are_named_by_commit():
-    for job in JOBS:
-        for step in _steps(job):
-            uses = step.get("uses", "")
-            if uses.startswith(("actions/upload-artifact@", "actions/download-artifact@", "actions/setup-python@")):
-                assert len(uses.split("@")[1]) == 40, f"{uses} is named by a tag"
+def test_every_action_is_named_by_commit_and_the_pull_request_stages_this_pack_alone():
+    used = [step["uses"] for job in JOBS for step in _steps(job) if "uses" in step]
+    assert len(used) == 13 and all(len(u.split("@")[1]) == 40 for u in used), "an action named by a tag can change under the job"
+    paths = _step("publish", "Open the pull request")["with"]["add-paths"].splitlines()
+    assert paths == ["packs/${{ needs.build.outputs.date }}.md", "packs/${{ needs.build.outputs.date }}.facts.json", "data/*.json", "docs/index.html", "docs/steering-pack.md"]
+    assert FLOW["concurrency"] == {"group": "steering-pack", "cancel-in-progress": False}
 
 
 # ---- the hand-over tool
@@ -184,6 +184,9 @@ def test_an_archive_that_is_not_the_one_the_first_job_made_is_not_opened(built, 
     (("data/hard.json", tarfile.LNKTYPE, b""), "not a plain file"),
     (("data/pipe.json", tarfile.FIFOTYPE, b""), "not a plain file"),
     (("data/folder.json", tarfile.DIRTYPE, b""), "not a plain file"),
+    (("data/sparse.json", tarfile.GNUTYPE_SPARSE, b""), "not a plain file"),     # Python counts this one as a regular file
+    (("data/cont.json", tarfile.CONTTYPE, b""), "not a plain file"),
+    (("data/device.json", tarfile.CHRTYPE, b""), "not a plain file"),
     (("data/big.json", tarfile.REGTYPE, b"x" * (handoff.MEMBER_LIMIT + 1)), "larger"),
 ])
 def test_an_archive_with_anything_but_the_named_plain_files_writes_nothing(tmp_path, extra, why):
@@ -239,6 +242,10 @@ def test_every_saved_pack_is_taken_as_it_is(tmp_path):
     ("[the plan](javascript:alert(1))", "link"),
     ("[the plan](http://example.test/x)", "link"),
     ("[the plan](../.github/workflows/x.yml)", "link"),
+    ("See [the plan][1].\n\n[1]: http://example.test/x", "link"),               # a link written as a reference
+    ("<https://example.test/x>", "markup"),
+    ("Owner: <TBD>", "markup"),
+    ("Note glpat-AbCdEf0123456789xyz", "shaped like a key"),
 ])
 def test_a_pack_that_is_more_than_a_page_of_text_is_not_taken(tmp_path, text, why):
     with pytest.raises(handoff.Refused, match=why):
@@ -247,7 +254,8 @@ def test_a_pack_that_is_more_than_a_page_of_text_is_not_taken(tmp_path, text, wh
 
 
 def test_a_pack_may_say_less_than_and_link_to_an_https_address(tmp_path):
-    text = "# Weekly steering pack, sprint 13\n\nBilling: chance < 50%, p85 > target.\tSee [the board](https://example.test/b).\n"
+    text = ("# Weekly steering pack, sprint 13\n\nBilling: chance < 50%, p85 > target, P50<P85 and a<B.\tSee [the board](https://example.test/b) "
+            "and [the plan][1].\n\n[1]: https://example.test/p\n")
     assert handoff.admit(_pack(tmp_path, text), DAY, tmp_path / "third") == f"packs/{DAY}.md"
 
 
@@ -281,3 +289,21 @@ def test_the_command_says_why_in_one_line_and_calls_nothing(built, tmp_path, cap
     assert handoff.main(["admit", "--date", DAY, "--from", str(tmp_path / "none.md")], tmp_path / "third") == 1
     source = (ROOT / "tools/handoff.py").read_text(encoding="utf-8")
     assert not any(word in source for word in ("subprocess", "urllib", "requests", "anthropic", "datetime", "time.", "extractall", ".extract("))
+
+
+def test_a_refusal_names_the_line_and_never_prints_a_key(tmp_path):
+    with pytest.raises(handoff.Refused) as said:
+        handoff.admit(_pack(tmp_path, "One.\nTwo.\nBilling <b>bold</b>"), DAY, tmp_path / "third")
+    assert "line 3" in str(said.value) and "<b>" in str(said.value)
+    with pytest.raises(handoff.Refused) as said:
+        handoff.admit(_pack(tmp_path, "One.\nNote sk-ant-api03-AbCdEf0123456789"), DAY, tmp_path / "third")
+    assert "line 2" in str(said.value) and "AbCdEf" not in str(said.value)
+
+
+def test_a_folder_that_is_a_link_is_not_written_into(built, tmp_path, capsys):
+    data = handoff.bundle(DAY, built)
+    (tmp_path / "a.tar").write_bytes(data)
+    (tmp_path / "real").mkdir()
+    (tmp_path / "link").symlink_to(tmp_path / "real", target_is_directory=True)
+    assert handoff.main(["unbundle", "--date", DAY, "--from", str(tmp_path / "a.tar"), "--digest", _digest(data)], tmp_path / "link") == 1
+    assert "is a link" in capsys.readouterr().err and not any((tmp_path / "real").iterdir())

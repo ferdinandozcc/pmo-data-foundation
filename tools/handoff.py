@@ -36,9 +36,11 @@ DIGEST = re.compile(r"[0-9a-f]{64}")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 # Shapes of keys and tokens. The grounding check already refuses a token of letters and digits that is in no fact;
 # this is a plain second refusal with a message that says why.
-KEYS = re.compile(r"sk-ant-|sk-proj-|gh[pousr]_[A-Za-z0-9]|github_pat_|x-access-token|AKIA[0-9A-Z]{12}|xox[abprs]-|-----BEGIN|eyJ[A-Za-z0-9_-]{10,}\.")
-MARKUP = re.compile(r"<[A-Za-z/!?]")
-LINK = re.compile(r"\]\(\s*(?!https://)[^)]*\)|(?:javascript|vbscript):", re.I)
+KEYS = re.compile(r"sk-ant-|sk-proj-|gh[pousr]_[A-Za-z0-9]|github_pat_|glpat-|npm_[A-Za-z0-9]{20}|AIza[0-9A-Za-z_-]{20}|x-access-token|AKIA[0-9A-Z]{12}|xox[abprs]-|-----BEGIN|eyJ[A-Za-z0-9_-]{10,}\.")
+# A tag, a comment or a declaration. "chance < 50%" and "P50<P85" are text and pass.
+MARKUP = re.compile(r"<\s*/?\s*[A-Za-z][A-Za-z0-9:-]*(?:\s[^<>]*)?/?\s*>|<[A-Za-z][A-Za-z0-9+.-]*:[^<>\s]*>|<!|<\?")
+# A link written in line or as a reference has to go to an https address.
+LINK = re.compile(r"\]\(\s*(?!https://)[^)]*\)|^[ \t]*\[[^\]\n]+\]:[ \t]*(?!https://)\S|(?:javascript|vbscript):", re.I | re.M)
 HIDDEN = {"\u200b", "\u200c", "\u200d", "\u2060", "\ufeff", "\u00ad"}
 
 
@@ -84,7 +86,7 @@ def unbundle(data: bytes, digest: str, date: str, root: Path = ROOT) -> list[str
     found: dict[str, bytes] = {}
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
         for member in archive.getmembers():
-            if not member.isreg():
+            if member.type not in (tarfile.REGTYPE, tarfile.AREGTYPE) or member.sparse is not None:      # isreg() would let a sparse member through
                 raise Refused(f"{member.name} is not a plain file")
             if not _allowed(member.name, date) or member.name in found:
                 raise Refused(f"{member.name} is not among what the build hands on")
@@ -115,6 +117,10 @@ def _write(root: Path, name: str, content: bytes) -> None:
     path.write_bytes(content)
 
 
+def _line(text: str, found: re.Match[str]) -> int:
+    return text.count("\n", 0, found.start()) + 1
+
+
 def admit(source: Path, date: str, root: Path = ROOT) -> str:
     """Take the pack the model's job handed on, if it is one plain text file and nothing more than text."""
     if not source.exists() and not source.is_symlink():
@@ -133,12 +139,15 @@ def admit(source: Path, date: str, root: Path = ROOT) -> str:
     odd = sorted({f"U+{ord(c):04X}" for c in text if c not in "\n\t" and (unicodedata.category(c) in ("Cc", "Cf", "Co", "Cs", "Zl", "Zp") or c in HIDDEN)})
     if odd:
         raise Refused(f"the pack holds characters that are not text: {', '.join(odd[:8])}")
-    if KEYS.search(text):
-        raise Refused("the pack holds something shaped like a key or a token")
-    if MARKUP.search(text):
-        raise Refused("the pack holds markup, and a pack is text")
-    if LINK.search(text):
-        raise Refused("the pack holds a link that is not an https address")
+    found = KEYS.search(text)
+    if found:
+        raise Refused(f"line {_line(text, found)} of the pack holds something shaped like a key or a token")      # and it is not printed
+    found = MARKUP.search(text)
+    if found:
+        raise Refused(f"line {_line(text, found)} of the pack holds markup, and a pack is text: {found.group(0)[:40]}")
+    found = LINK.search(text)
+    if found:
+        raise Refused(f"line {_line(text, found)} of the pack holds a link that is not an https address: {found.group(0)[:40]}")
     name = f"packs/{date}.md"
     _write(root, name, text.encode("utf-8"))
     return name
@@ -155,6 +164,9 @@ def main(argv: list[str], root: Path = ROOT) -> int:
             cmd.add_argument("--digest", required=True)
     args = parser.parse_args(argv)
     try:
+        if root.is_symlink():
+            raise Refused("the folder to write into is a link")
+        root = root.resolve()
         if not DAY.fullmatch(args.date):
             raise Refused("the date of the pack is not a day")
         if args.what == "bundle":
