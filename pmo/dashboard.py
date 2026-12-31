@@ -40,6 +40,15 @@ def _ui(part):
     return f.read_text(encoding="utf-8") if f.exists() else ""
 
 
+def _pack_source(pack):
+    """One line on where the text under it comes from: a saved pack, or the template of the build."""
+    named = pack.get("source")
+    if named:
+        return (f"The text of <a style='color:#1d4a4f' href='{dx.REPO}{_e(named)}'>{_e(named)}</a>, drafted by a model from the facts "
+                "and published by the merge of its pull request.")
+    return "Written by the template from the facts of this build. No saved pack is on the page."
+
+
 def render(pack, target_split, ext=None):
     f, chk = pack["facts"], pack["check"]
     fl, q, pr = f["flow"], f["quality"], f["predictability"]
@@ -169,7 +178,8 @@ pre{{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:
 </div>
 {_decision_flag(ext)}<h2>RAID log (open items, ranked by probability × impact)</h2>
 <table><tr><th>ID</th><th>Type</th><th>Description</th><th>Owner</th><th>Score</th><th>Age</th><th>Plan item</th></tr>{raid_rows}</table>
-<h2>Steering pack draft {verdict}</h2>
+<h2>Steering pack {verdict}</h2>
+<div class="sub">{_pack_source(pack)}</div>
 <pre>{_e(pack['narrative'])}</pre>
 <div class="note" style="margin-top:6px">{_e(pack['review'])}</div>
 </section>

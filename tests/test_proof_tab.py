@@ -97,7 +97,7 @@ def test_without_the_kept_verdicts_there_is_no_tab_of_zeros():
 
 def test_render_refuses_a_kept_file_with_a_verdict_it_does_not_know(tmp_path, capsys):
     import shutil
-    for name in render.INPUTS:
+    for name in render.read_from(ROOT):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / name, tmp_path / name)
     shutil.copy(ROOT / render.PAGE, tmp_path / render.PAGE)

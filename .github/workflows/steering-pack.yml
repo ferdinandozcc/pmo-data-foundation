@@ -84,7 +84,14 @@ jobs:
       - name: Grounding gate (blocks the PR if any number is not in the data)
         run: |
           set -o pipefail
-          python check_packs.py packs/${{ steps.d.outputs.date }}.md | tee check.log
+          python check_packs.py --require-snapshots packs/${{ steps.d.outputs.date }}.md | tee check.log
+
+      # The page in the pull request has to show the pack that the merge approves, not the text the template wrote.
+      # Nothing is changed unless the page renders with the pack on it, and a failure here stops the job.
+      - name: Put this pack on the page
+        run: |
+          python tools/pack_to_page.py packs/${{ steps.d.outputs.date }}.md
+          python render.py --check
 
       - name: Pull request description
         env:
@@ -94,6 +101,8 @@ jobs:
             echo "Drafted by $DRAFTER."
             echo
             echo "**Review before merging.** Merging publishes the pack to Confluence and the refreshed dashboard to GitHub Pages."
+            echo
+            echo "The dashboard in this pull request shows the text of this pack."
             echo
             echo "### Grounding check"
             echo '```'; cat check.log; echo '```'
