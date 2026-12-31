@@ -29,12 +29,14 @@ GIT_KEPT = ("hooks", "config")        # of .git, what can run a command at the n
 
 
 def _entry(path: Path) -> str:
-    """What a path is, without following a link: its kind, whether it can be run, and its content or its target."""
+    """What a path is, without following a link: its kind, whether it can be run or has a second name, and its content or its target."""
     info = path.lstat()
     if stat.S_ISLNK(info.st_mode):
         return f"link to {os.readlink(path)}"
     if not stat.S_ISREG(info.st_mode):
         return "not a file"
+    if info.st_nlink > 1:
+        return f"shared {hashlib.sha256(path.read_bytes()).hexdigest()}"          # the same file under another name too
     runs = "runs" if info.st_mode & 0o111 else "data"
     return f"{runs} {hashlib.sha256(path.read_bytes()).hexdigest()}"
 

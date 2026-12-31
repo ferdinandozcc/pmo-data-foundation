@@ -121,6 +121,10 @@ def test_a_file_made_runnable_or_turned_into_a_folder_stops_the_run(repo, capsys
 def test_the_pack_itself_has_to_be_a_plain_file(repo, capsys):
     digest = _take(repo, capsys)
     (repo / PACK).parent.mkdir(parents=True, exist_ok=True)
+    os.link(repo / "packs/2030-12-30.md", repo / PACK)                     # a second name for a file that is already there
+    assert _prove(repo, digest) == 1 and "it changed: packs/2030-12-30.md" in capsys.readouterr().err
+    (repo / PACK).unlink()
+    (repo / PACK).parent.mkdir(parents=True, exist_ok=True)
     (repo / PACK).symlink_to(repo / "data/facts.json")
     assert _prove(repo, digest) == 1 and "has to be a plain file" in capsys.readouterr().err
     (repo / PACK).unlink()
@@ -157,7 +161,8 @@ def test_the_second_proof_lets_the_page_files_change_and_still_not_the_facts(rep
 
 
 def _run(step, repo, temp, outputs):
-    """Run a step of the workflow as the runner would, with its expressions filled in."""
+    """Run the text of a step with bash, its expressions filled in. This holds what the step's own lines do. It is not
+    the runner: no action runs here, and what an action does to the folder was seen only in the two runs on GitHub."""
     text = step["run"].replace("${{ steps.d.outputs.date }}", DAY)
     for key, value in outputs.items():
         text = text.replace("${{ steps.freeze.outputs." + key + " }}", value)
@@ -256,7 +261,9 @@ def test_the_step_with_a_model_in_it_is_given_no_jira_token_and_the_checkout_lea
 
 def test_the_self_check_in_the_job_is_started_with_the_frozen_facts():
     started = json.loads((ROOT / ".github/ci/mcp-ci.json").read_text(encoding="utf-8"))["mcpServers"]["pmo"]
-    assert started["env"] == {"PMO_FACTS": "data/facts.json"}, "set where the server is started, and no token beside it"
+    assert set(started["env"]) == {"PMO_FACTS", "PMO_SEEN"} and started["env"]["PMO_FACTS"] == "data/facts.json", "set where the server is started, and no token beside it"
+    shown = _step("Which facts the model's self-check read")["run"]
+    assert "sha256sum < data/facts.json" in shown and started["env"]["PMO_SEEN"] in shown
     assert "--mcp-config .github/ci/mcp-ci.json" in _step("Draft with Claude Code")["with"]["claude_args"]
 
 
@@ -268,10 +275,12 @@ def test_with_frozen_facts_the_self_check_reads_the_file_and_pulls_nothing(tmp_p
     facts.write_text(json.dumps({"sprint": 99, "frozen": True}), encoding="utf-8")
     monkeypatch.setenv("PMO_FACTS", str(facts))
     monkeypatch.setenv("PMO_SOURCE", "jira")
+    monkeypatch.setenv("PMO_SEEN", str(tmp_path / "seen"))
     monkeypatch.setattr(server, "_portfolio", lambda: pytest.fail("the frozen facts were set and the portfolio was built again"))
     server._facts.cache_clear()
     try:
         assert server._facts() == {"sprint": 99, "frozen": True}
+        assert (tmp_path / "seen").read_text(encoding="utf-8") == freeze.digest(facts.read_text(encoding="utf-8"))[:12], "it says which facts it read"
         server._facts.cache_clear()
         monkeypatch.setenv("PMO_FACTS", "data/facts.json")       # as the job sets it: read from the repository, wherever the server was started
         monkeypatch.chdir(tmp_path)

@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "pmo": { "command": "python", "args": ["-m", "pmo_mcp.server"], "env": { "PMO_FACTS": "data/facts.json" } }
+    "pmo": { "command": "python", "args": ["-m", "pmo_mcp.server"], "env": { "PMO_FACTS": "data/facts.json", "PMO_SEEN": "/tmp/pmo-self-check" } }
   }
 }

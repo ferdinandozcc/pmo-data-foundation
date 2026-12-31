@@ -120,6 +120,14 @@ jobs:
           echo "${{ steps.freeze.outputs.prover }}  $RUNNER_TEMP/freeze.py" | sha256sum --check --quiet
           python -I "$RUNNER_TEMP/freeze.py" prove --root . --from "$RUNNER_TEMP/frozen.json" --digest "${{ steps.freeze.outputs.digest }}" --only packs/${{ steps.d.outputs.date }}.md --wrote packs/${{ steps.d.outputs.date }}.md
 
+      # For the eye of whoever reads the log, since the action hides the session. The two lines should agree. It
+      # is not a control: a process that could write the facts could write this file.
+      - name: Which facts the model's self-check read
+        if: steps.key.outputs.has == 'yes'
+        run: |
+          echo "the gate reads   $(sha256sum < data/facts.json | cut -c1-12)"
+          echo "the self-check read $(head -c 12 /tmp/pmo-self-check 2>/dev/null || echo nothing, or it was never called)"
+
       # The logs of the steps below are written outside the folder, at a path removed first, so a link left at the
       # place of a log cannot turn a write of the log into a write of the facts.
       - name: Grounding gate (blocks the PR if any number is not in the data)

@@ -12,6 +12,7 @@ a chat match the numbers in the forum. Tools are read-only.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from functools import lru_cache
@@ -61,7 +62,14 @@ def _facts() -> dict[str, Any]:
     frozen = os.getenv("PMO_FACTS")
     if frozen:
         at = Path(frozen)
-        return json.loads((at if at.is_absolute() else Path(__file__).resolve().parent.parent / at).read_text(encoding="utf-8"))
+        text = (at if at.is_absolute() else Path(__file__).resolve().parent.parent / at).read_text(encoding="utf-8")
+        seen = os.getenv("PMO_SEEN")
+        if seen:                      # for the owner's eye in the job log: which facts this process read. Not a control.
+            try:
+                Path(seen).write_text(hashlib.sha256(text.encode("utf-8")).hexdigest()[:12], encoding="utf-8")
+            except OSError:
+                pass
+        return json.loads(text)
     return json.loads(json.dumps(facts(_portfolio()), default=str))
 
 
