@@ -30,6 +30,18 @@ def facts_for(pack: Path, require_snapshot: bool = False) -> dict | None:
     return json.loads((snapshot if snapshot.exists() else Path("data/facts.json")).read_text())
 
 
+def to_read(result: dict) -> None:
+    """What the pack says of one initiative that the forecast does not. It does not fail the pack. A person reads it."""
+    entries = result.get("to_read", [])
+    if entries:
+        print(f"  WARN: {len(entries)} to read before merging. The check passed and these stop nothing.")
+    for e in entries:
+        if e["kind"] == "not read":
+            print(f"  WARN line {e['line']}: not checked, {e['why']}: \"{e['sentence']}\"")
+        else:
+            print(f"  WARN line {e['line']}: {e['initiative']}, {e['kind']} written as {e['said']}, the forecast says {e['facts']}: \"{e['sentence']}\"")
+
+
 def main(paths: list[str]) -> int:
     strict = "--require-snapshots" in paths
     paths = [p for p in paths if p != "--require-snapshots"]
@@ -40,6 +52,7 @@ def main(paths: list[str]) -> int:
     for memo in memos:
         result = check(memo.read_text(), json.loads(memo.with_suffix(".facts.json").read_text()), full_pack=False)
         print(f"{memo}: {'PASS' if result['passed'] else 'FAIL'} {json.dumps(result)}")
+        to_read(result)
         failed += not result["passed"]
     for pack in packs:
         facts = facts_for(pack, strict)
@@ -49,6 +62,7 @@ def main(paths: list[str]) -> int:
             continue
         result = check(pack.read_text(), facts)
         print(f"{pack}: {'PASS' if result['passed'] else 'FAIL'} {json.dumps(result)}")
+        to_read(result)
         failed += not result["passed"]
     return 1 if failed else 0
 

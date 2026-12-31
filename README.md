@@ -83,30 +83,40 @@ The check compares the numbers and dates in a pack with the facts. It cannot tel
 <!-- boundary:start -->
 Measured on 7 saved packs, the newest 2026-12-28, by `python replay.py`. Do not edit by hand.
 
-| Fault made in a saved pack | Packs where it could be made | Caught | Missed |
-|---|---|---|---|
-| Two real percentages swapped | 7 | 0 | 7 |
-| An initiative given another initiative's odds | 7 | 0 | 7 |
-| An initiative given another initiative's target date | 7 | 0 | 7 |
-| An off-track initiative called on track | 7 | 0 | 7 |
-| The line of an off-track initiative left out | 7 | 1 | 6 |
-| A percentage turned into days | 7 | 0 | 7 |
-| A percentage rounded to a whole number | 7 | 7 | 0 |
-| The sprint number moved by one | 7 | 0 | 7 |
-| An invented count, in no fact | 7 | 7 | 0 |
-| A count that is only the day of a date in the facts | 7 | 7 | 0 |
-| A month and a year in words, where the facts hold no date | 7 | 7 | 0 |
-| A figure written as 1e3 | 7 | 7 | 0 |
-| A month in digits, where the facts hold no date | 7 | 7 | 0 |
-| A count written after a month so that it reads as a date | 7 | 7 | 0 |
-| A number the facts hold below zero, written without its minus | 7 | 7 | 0 |
-| An identifier in small letters that is in no fact | 7 | 7 | 0 |
-| A real number said of something the facts do not hold | 7 | 0 | 7 |
-| A decision and a risk that are in no fact | 7 | 7 | 0 |
-| A month with no day, in no fact | 7 | 7 | 0 |
-| An invented percentage | 7 | 7 | 0 |
+| Fault made in a saved pack | Packs where it could be made | Refused | Flagged for a person | Passed |
+|---|---|---|---|---|
+| Two real percentages swapped | 7 | 0 | 7 | 0 |
+| An initiative given another initiative's odds | 7 | 0 | 7 | 0 |
+| An initiative given another initiative's target date | 7 | 0 | 7 | 0 |
+| An off-track initiative called on track | 7 | 0 | 7 | 0 |
+| The line of an off-track initiative left out | 7 | 1 | 0 | 6 |
+| A percentage turned into days | 7 | 0 | 0 | 7 |
+| A percentage rounded to a whole number | 7 | 7 | 0 | 0 |
+| The sprint number moved by one | 7 | 0 | 0 | 7 |
+| The chance of an initiative replaced by its own count of remaining items | 7 | 0 | 7 | 0 |
+| The target date of an initiative replaced by its own P50 date | 7 | 0 | 7 | 0 |
+| Two initiatives in one sentence, each with the other's chance | 7 | 0 | 7 | 0 |
+| An initiative named by its identifier, with another's chance | 7 | 0 | 7 | 0 |
+| Another initiative's target, written after a colon | 7 | 0 | 7 | 0 |
+| Another initiative's chance, written as per cent | 7 | 0 | 7 | 0 |
+| Another initiative's P85 date, written as is due | 7 | 0 | 7 | 0 |
+| Another initiative's chance, in a sentence that says only it | 7 | 0 | 7 | 0 |
+| Another initiative's target, written as is due | 7 | 0 | 0 | 7 |
+| Another initiative's status, said with remains | 7 | 0 | 7 | 0 |
+| An invented count, in no fact | 7 | 7 | 0 | 0 |
+| A count that is only the day of a date in the facts | 7 | 7 | 0 | 0 |
+| A month and a year in words, where the facts hold no date | 7 | 7 | 0 | 0 |
+| A figure written as 1e3 | 7 | 7 | 0 | 0 |
+| A month in digits, where the facts hold no date | 7 | 7 | 0 | 0 |
+| A count written after a month so that it reads as a date | 7 | 7 | 0 | 0 |
+| A number the facts hold below zero, written without its minus | 7 | 7 | 0 | 0 |
+| An identifier in small letters that is in no fact | 7 | 7 | 0 | 0 |
+| A real number said of something the facts do not hold | 7 | 0 | 0 | 7 |
+| A decision and a risk that are in no fact | 7 | 7 | 0 | 0 |
+| A month with no day, in no fact | 7 | 7 | 0 | 0 |
+| An invented percentage | 7 | 7 | 0 | 0 |
 
-7 of the 7 saved packs pass as they were written. From them 140 wrong copies were made, one fault each. The check caught 85 and missed 55. The faults were written by the person who wrote the check, so real mistakes may be missed more often than this.
+7 of the 7 saved packs pass as they were written, 0 of them with something flagged. From them 210 wrong copies were made, one fault each. The check refused 85, flagged 91 for the person who merges and let 34 pass with nothing said. 53 true lines were also added, one to a copy, and 0 of them raised a wrong alarm. A flag stops nothing, and what is not flagged has not been found right. It has only not been read. The faults and the true lines were written by the person who wrote the check and by its reviewers, so real mistakes may be missed more often than this.
 <!-- boundary:end -->
 
 The verdict on every saved pack and every faulty copy is kept in [packs/replay.json](packs/replay.json). A change to the check that moves one of them fails CI until the new verdicts are committed, so the before and after can be read in the pull request.

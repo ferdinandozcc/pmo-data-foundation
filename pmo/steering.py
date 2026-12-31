@@ -7,6 +7,7 @@ import json
 import os
 import re
 
+from . import claims
 from . import metrics as m
 from .forecast import forecast
 from .model import REVIEW
@@ -264,8 +265,11 @@ def check(narrative, f, full_pack=True):
         elif value not in stated or (not sign and value in only_negative):
             loose.add(n)                                     # in no fact, or in the facts only below zero and written without its minus
     ungrounded = sorted(set(bad) | set(words) | set(periods) | set(tokens) | loose)
+    # What the pack says of one initiative that is not what the forecast says of it. It is listed for the person who
+    # merges and does not refuse the pack. The key is there only when there is something to read.
+    to_read = claims.read(narrative, f)
     if not full_pack:
-        return {"passed": not ungrounded, "ungrounded_numbers": ungrounded}
+        return {"passed": not ungrounded, "ungrounded_numbers": ungrounded} | ({"to_read": to_read} if to_read else {})
     must = [x["name"] for x in f.get("forecast") or [] if x["status"] in ("off track", "at risk")]
     missing = [n for n in must if n.lower() not in narrative.lower()]
     top = (f.get("raid") or [None])[0]                    # the top risk is covered by its identifier or by the opening of its description
@@ -277,6 +281,8 @@ def check(narrative, f, full_pack=True):
            "top_risk_missing": top_missing}
     if open_decisions:
         out["missing_decisions"] = missing_decisions
+    if to_read:
+        out["to_read"] = to_read
     return out
 
 
