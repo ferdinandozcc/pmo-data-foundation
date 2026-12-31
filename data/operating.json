@@ -578,7 +578,7 @@
   }
  ],
  "decisions": {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-31",
   "decisions": [
    {
     "id": "D1",
@@ -604,7 +604,7 @@
     "done": null,
     "decision": "D1",
     "state": "overdue",
-    "days_overdue": 10
+    "days_overdue": 13
    },
    {
     "id": "D1.1",
@@ -958,23 +958,23 @@
     "risk": "minimal",
     "risk_reason": null,
     "personal_data": false,
-    "cost_eur_month": 1.03,
+    "cost_eur_month": 1.18,
     "cost_basis": "measured cost per approved pack, times 4 weekly packs",
     "effect": {
      "kind": "runs",
-     "runs": 16,
-     "succeeded": 14,
-     "failed": 2,
-     "cost_usd": 3.12,
-     "per_output_usd": 0.28,
-     "outputs": 11,
-     "output_evidence": "pull requests #9, #18, #36, #38, #43, #47, #50, #51, #52, #54, #64, merged after review",
+     "runs": 20,
+     "succeeded": 17,
+     "failed": 3,
+     "cost_usd": 3.89,
+     "per_output_usd": 0.32,
+     "outputs": 12,
+     "output_evidence": "pull requests #9, #18, #36, #38, #43, #47, #50, #51, #52, #54, #64, #68, merged after review",
      "first": "2026-12-08",
-     "last": "2026-12-21",
+     "last": "2026-12-31",
      "links": [
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/50830663002",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/49494248585",
-      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/49439431420"
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/52960599371",
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/52953432674",
+      "https://github.com/ferdinandozcc/pmo-data-foundation/actions/runs/52952289366"
      ]
     },
     "controls_required": [
@@ -1058,7 +1058,7 @@
    "Keep": 2,
    "No model needed": 1
   },
-  "spend_eur_month": 2252.5,
+  "spend_eur_month": 2252.65,
   "held": [
    "AI3",
    "AI5"
@@ -1077,6 +1077,6 @@
   "usd_to_eur": 0.92,
   "note": "The register of every AI use in the portfolio. Fictional company data, except the PMO's own runs, which are real. Data must stay in the EU only where a use touches personal data.",
   "runs_source": "GitHub Actions logs of this repository: the cost and turns Claude Code reports at the end of each run",
-  "runs_refreshed": "2026-12-28"
+  "runs_refreshed": "2026-12-31"
  }
 }
