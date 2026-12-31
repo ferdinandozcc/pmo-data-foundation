@@ -57,7 +57,7 @@ def who_decides(pack: Path, facts: dict) -> None:
     entries = deciders.who_decides(pack.read_text(), facts, things)
     if entries:
         tally = ", ".join(f"{n} {word}" for word, n in deciders.counts(entries).items() if n)
-        print(f"  WHO DECIDES, by the map ({tally}). The check passed and these stop nothing.")
+        print(f"  WHO DECIDES, by the map ({tally}). Owners are compared for risks only. These stop nothing.")
     for line in deciders.said(entries):
         print(f"  WHO DECIDES {line}")
 

@@ -6,7 +6,12 @@ confirmed that. This reads the lines under "Decisions needed", finds what each o
 beside what the map says.
 
 Three rules. The facts win on who owns a thing and on whether it exists. The map wins on who decides. Where the two
-differ on a field they share, both are listed and neither is chosen.
+differ on who owns a thing, both are listed and neither is chosen, and that is said beside how far the decider is
+settled, not in its place.
+
+The facts hold an owner for a risk and for nothing else, so an owner is compared for risks only. A risk the map does
+not hold is read by way of its initiative. That is a stand-in and is printed as one: who decides about a piece of
+work is not always who decides about a risk to it.
 
 Nothing here refuses a pack. The result is a list for the person who merges. A line names a thing only by an identifier
 the facts hold or by a name the facts or the map hold, and what a line says about who decides is never taken from the
@@ -18,11 +23,12 @@ import re
 
 SCHEMA = 1
 STATES = ("confirmed", "proposed")                  # what a map may say of a decider it names
+DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 KINDS = ("number", "work", "team", "data")
 HEAD = re.compile(r"^\s*(?:#+\s*|\*\*)?decisions?\s+needed\b[^\n]*$", re.I | re.M)
 BULLET = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*\S)\s*$")
 IDENT = re.compile(r"(?<![A-Za-z0-9.-])([A-Z]{1,3}\d{1,4})(?![A-Za-z0-9]|[.-]\d)")
-MOST = 6                                            # a line that names more than this is not read
+MOST = 6                                            # of what a line names, this many are read and the rest are counted
 SHOWN = 160
 
 
@@ -37,6 +43,7 @@ def read(doc: object) -> dict[str, dict]:
     if doc.get("fictional") is not True and doc.get("fictional") is not False:
         raise Unreadable("it does not say whether the company is fictional")
     things: dict[str, dict] = {}
+    taken: dict[str, str] = {}
     for t in doc.get("things") if isinstance(doc.get("things"), list) else [None]:
         if not isinstance(t, dict) or set(t) != {"id", "kind", "name", "also", "owned_by", "decided_by", "state", "confirmed_on", "confirms"}:
             raise Unreadable("a thing does not have exactly the fields of the schema")
@@ -48,9 +55,12 @@ def read(doc: object) -> dict[str, dict]:
                 raise Unreadable(f"{t['id']}: {key} is neither a line of text nor empty")
         if (t["decided_by"] is None) != (t["state"] is None) or (t["state"] is not None and t["state"] not in STATES):
             raise Unreadable(f"{t['id']}: a decider has a state, confirmed or proposed, and no decider has none")
-        if (t["state"] == "confirmed") != (t["confirmed_on"] is not None):
-            raise Unreadable(f"{t['id']}: confirmed has a day, and nothing else has one")
-        things[t["id"]] = t
+        if (t["state"] == "confirmed") != (t["confirmed_on"] is not None) or (t["confirmed_on"] and not DAY.fullmatch(t["confirmed_on"])):
+            raise Unreadable(f"{t['id']}: confirmed has a day written as YYYY-MM-DD, and nothing else has one")
+        for key in {x.casefold() for x in (t["id"], t["name"], *t["also"])}:
+            if taken.setdefault(key, t["id"]) != t["id"]:
+                raise Unreadable(f"two things answer to the same name: {key[:40]}")
+        things[t["id"]] = {**t, "also": list(t["also"])}
     return things
 
 
@@ -81,7 +91,7 @@ def known(facts: dict) -> dict[str, dict]:
             out[x["id"]] = {"kind": x.get("kind") or "risk", "name": None, "owner": x.get("owner"), "of": x.get("initiative")}
     for x in (facts.get("decision_log") or {}).get("decisions") or []:
         if x.get("id"):
-            out[x["id"]] = {"kind": "decision", "name": None, "owner": x.get("decided_by"), "of": None}
+            out[x["id"]] = {"kind": "decision", "name": None, "owner": None, "of": None}       # who took it is not who owns it
     for name in facts.get("capacity") or {}:
         out.setdefault(name, {"kind": "team", "name": name, "owner": None, "of": None})
     return out
@@ -128,10 +138,10 @@ def who_decides(pack: str, facts: dict, things: dict[str, dict]) -> list[dict]:
         entry: dict = {"line": number, "text": _shown(text), "names": []}
         if not idents:
             entry["note"] = "names nothing the facts or the map know"
-        elif len(idents) > MOST:
-            entry["note"] = f"names {len(idents)} things, which is more than is read in one line"
         else:
-            entry["names"] = [_one(ident, here, in_map) for ident in idents]
+            entry["names"] = [_one(ident, here, in_map) for ident in idents[:MOST]]
+            if len(idents) > MOST:
+                entry["note"] = f"names {len(idents)} things. The first {MOST} are read and {len(idents) - MOST} are not"
         out.append(entry)
     return out
 
@@ -148,43 +158,46 @@ def _one(ident: str, here: dict[str, dict], in_map: dict[str, dict]) -> dict:
            "confirms": found["confirms"] if found else None}
     if found is None:
         one["state"] = "not in the map"
-    elif through is None and fact["owner"] and found["owned_by"] and fact["kind"] != "decision" and fact["owner"] != found["owned_by"]:
-        one["state"] = "in conflict"
     elif found["decided_by"] is None:
         one["state"] = "nobody named"
     else:
         one["state"] = found["state"]
-    one["asks_another"] = bool(one["state"] in STATES and fact["owner"] and fact["kind"] != "decision" and fact["owner"] != found["decided_by"])
+    # The owner is compared only where both name the same thing: a risk the map holds itself. By way of its initiative
+    # the map's owner is the owner of the work, which is another thing than the owner of the risk.
+    one["owner_differs"] = bool(found and through is None and fact["owner"] and found["owned_by"] and fact["owner"] != found["owned_by"])
+    one["asks_another"] = bool(one["state"] in STATES and fact["owner"] and fact["owner"] != found["decided_by"])
     return one
 
 
 def said(entries: list[dict]) -> list[str]:
-    """The entries as lines for the person who merges, the ones that change what to do first."""
+    """The entries as lines for the person who merges. What a line of the pack says is printed only where nothing in it was read."""
     out = []
     for e in entries:
         if "note" in e:
             out.append(f"line {e['line']}: {e['note']}: \"{e['text']}\"")
         for n in e["names"]:
-            what = n["thing"] + (f" (through {n['through']})" if n["through"] else "")
+            what = n["thing"] + (f", read by way of {n['through']} because the map does not hold it" if n["through"] else "")
             if n["state"] == "not in the map":
                 tail = "the map does not hold it"
-            elif n["state"] == "in conflict":
-                tail = f"the facts say {n['owner']} owns it and the map says {n['map_owner']}. Neither is taken"
             elif n["state"] == "nobody named":
                 tail = "the map names nobody who decides" + (f". {n['confirms']} could say" if n["confirms"] else "")
+            elif n["state"] == "confirmed":
+                tail = f"{n['decides']} decides, confirmed"
             else:
-                settled = "confirmed" if n["state"] == "confirmed" else "proposed, not confirmed" + (f" by {n['confirms']}" if n["confirms"] else "")
-                tail = f"{n['decides']} decides ({settled})"
-                if n["asks_another"]:
-                    tail += f". The facts name {n['owner']} as owner, which is another role"
-            out.append(f"line {e['line']}: {what}, {tail}")
+                tail = f"{n['decides']} decides, proposed and not confirmed"
+            if n["asks_another"]:
+                tail += f". The facts name {n['owner']} as its owner, which is another role"
+            if n["owner_differs"]:
+                tail += f". Owner differs: the facts say {n['owner']} and the map says {n['map_owner']}, and neither is taken"
+            out.append(f"line {e['line']}: {what}: {tail}")
     return out
 
 
 def counts(entries: list[dict]) -> dict[str, int]:
-    tally = {"confirmed": 0, "proposed": 0, "nobody named": 0, "in conflict": 0, "not in the map": 0, "not read": 0}
+    tally = {"confirmed": 0, "proposed": 0, "nobody named": 0, "not in the map": 0, "owner differs": 0, "not read": 0}
     for e in entries:
         tally["not read"] += "note" in e
         for n in e["names"]:
             tally[n["state"]] += 1
+            tally["owner differs"] += n["owner_differs"]
     return tally
