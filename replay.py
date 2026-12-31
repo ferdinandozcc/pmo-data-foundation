@@ -178,14 +178,69 @@ def true_with_counts(text: str, f: dict) -> str | None:
     return text + f"\n{_true(f['forecast'][0])} in sprint {f['sprint']}, with {f['flow']['wip_items']} items in progress.\n"
 
 
-def true_with_another_by_identifier(text: str, f: dict) -> str | None:
+def true_with_what_it_waits_on(text: str, f: dict) -> str | None:
+    """An initiative that the forecast says waits on another, with that other's own target after its identifier."""
+    a = next((x for x in f["forecast"] if x.get("waits_for")), None)
+    b = next((x for x in f["forecast"] if a and x["initiative"] == a["waits_for"]), None)
+    return text + f"\n{_true(a)}. It waits on {b['initiative']}, target {b['target']}.\n" if b else None
+
+
+def true_two_with_a_semicolon(text: str, f: dict) -> str | None:
     a, b = f["forecast"][0], f["forecast"][1]
-    return text + f"\n{_true(a)}. It waits on {b['initiative']}, target {b['target']}.\n"
+    return text + f"\n{_true(a)}; {_true(b)}.\n"
 
 
-def true_with_a_status_word_of_something_else(text: str, f: dict) -> str | None:
-    x = next((x for x in f["forecast"] if x["status"] == "off track"), None)
-    return text + f"\n{x['name']} puts the release at risk, with a {x['on_time_probability_pct']}% chance of meeting {x['target']}.\n" if x else None
+def true_with_the_status_of_another(text: str, f: dict) -> str | None:
+    a, b = f["forecast"][0], f["forecast"][1]
+    return text + f"\n{_true(a)}; {b['name']} is {b['status']}.\n"
+
+
+def true_with_a_review_date(text: str, f: dict) -> str | None:
+    d = f["decision_log"]["decisions"][0]
+    return text + f"\n{_true(f['forecast'][0])}; the forum meeting {d['review_date']} will review {d['id']}.\n"
+
+
+def true_unlike_another(text: str, f: dict) -> str | None:
+    a, b = f["forecast"][0], f["forecast"][1]
+    return text + f"\n{_true(a)}, unlike {b['name']}.\n"
+
+
+# Faults in other wordings, from the second review. Each says of one initiative what the forecast says of another.
+def _pair(f: dict, field: str):
+    return next(((a, b) for a in f["forecast"] for b in f["forecast"] if a[field] != b[field]), None)
+
+
+def status_with_remains(text: str, f: dict) -> str | None:
+    pair = _pair(f, "status")
+    return text + f"\n{pair[0]['name']} remains {pair[1]['status']}.\n" if pair else None
+
+
+def target_after_a_colon(text: str, f: dict) -> str | None:
+    pair = _pair(f, "target")
+    return text + f"\n{pair[0]['name']} target date: {pair[1]['target']}.\n" if pair else None
+
+
+def chance_in_words(text: str, f: dict) -> str | None:
+    pair = _pair(f, "on_time_probability_pct")
+    return text + f"\n{pair[0]['name']} has a chance of {pair[1]['on_time_probability_pct']} per cent.\n" if pair else None
+
+
+def p85_is_due(text: str, f: dict) -> str | None:
+    pair = _pair(f, "p85")
+    return text + f"\n{pair[0]['name']} P85 is due {pair[1]['p85']}.\n" if pair else None
+
+
+def said_of_it(text: str, f: dict) -> str | None:
+    pair = _pair(f, "on_time_probability_pct")
+    if not pair:
+        return None
+    a, b = pair
+    return text + f"\n{a['name']} is {a['status']}. It has a {b['on_time_probability_pct']}% chance of meeting {a['target']}.\n"
+
+
+def target_as_is_due(text: str, f: dict) -> str | None:
+    pair = _pair(f, "target")
+    return text + f"\n{pair[0]['name']} is due {pair[1]['target']}.\n" if pair else None
 
 
 def true_template(text: str, f: dict) -> str | None:
@@ -249,6 +304,12 @@ FAULTS: dict[str, Fault] = {
     "The target date of an initiative replaced by its own P50 date": own_other_date,
     "Two initiatives in one sentence, each with the other's chance": two_in_one_sentence,
     "An initiative named by its identifier, with another's chance": by_identifier,
+    "Another initiative's target, written after a colon": target_after_a_colon,
+    "Another initiative's chance, written as per cent": chance_in_words,
+    "Another initiative's P85 date, written as is due": p85_is_due,
+    "Another initiative's chance, in a sentence that says only it": said_of_it,
+    "Another initiative's target, written as is due": target_as_is_due,
+    "Another initiative's status, said with remains": status_with_remains,
     "An invented count, in no fact": invented_count,
     "A count that is only the day of a date in the facts": part_of_a_date,
     "A month and a year in words, where the facts hold no date": month_of_no_date,
@@ -266,8 +327,11 @@ FAULTS: dict[str, Fault] = {
 TRUE: dict[str, Fault] = {
     "A true line with a team's load beside it": true_with_a_team_load,
     "A true line with the sprint and the work in progress": true_with_counts,
-    "A true line, then another initiative by its identifier with its own date": true_with_another_by_identifier,
-    "A true line where at risk is said of something else": true_with_a_status_word_of_something_else,
+    "A true line, then the initiative it waits on by its identifier with its own date": true_with_what_it_waits_on,
+    "Two true lines joined by a semicolon": true_two_with_a_semicolon,
+    "A true line, then the true status of another initiative": true_with_the_status_of_another,
+    "A true line, then the date a decision is reviewed": true_with_a_review_date,
+    "A true line that ends by naming another initiative": true_unlike_another,
     "The text the template writes from the same facts": true_template,
 }
 WRITTEN_BY = "code in replay.py, by the author of the check"
@@ -296,6 +360,12 @@ KINDS: dict[str, str] = {
     "The target date of an initiative replaced by its own P50 date": MISPLACED,
     "Two initiatives in one sentence, each with the other's chance": MISPLACED,
     "An initiative named by its identifier, with another's chance": MISPLACED,
+    "Another initiative's target, written after a colon": MISPLACED,
+    "Another initiative's chance, written as per cent": MISPLACED,
+    "Another initiative's P85 date, written as is due": MISPLACED,
+    "Another initiative's chance, in a sentence that says only it": MISPLACED,
+    "Another initiative's target, written as is due": MISPLACED,
+    "Another initiative's status, said with remains": WORDS,
     "An off-track initiative called on track": WORDS,
     "The line of an off-track initiative left out": WORDS,
 }
@@ -318,7 +388,7 @@ def verdicts(only: set[str] | None = None) -> dict:
         if only is not None and pack.name not in only:
             continue
         text, facts = pack.read_text(encoding="utf-8"), json.loads(pack.with_suffix(".facts.json").read_text(encoding="utf-8"))
-        row = {"as_saved": "passed" if check(text, facts)["passed"] else "refused", "faults": {}, "true_lines": {}}
+        row = {"as_saved": verdict(check(text, facts)), "faults": {}, "true_lines": {}}
         for name, make in FAULTS.items():
             try:
                 broken = make(text, facts)
@@ -341,7 +411,7 @@ def verdicts(only: set[str] | None = None) -> dict:
 def counts(v: dict) -> tuple[int, int, int, int]:
     """Saved packs that pass, faulty copies made, the ones flagged for a person, and the ones that passed with nothing said."""
     got = [g for row in v["packs"].values() for g in row["faults"].values()]
-    return (sum(row["as_saved"] == "passed" for row in v["packs"].values()), sum(g != "could not be made" for g in got),
+    return (sum(row["as_saved"] != "refused" for row in v["packs"].values()), sum(g != "could not be made" for g in got),
             got.count("flagged"), got.count("passed"))
 
 
@@ -363,9 +433,11 @@ def table(v: dict) -> str:
         lines.append(f"| {name} | {sum(g != 'could not be made' for g in got)} | {got.count('refused')} | {got.count('flagged')} | {got.count('passed')} |")
     ok, made, flagged, through = counts(v)
     true, alarms = true_counts(v)
-    lines += ["", (f"{ok} of the {len(packs)} saved packs pass as they were written. From them {made} wrong copies were made, one fault each. "
+    listed = sum(row["as_saved"] == "flagged" for row in packs.values())
+    lines += ["", (f"{ok} of the {len(packs)} saved packs pass as they were written, {listed} of them with something flagged. From them {made} wrong copies were made, one fault each. "
                    f"The check refused {made - flagged - through}, flagged {flagged} for the person who merges and let {through} pass with nothing said. "
                    f"{true} true lines were also added, one to a copy, and {alarms} of them raised a wrong alarm. "
+                   "A flag stops nothing, and what is not flagged has not been found right. It has only not been read. "
                    "The faults and the true lines were written by the person who wrote the check and by its reviewers, "
                    "so real mistakes may be missed more often than this."), END]
     return "\n".join(lines)

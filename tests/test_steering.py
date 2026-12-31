@@ -193,7 +193,12 @@ def test_what_a_sentence_says_of_one_initiative_is_read_against_its_own_line_of_
 
 def test_a_sentence_that_cannot_be_told_apart_is_reported_and_never_taken_as_right():
     both = "Billing has a 56% chance of meeting 2031-02-05; Pricing engine has a 0% chance of meeting 2031-03-19."
-    assert _read(both) == [("not read", None, None, None)]
+    assert _read(both) == [("chance", "Billing", "56", 0), ("chance", "Pricing engine", "0", 56)], "each clause is read for the initiative it names"
+    assert _read("Off track: Billing and Pricing engine.") == [("not read", None, None, None)], "a status at the head of two names belongs to neither"
+    assert _read("Billing is off track. It has a 56% chance of meeting 2031-02-05.") == [("not read", None, None, None)], "a claim said of it is not guessed at"
+    from pmo import claims
+    assert claims.read("Off track: Billing and Pricing engine.", _forecast()) == [
+        {"line": 1, "kind": "not read", "why": "it names Billing and Pricing engine", "sentence": "Off track: Billing and Pricing engine."}]
     assert _read("Billing and Pricing engine both slipped.") == [], "with no claim of a known kind there is nothing to read"
     assert _read("Billing scale-out has a 97% chance of meeting 2031-05-01.") == [], "a name inside a longer name is the longer one"
     assert _read("Billing scale-out has a 0% chance of meeting 2031-05-01.") == [("chance", "Billing scale-out", "0", 97)]
@@ -215,7 +220,8 @@ def test_what_is_read_is_listed_and_does_not_refuse_the_pack():
     text = "Off track: Billing has a 56% chance of meeting 2031-02-05. At risk: Pricing engine has a 56% chance of meeting 2031-03-19. R9."
     got = steering.check(text, f)
     assert got["passed"] and got["ungrounded_numbers"] == []
-    assert got["to_read"] == [{"line": 1, "kind": "chance", "initiative": "Billing", "said": "56", "facts": 0}]
+    assert got["to_read"] == [{"line": 1, "kind": "chance", "initiative": "Billing", "said": "56", "facts": 0,
+                               "sentence": "Off track: Billing has a 56% chance of meeting 2031-02-05."}]
     assert steering.check(text, f, full_pack=False) == {"passed": True, "ungrounded_numbers": [], "to_read": got["to_read"]}
     clean = steering.check(text.replace("a 56% chance of meeting 2031-02-05", "a 0% chance of meeting 2031-02-05"), f)
     assert clean["passed"] and "to_read" not in clean
@@ -229,11 +235,59 @@ def test_the_pack_check_prints_what_to_read_and_still_passes(tmp_path, capsys, m
     (tmp_path / "2031-01-06.facts.json").write_text(json.dumps(f), encoding="utf-8")
     assert steering.check((tmp_path / "2031-01-06.md").read_text(), f)["passed"]
     assert check_packs.main(["--require-snapshots", str(tmp_path / "2031-01-06.md")]) == 0
-    assert "READ line 1: Billing, chance written as 56, the forecast says 0" in capsys.readouterr().out
+    said = capsys.readouterr().out
+    assert "WARN: 1 to read before merging. The check passed and these stop nothing." in said
+    assert 'WARN line 1: Billing, chance written as 56, the forecast says 0: "Off track: Billing has a 56% chance of meeting 2031-02-05."' in said
 
 
 def test_a_claim_about_a_field_the_forecast_does_not_hold_is_listed_and_not_taken_as_right():
     from pmo import claims
     f = _forecast()
     del f["forecast"][1]["p85"]
-    assert claims.read("Billing: P85 2031-04-18.", f) == [{"line": 1, "kind": "p85", "initiative": "Billing", "said": "2031-04-18", "facts": "nothing"}]
+    assert claims.read("Billing: P85 2031-04-18.", f) == [{"line": 1, "kind": "p85", "initiative": "Billing", "said": "2031-04-18", "facts": "nothing",
+                                                           "sentence": "Billing: P85 2031-04-18."}]
+
+
+def test_other_ways_of_writing_a_claim_are_read_too():
+    for text, found in (
+        ("Billing remains on track.", [("status", "Billing", "on track", "off track")]),
+        ("Billing is not off track.", [("status", "Billing", "not off track", "off track")]),
+        ("Billing target date: 2031-03-19.", [("target", "Billing", "2031-03-19", "2031-02-05")]),
+        ("Billing will meet its target on 2031-03-19.", [("target", "Billing", "2031-03-19", "2031-02-05")]),
+        ("Billing P85 is due 2031-03-21.", [("p85", "Billing", "2031-03-21", "2031-04-18")]),
+        ("Billing P85:2031-03-21.", [("p85", "Billing", "2031-03-21", "2031-04-18")]),
+        ("Billing reaches its 85th percentile on 2031-03-21.", [("p85", "Billing", "2031-03-21", "2031-04-18")]),
+        ("Billing P50 is expected 2031-03-07.", [("p50", "Billing", "2031-03-07", "2031-03-21")]),
+        ("Billing has a chance of 56 per cent.", [("chance", "Billing", "56", 0)]),
+        ("Billing has probability: 56%.", [("chance", "Billing", "56", 0)]),
+        ("Billing has an on-time probability of 0.5, not 0.", [("chance", "Billing", "0.5", 0)]),
+        ("Off track: Billing has a 0% chance of meeting 2031-02-05; P85 2031-03-21.", [("p85", "Billing", "2031-03-21", "2031-04-18")]),
+    ):
+        assert _read(text) == found, text
+    for text in ("Billing is no longer on track.", "Billing remains off track.", "Billing will meet its target on 2031-02-05."):
+        assert _read(text) == [], text
+
+
+def test_true_sentences_the_reviewers_wrote_raise_no_alarm():
+    for text in ("Billing has a 0% chance of meeting 2031-02-05; Pricing engine has a 56% chance of meeting 2031-03-19.",
+                 "Billing's target date is at risk.", "The release is at risk because of Billing.",
+                 "Billing has a 0% chance of meeting 2031-02-05; the forum meeting 2031-01-08 will review D1.",
+                 "On track delivery is not what Billing has right now; it is off track.",
+                 "Pricing engine has a 56% chance of meeting 2031-03-19, unlike Billing.",
+                 "I1 has a 56% chance of meeting 2031-03-19; note I5 is off track.",
+                 "Billing has a 50% chance of being deferred.", "The team will meet 2031-01-08 to review Billing.",
+                 "Billing-ready notes say Pricing engine has a 56% chance of meeting 2031-03-19.",
+                 "Billing is off track. 56% chance of meeting 2031-03-19 for Pricing engine."):
+        assert _read(text) == [], text
+
+
+def test_what_the_reader_is_known_not_to_read():
+    """Kept as tests so that nobody takes silence for a pass. Each of these is false and nothing is listed."""
+    for text in ("Billing is due 2031-04-30.", "Billing slipped to green this week.", "2031-02-05 On track: Billing.",
+                 "Billing\nhas a 56% chance of meeting 2031-02-05.", "Billing, the largest, is on track."):
+        assert _read(text) == [], text
+
+
+def test_a_clause_is_read_by_itself_and_a_longer_hyphenated_name_is_not_the_initiative():
+    assert _read("Billing has a 0% chance of meeting 2031-02-05; On track: Pricing engine.") == [("status", "Pricing engine", "On track", "at risk")]
+    assert _read("Billing-up has a 56% chance of meeting 2031-02-05.") == [], "Billing-up is not Billing, so nothing is said of Billing"

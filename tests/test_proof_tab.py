@@ -66,7 +66,9 @@ def test_the_kept_file_names_the_kind_of_every_fault_and_every_fault_is_made_som
     assert set(replay.KINDS.values()) == {key for key, _, _ in dx.GROUPS}
     assert all(row[1] > 0 for row in dx.replay_counts(kept)), "a fault no pack could take is measuring nothing"
     assert all(set(p["true_lines"]) == set(replay.TRUE) for p in kept["packs"].values())
-    assert all(v == "passed" for p in kept["packs"].values() for v in p["true_lines"].values()), "a true line that is refused or flagged is a wrong alarm"
+    assert all(v in ("passed", "could not be made") for p in kept["packs"].values() for v in p["true_lines"].values()), "a true line that is refused or flagged is a wrong alarm"
+    assert all(any(p["true_lines"][name] == "passed" for p in kept["packs"].values()) for name in replay.TRUE), "a true line no pack could take is measuring nothing"
+    assert all(p["as_saved"] == "passed" for p in kept["packs"].values()), "no saved pack is refused, and none has anything flagged"
 
 
 def test_faults_are_shown_under_their_kind_and_a_pass_is_never_counted_as_refused():

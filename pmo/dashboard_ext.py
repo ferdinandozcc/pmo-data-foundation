@@ -381,7 +381,7 @@ def replay_counts(replay):
     A verdict or a fault the file should not hold is an error, never a number."""
     packs, names = replay["packs"], list(replay.get("kinds") or {})
     for pack, row in packs.items():
-        if row.get("as_saved") not in VERDICTS[:2]:
+        if row.get("as_saved") not in VERDICTS[:3]:
             raise ValueError(f"{pack}: as saved is {row.get('as_saved')!r}")
         if set(row["faults"]) != set(names):
             raise ValueError(f"{pack}: its faults are not the ones the file names a kind for")
@@ -419,7 +419,8 @@ def proof_tab(ext):
     true = [v for p in replay["packs"].values() for v in p.get("true_lines", {}).values() if v != "could not be made"]
     alarms = len(true) - true.count("passed")
     saved = len(replay["packs"])
-    ok = sum(p["as_saved"] == "passed" for p in replay["packs"].values())
+    ok = sum(p["as_saved"] != "refused" for p in replay["packs"].values())
+    listed = sum(p["as_saved"] == "flagged" for p in replay["packs"].values())
     body = ""
     for _, title, note, rs in groups:
         n, c, g, m = (sum(r[i] for r in rs) for i in (1, 2, 3, 4))
@@ -439,7 +440,7 @@ initiative, it lists what does not agree with the forecast for the person who ap
 flag, and it stops nothing. The table shows where those lines fall on the {saved} saved packs,
 the newest {_e(max(replay["packs"])[:10])}. Code made {made} faulty copies of them, one fault in each.{holes}</p>
 <div class="tiles">
-{_tile_x("Saved packs accepted as written", f"{ok} of {saved}", "each checked against the facts it was written from")}
+{_tile_x("Saved packs accepted as written", f"{ok} of {saved}", f"each against the facts it was written from, {listed} with something flagged")}
 {_tile_x("Refused by the check", str(refused), "the pack could not go to a person as it was")}
 {_tile_x("Flagged for a person", str(flagged), "passed, with the sentence listed in the pull request")}
 {_tile_x("Passed with nothing said", str(passed), "left to the person who merges")}
@@ -449,7 +450,7 @@ the newest {_e(max(replay["packs"])[:10])}. Code made {made} faulty copies of th
 <thead><tr><th scope="col">Fault made in a saved pack</th><th scope="col">Packs where it could be made</th><th scope="col">Refused</th><th scope="col">Flagged</th><th scope="col">Passed</th></tr></thead>
 <tbody>{body}</tbody></table>
 <div class="sub" style="margin-top:6px">A flag that cries wolf is worth little, so {len(true)} true sentences were also added to the saved packs,
-one to a copy. {alarms} of them {"was" if alarms == 1 else "were"} refused or flagged. The review at the merge is the control for what passes, and this replay does not measure how often a reviewer
+one to a copy. {alarms} of them {"was" if alarms == 1 else "were"} refused or flagged. What is not flagged has not been found right. It has only not been read. The review at the merge is the control for what passes, and this replay does not measure how often a reviewer
 catches it. The faults were written by the author of the check. They are not a sample of real mistakes, so these counts do not estimate how the
 check does on real ones, and a fault nobody has written yet is not in them. The verdicts are kept in {_link("packs/replay.json", "packs/replay.json")} and written by {_link("replay.py", "replay.py")}.
 A change to the check that moves a verdict fails the build until the new file is committed, so the before and after can be read.</div>

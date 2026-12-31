@@ -32,11 +32,14 @@ def facts_for(pack: Path, require_snapshot: bool = False) -> dict | None:
 
 def to_read(result: dict) -> None:
     """What the pack says of one initiative that the forecast does not. It does not fail the pack. A person reads it."""
-    for e in result.get("to_read", []):
+    entries = result.get("to_read", [])
+    if entries:
+        print(f"  WARN: {len(entries)} to read before merging. The check passed and these stop nothing.")
+    for e in entries:
         if e["kind"] == "not read":
-            print(f"  READ line {e['line']}: not checked, {e['why']}: {e['said']}")
+            print(f"  WARN line {e['line']}: not checked, {e['why']}: \"{e['sentence']}\"")
         else:
-            print(f"  READ line {e['line']}: {e['initiative']}, {e['kind']} written as {e['said']}, the forecast says {e['facts']}")
+            print(f"  WARN line {e['line']}: {e['initiative']}, {e['kind']} written as {e['said']}, the forecast says {e['facts']}: \"{e['sentence']}\"")
 
 
 def main(paths: list[str]) -> int:
