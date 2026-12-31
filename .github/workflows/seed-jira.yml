@@ -21,7 +21,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with: { python-version: "3.12" }
       - run: pip install -e .
-      - run: python -m connectors.seed_jira ${{ inputs.dry_run && '--dry-run' || '' }}
+      - env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then python -m connectors.seed_jira --dry-run; else python -m connectors.seed_jira; fi
       - name: Read it back through the connector
         if: ${{ !inputs.dry_run }}
         run: python -m connectors.jira

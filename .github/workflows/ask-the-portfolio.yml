@@ -66,4 +66,5 @@ jobs:
         if: always() && steps.claude.outputs.execution_file != ''
         env:
           QUESTION: ${{ inputs.question }}
-        run: python -m pmo_mcp.ask_report "${{ steps.claude.outputs.execution_file }}" "$QUESTION" >> "$GITHUB_STEP_SUMMARY"
+          RECORD: ${{ steps.claude.outputs.execution_file }}
+        run: python -m pmo_mcp.ask_report "$RECORD" "$QUESTION" >> "$GITHUB_STEP_SUMMARY"

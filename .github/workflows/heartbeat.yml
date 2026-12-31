@@ -47,7 +47,11 @@ jobs:
           git fetch -q origin ops-ledger && git show FETCH_HEAD:runs.jsonl > ledger/runs.jsonl || echo "no ledger yet"
       - name: Check today's early warning
         shell: bash   # pipefail, so a crash isn't hidden by tee
-        run: python -m operate.heartbeat --file ledger/runs.jsonl --client "$PMO_CLIENT" --job early-warning ${{ inputs.drill && '--drill' || '' }} | tee heartbeat.log
+        env:
+          DRILL: ${{ inputs.drill }}
+        run: |
+          drill=(); [ "$DRILL" = "true" ] && drill=(--drill)
+          python -m operate.heartbeat --file ledger/runs.jsonl --client "$PMO_CLIENT" --job early-warning "${drill[@]}" | tee heartbeat.log
       - name: Summary
         if: always()
         run: |
