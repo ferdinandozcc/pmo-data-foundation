@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "map": "example",
+ "company": "An invented company, written for these tests",
+ "fictional": true,
+ "things": [
+  {"id": "billing-performance", "kind": "work", "name": "Billing performance and scale", "also": ["I5"], "owned_by": "PM Billing", "decided_by": "Portfolio forum", "state": "proposed", "confirmed_on": null, "confirms": "Portfolio forum"},
+  {"id": "document-intake", "kind": "work", "name": "Document intake automation for underwriting", "also": ["I3", "Document intake"], "owned_by": "PM AI", "decided_by": null, "state": null, "confirmed_on": null, "confirms": "Portfolio forum"},
+  {"id": "pricing-rules", "kind": "work", "name": "Pricing rules engine upgrade", "also": ["I1"], "owned_by": "PM Policy", "decided_by": "PM Policy", "state": "confirmed", "confirmed_on": "2026-12-01", "confirms": null},
+  {"id": "ingestion-dependency", "kind": "work", "name": "Lakehouse ingestion API for document intake", "also": ["R1"], "owned_by": "EM Data", "decided_by": "Portfolio forum", "state": "proposed", "confirmed_on": null, "confirms": "Portfolio forum"},
+  {"id": "data-platform", "kind": "team", "name": "Data Platform", "also": [], "owned_by": null, "decided_by": null, "state": null, "confirmed_on": null, "confirms": null}
+ ]
+}
