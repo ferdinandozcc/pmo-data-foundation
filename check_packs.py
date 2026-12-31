@@ -17,6 +17,7 @@ import json
 import sys
 from pathlib import Path
 
+from pmo import deciders
 from pmo.steering import check
 
 
@@ -42,6 +43,25 @@ def to_read(result: dict) -> None:
             print(f"  WARN line {e['line']}: {e['initiative']}, {e['kind']} written as {e['said']}, the forecast says {e['facts']}: \"{e['sentence']}\"")
 
 
+def who_decides(pack: Path, facts: dict) -> None:
+    """Who decides what the pack asks to have decided, as the copy of the map in map/owners.json has it. With no copy
+    it says nothing. It does not fail the pack. A person reads it."""
+    copy = Path("map/owners.json")
+    if not copy.exists():
+        return
+    try:
+        things = deciders.read(json.loads(copy.read_text(encoding="utf-8")))
+    except (ValueError, OSError) as problem:
+        print(f"  WARN: the copy of the map could not be read, so who decides is not shown: {problem}")
+        return
+    entries = deciders.who_decides(pack.read_text(), facts, things)
+    if entries:
+        tally = ", ".join(f"{n} {word}" for word, n in deciders.counts(entries).items() if n)
+        print(f"  WHO DECIDES, by the map ({tally}). Owners are compared for risks only. These stop nothing.")
+    for line in deciders.said(entries):
+        print(f"  WHO DECIDES {line}")
+
+
 def main(paths: list[str]) -> int:
     strict = "--require-snapshots" in paths
     paths = [p for p in paths if p != "--require-snapshots"]
@@ -63,6 +83,7 @@ def main(paths: list[str]) -> int:
         result = check(pack.read_text(), facts)
         print(f"{pack}: {'PASS' if result['passed'] else 'FAIL'} {json.dumps(result)}")
         to_read(result)
+        who_decides(pack, facts)
         failed += not result["passed"]
     return 1 if failed else 0
 
