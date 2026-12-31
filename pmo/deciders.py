@@ -13,8 +13,8 @@ The facts hold an owner for a risk and for nothing else, so an owner is compared
 not hold is read by way of its initiative. That is a stand-in and is printed as one: who decides about a piece of
 work is not always who decides about a risk to it.
 
-Nothing here refuses a pack. The result is a list for the person who merges. A line names a thing only by an identifier
-the facts hold or by a name the facts or the map hold, and what a line says about who decides is never taken from the
+Nothing here refuses a pack. The result is a list for the person who merges. A line names only a thing the facts hold, by its identifier
+or by a name the facts or the map give it. A thing only the map holds is not read, and what a line says about who decides is never taken from the
 line. Standard library only, and it calls nothing.
 """
 from __future__ import annotations
@@ -29,6 +29,7 @@ KINDS = ("number", "work", "team", "data")
 HEAD = re.compile(r"^\s*(?:#+\s*|\*\*)?decisions?\s+needed\b[^\n]*$", re.I | re.M)
 BULLET = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*\S)\s*$")
 IDENT = re.compile(r"(?<![A-Za-z0-9.-])([A-Z]{1,3}\d{1,4})(?![A-Za-z0-9]|[.-]\d)")
+OLD = 30                                            # days after which a map is said to be an old picture of the company
 MOST = 6                                            # of what a line names, this many are read and the rest are counted
 SHOWN = 160
 
@@ -81,13 +82,17 @@ def about(doc: dict, source: dict | None = None, pack_day: str | None = None) ->
     drawn = _day(day)
     if drawn is None:
         raise Unreadable("it does not say the day it was drawn, as YYYY-MM-DD")
-    line = f"the map of {company.strip()}{', a fictional company,' if doc.get('fictional') else ''} as it was on {day}"
+    line = f"the map of {company.strip()}{', a fictional company,' if doc.get('fictional') is True else ''} as it was on {day}"
     if source and isinstance(source.get("commit"), str):
         line += f", taken at commit {source['commit'][:7]}"
     if _day(pack_day):
         apart = (_day(pack_day) - drawn).days       # type: ignore[operator]
         days = f"{abs(apart)} day{'' if abs(apart) == 1 else 's'}"
         line += f". The pack is of {pack_day}, " + (f"{days} later" if apart > 0 else "the same day" if apart == 0 else f"{days} before the map was drawn")
+        if apart > OLD:
+            line += f". That is more than {OLD} days, so read the map as how things stood then"
+        elif apart < 0:
+            line += ", so the map does not show what was known when the pack was written"
     return line
 
 
@@ -154,17 +159,25 @@ def who_decides(pack: str, facts: dict, things: dict[str, dict]) -> list[dict]:
         for key in (t["id"], t["name"], *t["also"]):     # read() has refused two things that answer to one name
             in_map.setdefault(key.casefold(), t)
     names = {ident: ident for ident in here if here[ident]["kind"] != "team"}
-    names |= {x["name"]: ident for ident, x in here.items() if x["name"]}
+    twice: set[str] = set()                         # a name the facts give to two things names neither
+    for ident, x in here.items():
+        if x["name"] and names.setdefault(x["name"], ident) != ident:
+            twice.add(x["name"])
+    for name in twice:
+        del names[name]
     for t in things.values():                       # another name the map gives a thing the facts hold under an identifier
         target = next((i for i in (t["id"], *t["also"]) if i in here), None)
         if target:
-            names |= {other: target for other in (t["name"], *t["also"]) if other not in here}
+            names |= {other: target for other in (t["name"], *t["also"]) if other not in here and other not in names and other not in twice}
     out = []
     for number, text in lines(pack):
         idents = _named(text, names)
         entry: dict = {"line": number, "text": _shown(text), "names": []}
-        if not idents:
-            entry["note"] = "names nothing the facts or the map know"
+        both = sorted(n for n in twice if re.search(rf"(?<![A-Za-z0-9]){re.escape(n)}(?![A-Za-z0-9])", text, re.I))
+        if both and not idents:
+            entry["note"] = f"names {both[0]}, which the facts give to two things, so neither is read"
+        elif not idents:
+            entry["note"] = "names nothing the facts hold, under their own names or the map's"
         else:
             entry["names"] = [_one(ident, here, in_map) for ident in idents[:MOST]]
             if len(idents) > MOST:
@@ -175,17 +188,23 @@ def who_decides(pack: str, facts: dict, things: dict[str, dict]) -> list[dict]:
 
 def _one(ident: str, here: dict[str, dict], in_map: dict[str, dict]) -> dict:
     fact = here[ident]
-    found, through = in_map.get(ident.casefold()), None
-    if found is None and fact["name"]:
-        found = in_map.get(fact["name"].casefold())
-    if found is None and fact["of"]:                # a risk the map does not hold is decided where its initiative is
-        found, through = in_map.get(fact["of"].casefold()), fact["of"]
+
+    def held(key: str | None, team: bool) -> dict | None:
+        """The thing of the map under that name, if it is the same sort of thing. A team and a piece of work that
+        share a name are two things, and one is never read as the other."""
+        t = in_map.get(key.casefold()) if key else None
+        return t if t and (t["kind"] == "team") == team else None
+
+    is_team = fact["kind"] == "team"
+    found, through = held(ident, is_team) or held(fact["name"], is_team), None
+    if found is None and fact["of"] and not is_team:  # a risk the map does not hold is decided where its initiative is
+        found, through = held(fact["of"], False), fact["of"]
     one = {"thing": ident, "kind": fact["kind"], "through": through if found else None, "owner": fact["owner"],
            "map_owner": found["owned_by"] if found else None, "decides": found["decided_by"] if found else None,
            "confirms": found["confirms"] if found else None, "confirmed_on": found["confirmed_on"] if found else None}
     if found is None:
         one["state"] = "not in the map"
-    elif found["kind"] == "team" or fact["kind"] == "team":
+    elif is_team:
         one["state"] = "a team"                     # a map says who decides about a piece of work, never about a team
     elif found["decided_by"] is None:
         one["state"] = "nobody named"
@@ -198,8 +217,19 @@ def _one(ident: str, here: dict[str, dict], in_map: dict[str, dict]) -> dict:
     return one
 
 
-def said(entries: list[dict]) -> list[str]:
-    """The entries as lines for the person who merges. What a line of the pack says is printed only where nothing in it was read."""
+def worth(entries: list[dict]) -> list[dict]:
+    """The entries with only what a person can act on: a decider the map names, or owners that differ. While a map names
+    nobody, a line for every thing it does not settle says the same each week and teaches the reader to skip it. Those
+    stay in the counts."""
+    kept = [{**{k: v for k, v in e.items() if k != "note"}, "names": [n for n in e["names"] if n["state"] in STATES or n["owner_differs"]]} for e in entries]
+    return [e for e in kept if e["names"]]
+
+
+def said(entries: list[dict], pack_day: str | None = None) -> list[str]:
+    """The entries as lines for the person who merges. What a line of the pack says is printed only where nothing in it was read.
+
+    Confirmed is said as the map has it: the team the note is about confirmed the note that names the decider. The
+    map does not say the deciding body signed, so no line says who confirmed."""
     out = []
     for e in entries:
         if "note" in e:
@@ -213,9 +243,10 @@ def said(entries: list[dict]) -> list[str]:
             elif n["state"] == "a team":
                 tail = "a team the map holds. A map says who decides about a piece of work, not about a team"
             elif n["state"] == "confirmed":
-                tail = f"{n['decides']} decides. " + (f"{n['confirms']} confirmed it" if n["confirms"] else "It was confirmed") + f" on {n['confirmed_on']}"
+                after = _day(pack_day) and _day(n["confirmed_on"]) and _day(n["confirmed_on"]) > _day(pack_day)  # type: ignore[operator]
+                tail = f"{n['decides']} decides. The note that says so was confirmed on {n['confirmed_on']}" + (", after this pack was written" if after else "")
             else:
-                tail = f"the map proposes that {n['decides']} decides, and " + (f"{n['confirms']} has not confirmed it" if n["confirms"] else "nobody has confirmed it")
+                tail = f"the map proposes that {n['decides']} decides, and the note that says so is not confirmed"
             if n["asks_another"]:
                 tail += f". The facts name {n['owner']} as its owner, which is another role"
             if n["owner_differs"]:

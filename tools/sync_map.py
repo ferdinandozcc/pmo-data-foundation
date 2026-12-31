@@ -11,15 +11,20 @@ taken at, the day of that commit and the hash of the file. Nobody types the copy
     python tools/sync_map.py --prove ../permeable  # a checkout at the recorded commit gives the copy, byte for byte
 
 `--check` shows that copy and record belong together. It cannot show that the record tells the truth, because a hand
-could write both. `--prove` can, and CI runs it on a fresh checkout of the recorded commit.
+could write both. `--prove` can: the recorded commit has to be on that repository's main branch, of the day the record
+says, and its export has to be the copy, byte for byte. CI runs it in a job of its own on a fresh checkout.
 
-`--from` and `--prove` run the other repository's code. It is the author's own and standard library only. Run them on
-a checkout of that repository and of nothing else.
+What none of this holds: a pull request that changes this file, the workflow or the tests together with the copy. That
+is what review of every pull request is for.
+
+`--from` and `--prove` run the other repository's code, with nothing of this environment but the path. It is the
+author's own and standard library only. Run them on a checkout of that repository and of nothing else.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -33,6 +38,7 @@ from pmo import deciders  # noqa: E402
 COPY = ROOT / "map" / "owners.json"
 RECORD = ROOT / "map" / "owners.source.json"
 REPO, MAP = "https://github.com/ferdinandozcc/permeable", "examples/tavrine"
+SMALL, THEIR_SMALL = ROOT / "tests" / "map_example" / "owners.small.json", "tests/owners.small.json"
 KEYS = {"repo", "map", "commit", "committed_on", "schema", "as_of", "sha256"}
 MOST = 2_000_000                                    # bytes of an export; a map of a few hundred things is far under it
 
@@ -43,10 +49,10 @@ def _whole(commit: object) -> bool:
 
 def problems(copy: Path = COPY, record: Path = RECORD) -> list[str]:
     """What is wrong with the copy or its record. Nothing, when the copy is the file the record names and the reader takes it."""
-    if not copy.exists() and not record.exists():
-        return []                                   # no map is kept, and the gate says nothing of who decides
-    if not copy.exists() or not record.exists():
-        return [f"{copy.name} and {record.name} come together, and one of them is missing"]
+    if not copy.exists() or not record.exists():    # a map is part of this repository: taking both away is a fault, not a way past the proof
+        return [f"{copy.name} and {record.name} come together, and at least one of them is missing"]
+    if copy.is_symlink() or record.is_symlink() or not copy.is_file() or not record.is_file():
+        return [f"{copy.name} and {record.name} are plain files, and one of them is not"]
     try:
         kept = json.loads(record.read_text(encoding="utf-8"))
         doc = json.loads(copy.read_text(encoding="utf-8"))
@@ -89,19 +95,30 @@ def export(checkout: Path) -> bytes:
     committed, because then no commit names what was run."""
     if _git(checkout, "status", "--porcelain"):
         raise SystemExit(f"{checkout} has changes that are not committed, so no commit names what the export came from")
-    ran = subprocess.run([sys.executable, "-B", "-s", "-E", "-m", "permeable", "--map", MAP, "owners"], cwd=checkout, capture_output=True, timeout=120)  # noqa: S603  this interpreter, on a checkout a person named
-    if ran.returncode != 0 or not ran.stdout or len(ran.stdout) > MOST:
-        raise SystemExit(f"the export did not run, or gave nothing, or gave more than {MOST} bytes: {ran.stderr.decode(errors='replace')[-300:]}")
+    ran = subprocess.run([sys.executable, "-B", "-s", "-E", "-X", "utf8", "-m", "permeable", "--map", MAP, "owners"], cwd=checkout,  # noqa: S603  this interpreter, on a checkout a person named
+                         capture_output=True, timeout=120, env={"PATH": os.environ.get("PATH", "")})
+    if ran.returncode != 0:
+        raise SystemExit(f"the export stopped with {ran.returncode}: {ran.stderr.decode(errors='replace')[-600:]}")
+    if not ran.stdout or len(ran.stdout) > MOST:
+        raise SystemExit(f"the export gave {len(ran.stdout)} bytes, and one to {MOST} are taken")
     return ran.stdout
+
+
+def _on_main(checkout: Path, commit: str) -> bool:
+    try:
+        _git(checkout, "merge-base", "--is-ancestor", commit, "origin/main")
+    except subprocess.CalledProcessError:
+        return False
+    return True
 
 
 def take(checkout: Path, copy: Path = COPY, record: Path = RECORD) -> dict:
     """Write the copy and its record from a checkout of permeable. The commit has to be on that repository's main
     branch as the checkout last saw it: a commit on a branch is gone after a squash, and the record would name nothing."""
-    try:
-        _git(checkout, "merge-base", "--is-ancestor", "HEAD", "origin/main")
-    except subprocess.CalledProcessError:
-        raise SystemExit(f"the commit of {checkout} is not on origin/main as that checkout knows it. Take the map from main") from None
+    if not _on_main(checkout, "HEAD"):
+        raise SystemExit(f"the commit of {checkout} is not on origin/main as that checkout knows it. Take the map from main")
+    if "ferdinandozcc/permeable" not in _git(checkout, "remote", "get-url", "origin"):
+        raise SystemExit(f"the origin of {checkout} is not {REPO}")
     raw = export(checkout)
     try:
         doc = json.loads(raw)
@@ -125,11 +142,22 @@ def prove(checkout: Path, copy: Path = COPY, record: Path = RECORD) -> list[str]
     if found or not record.exists():
         return found
     kept = json.loads(record.read_text(encoding="utf-8"))
+    expected = copy.read_bytes()                    # read before the other repository's code runs, which could write the copy
+    small = SMALL.read_bytes() if SMALL.exists() else None
+    if hashlib.sha256(expected).hexdigest() != kept["sha256"]:
+        return [f"{copy.name} is not the file {record.name} names"]
     if _git(checkout, "rev-parse", "HEAD") != kept["commit"]:
         return [f"{checkout} is not at the commit {record.name} names, {kept['commit'][:7]}"]
-    if export(checkout) != copy.read_bytes():
-        return [f"{copy.name} is not what commit {kept['commit'][:7]} of {REPO} exports. Somebody wrote the copy and its record by hand"]
-    return []
+    if not _on_main(checkout, kept["commit"]):
+        return [f"commit {kept['commit'][:7]} is not on the main branch of {REPO} as {checkout} has it. A commit of a branch or of a fork proves nothing"]
+    found = []
+    if _git(checkout, "show", "-s", "--format=%cs", kept["commit"]) != kept["committed_on"]:
+        found.append(f"{record.name} gives another day than commit {kept['commit'][:7]} has")
+    if small is not None and (checkout / THEIR_SMALL).is_file() and (checkout / THEIR_SMALL).read_bytes() != small:
+        found.append(f"{SMALL.name} is not the file that commit tests its export against, {THEIR_SMALL}")
+    if export(checkout) != expected:
+        found.append(f"{copy.name} is not what commit {kept['commit'][:7]} of {REPO} exports. Somebody wrote the copy and its record by hand")
+    return found
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -139,9 +167,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"The map is {MAP} at {kept['commit'][:7]} of {REPO}, as it was on {kept['as_of']}.")
         return 0
     if argv == ["--commit"]:
-        commit = json.loads(RECORD.read_text(encoding="utf-8")).get("commit") if RECORD.exists() else ""
-        if commit and not _whole(commit):
-            return 1                                # what is printed here goes into a workflow, so only a whole commit is
+        commit = json.loads(RECORD.read_text(encoding="utf-8")).get("commit") if RECORD.exists() else None
+        if not _whole(commit):
+            return 1                                # what is printed here goes into a workflow, so only a whole commit is, and no record is a fault
         print(commit)
         return 0
     if argv[:1] == ["--prove"] and len(argv) == 2:

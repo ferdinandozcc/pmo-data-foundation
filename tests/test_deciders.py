@@ -35,7 +35,7 @@ def test_a_risk_owned_by_one_role_and_decided_by_another_is_said_so():
     entries = deciders.who_decides(_pack("Re-date Billing performance and scale or cut its scope (R8)."), FACTS, THINGS)
     r8 = next(n for n in entries[0]["names"] if n["thing"] == "R8")
     assert (r8["owner"], r8["decides"], r8["state"], r8["through"], r8["asks_another"]) == ("PM Billing", "Portfolio forum", "proposed", "I5", True)
-    assert ("line 6: R8, read by way of I5 because the map does not hold it: the map proposes that Portfolio forum decides, and Portfolio forum has not confirmed it. "
+    assert ("line 6: R8, read by way of I5 because the map does not hold it: the map proposes that Portfolio forum decides, and the note that says so is not confirmed. "
             "The facts name PM Billing as its owner, which is another role") in deciders.said(entries)
     r9 = deciders.who_decides(_pack("Agree a support range (R9)."), FACTS, THINGS)[0]["names"][0]
     assert (r9["owner"], r9["map_owner"], r9["through"], r9["owner_differs"]) == ("EM Billing", "PM Billing", "I5", False), \
@@ -48,10 +48,10 @@ def test_how_far_a_decider_is_settled_and_whether_the_owners_agree_are_said_apar
     r1 = entries[0]["names"][0]
     assert (r1["owner"], r1["map_owner"], r1["owner_differs"], r1["decides"], r1["asks_another"]) == ("EM AI", "EM Data", True, "Portfolio forum", True)
     lines = deciders.said(entries)
-    assert lines[0] == ("line 6: R1: the map proposes that Portfolio forum decides, and Portfolio forum has not confirmed it. The facts name EM AI as its owner, which is another role. "
+    assert lines[0] == ("line 6: R1: the map proposes that Portfolio forum decides, and the note that says so is not confirmed. The facts name EM AI as its owner, which is another role. "
                         "Owner differs: the facts say EM AI and the map says EM Data, and neither is taken")
     assert lines[1] == "line 7: I3: the map names nobody who decides. Portfolio forum could say"
-    assert lines[2] == "line 8: R2, read by way of I1 because the map does not hold it: PM Policy decides. It was confirmed on 2026-12-01"
+    assert lines[2] == "line 8: R2, read by way of I1 because the map does not hold it: PM Policy decides. The note that says so was confirmed on 2026-12-01"
     assert lines[3] == "line 9: R7: the map does not hold it"
     assert deciders.counts(entries) == {"confirmed": 1, "proposed": 2, "nobody named": 1, "not in the map": 1, "a team": 0, "owner differs": 1, "not read": 0}
 
@@ -68,7 +68,7 @@ def test_a_line_names_a_thing_by_an_identifier_or_a_name_the_facts_or_the_map_ho
     entries = deciders.who_decides(_pack("Agree how Data Platform delivers Document intake's ingestion API (R1, no plan), or move its target.",
                                          "Confirm trade-offs for over-committed teams.", "Decide on R99 and on I50.", "Billing performance is slow."), FACTS, THINGS)
     assert [n["thing"] for n in entries[0]["names"]] == ["R1", "I3", "Data Platform"], "the map gives Document intake as another name of I3"
-    assert entries[1]["note"] == entries[2]["note"] == "names nothing the facts or the map know"
+    assert entries[1]["note"] == entries[2]["note"] == "names nothing the facts hold, under their own names or the map's"
     assert entries[2]["names"] == [], "an identifier the facts do not hold is not a thing"
     assert _states(entries[3:]) == [("Billing", "not in the map")], "half the name of an initiative is not the initiative; the team of that name is what the line names"
 
@@ -166,8 +166,10 @@ def test_the_gate_prints_who_decides_only_when_a_copy_of_a_map_is_there_and_neve
     check_packs.who_decides(Path("packs/2031-01-06.md"), FACTS)
     out = capsys.readouterr().out
     assert ("WHO DECIDES, by the map of An invented company, written for these tests, a fictional company, as it was on 2026-12-01. "
-            "The pack is of 2031-01-06, 1497 days later (2 proposed). Owners are compared for risks only. These stop nothing.") in out
-    assert "WHO DECIDES line 6: R8, read by way of I5 because the map does not hold it: the map proposes that Portfolio forum decides, and Portfolio forum has not confirmed it" in out
+            "The pack is of 2031-01-06, 1497 days later. That is more than 30 days, so read the map as how things stood then (2 proposed). "
+            "A line is printed only where the map names who decides or the owners differ. Owners are compared for risks only. These stop nothing.") in out
+    assert "WARN: the copy of the map is not the file its record names" in out, "a copy with no record beside it is read, and said to be unproven"
+    assert "WHO DECIDES line 6: R8, read by way of I5 because the map does not hold it: the map proposes that Portfolio forum decides, and the note that says so is not confirmed" in out
     (tmp_path / "map/owners.json").write_text('{"schema": 9}', encoding="utf-8")
     check_packs.who_decides(Path("packs/2031-01-06.md"), FACTS)
     assert "the copy of the map could not be read, so who decides is not shown: it is not schema 1" in capsys.readouterr().out
@@ -187,19 +189,49 @@ def test_a_thing_is_found_by_the_name_the_map_gives_it_and_a_team_is_not_asked_w
     assert (found["decides"], found["through"]) == ("Portfolio forum", None), "the facts know it as I9, the map by its name only"
 
 
-def test_confirmed_says_who_confirmed_and_when_and_proposed_says_who_has_not():
+def test_confirmed_is_said_of_the_note_and_never_of_the_deciding_body():
+    """In the map a confirmation is the team a note is about saying the note is right. Nothing there says the body
+    that decides signed, so no line names who confirmed."""
+    said = deciders.said(deciders.who_decides(_pack("Decide on I1.", "Decide on I5."), FACTS, THINGS), "2026-12-20")
+    assert said == ["line 6: I1: PM Policy decides. The note that says so was confirmed on 2026-12-01",
+                    "line 7: I5: the map proposes that Portfolio forum decides, and the note that says so is not confirmed"]
+    early = deciders.said(deciders.who_decides(_pack("Decide on I1."), FACTS, THINGS), "2026-11-24")
+    assert early == ["line 6: I1: PM Policy decides. The note that says so was confirmed on 2026-12-01, after this pack was written"]
+    assert not [line for line in said + early if "confirmed it" in line or "has not confirmed" in line]
+
+
+def test_only_what_a_person_can_act_on_is_printed_line_by_line_and_the_rest_is_counted():
+    entries = deciders.who_decides(_pack("Agree how Data Platform delivers Document intake (R1).", "Confirm trade-offs.", "Decide on I5 and on R7."), FACTS, THINGS)
+    assert deciders.counts(entries) == {"confirmed": 0, "proposed": 2, "nobody named": 1, "not in the map": 1, "a team": 1, "owner differs": 1, "not read": 1}
+    kept = deciders.worth(entries)
+    assert _states(kept) == [("R1", "proposed"), ("I5", "proposed")], "nobody named, a team, not in the map and a line that names nothing are counted only"
+    assert all("note" not in e for e in kept) and len(deciders.said(kept)) == 2
+    assert deciders.worth(deciders.who_decides(_pack("Decide on I3."), FACTS, THINGS)) == [], "a map that names nobody prints no line"
+
+
+def test_a_team_and_a_piece_of_work_that_share_a_name_are_never_read_as_one_another():
     doc = copy.deepcopy(MAP)
-    doc["things"][2].update(confirms="PM Policy")
-    said = deciders.said(deciders.who_decides(_pack("Decide on I1.", "Decide on I5."), FACTS, deciders.read(doc)))
-    assert said == ["line 6: I1: PM Policy decides. PM Policy confirmed it on 2026-12-01",
-                    "line 7: I5: the map proposes that Portfolio forum decides, and Portfolio forum has not confirmed it"]
-    doc["things"][0].update(confirms=None)
-    assert deciders.said(deciders.who_decides(_pack("Decide on I5."), FACTS, deciders.read(doc))) == [
-        "line 6: I5: the map proposes that Portfolio forum decides, and nobody has confirmed it"]
+    doc["things"].append({"id": "billing-work", "kind": "work", "name": "Billing", "also": [], "owned_by": None, "decided_by": "Portfolio forum",
+                          "state": "proposed", "confirmed_on": None, "confirms": "Portfolio forum"})
+    things = deciders.read(doc)
+    team = deciders.who_decides(_pack("Give Billing two more engineers."), FACTS, things)[0]["names"][0]
+    assert (team["kind"], team["state"], team["decides"]) == ("team", "not in the map", None), "the map holds a piece of work of that name and no team"
+    facts = {"forecast": [{"initiative": "I7", "name": "Data Platform"}], "raid": [{"id": "R20", "kind": "risk", "initiative": "Data Platform", "owner": "EM Data"}]}
+    work, risk = deciders.who_decides(_pack("Decide on I7 and on R20."), facts, THINGS)[0]["names"]
+    assert (work["state"], risk["state"], risk["through"]) == ("not in the map", "not in the map", None), "the map holds a team of that name, which is no piece of work"
+    assert deciders.said(deciders.who_decides(_pack("Decide on R7."), FACTS, THINGS)) == ["line 6: R7: the map does not hold it"], "nor is anything read by way of an initiative the map does not hold"
+
+
+def test_a_name_the_facts_give_to_two_things_names_neither():
+    facts = {"forecast": [{"initiative": "I1", "name": "Billing"}], "capacity": {"Billing": {}}}
+    entry = deciders.who_decides(_pack("Give Billing two more engineers."), facts, THINGS)[0]
+    assert (entry["names"], entry["note"]) == ([], "names Billing, which the facts give to two things, so neither is read")
+    assert [n["thing"] for n in deciders.who_decides(_pack("Decide on I1 for Billing."), facts, THINGS)[0]["names"]] == ["I1"], "its identifier still names it"
 
 
 @pytest.mark.parametrize("pack_day, tail", [("2026-12-02", "1 day later"), ("2026-12-31", "30 days later"), ("2026-12-01", "the same day"),
-                                            ("2026-11-30", "1 day before the map was drawn")])
+                                            ("2026-11-30", "1 day before the map was drawn, so the map does not show what was known when the pack was written"),
+                                            ("2027-01-01", "31 days later. That is more than 30 days, so read the map as how things stood then")])
 def test_the_day_the_map_was_drawn_is_said_beside_the_day_of_the_pack(pack_day, tail):
     line = deciders.about(MAP, {"commit": "0123456789abcdef0123456789abcdef01234567"}, pack_day)
     assert line == ("the map of An invented company, written for these tests, a fictional company, as it was on 2026-12-01, "
@@ -216,6 +248,7 @@ def test_a_map_that_does_not_say_whose_it_is_or_of_what_day_is_not_described(cha
     assert deciders.about(MAP, None, "the-readme") == deciders.about(MAP), "a pack with no day in its name gets no count of days"
     real = dict(MAP, fictional=False, company="Somebody")
     assert deciders.about(real) == "the map of Somebody as it was on 2026-12-01"
+    assert deciders.about(dict(real, fictional="true")) == "the map of Somebody as it was on 2026-12-01", "only true is true"
 
 
 def test_the_reader_takes_what_the_other_repository_tests_its_export_against():

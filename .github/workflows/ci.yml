@@ -40,19 +40,33 @@ jobs:
         run: python tools/sync_map.py --check
       - name: README images match the script
         run: pip install -r tools/requirements-art.txt && python tools/readme_art.py --check
-      # Last, so that nothing above lints or tests the other repository. A record and a copy written together by hand
-      # pass the check above. This fetches the commit the record names and runs its export: the copy has to be those bytes.
+
+  # A job of its own, so the other repository's code runs beside nothing else: no secret, a read-only token, and no
+  # later step that could pick up what it wrote. A record and a copy written together by hand pass the check above. This
+  # fetches the commit the record names with that repository's whole history, and the copy has to be what that commit
+  # exports, on its main branch. No record stops the job: the steps are never skipped.
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with: { python-version: "3.12" }
       - name: Which commit of permeable the map was taken at
         id: map
-        run: echo "commit=$(python tools/sync_map.py --commit)" >> "$GITHUB_OUTPUT"
-      - name: Fetch that commit of permeable
-        if: steps.map.outputs.commit != ''
+        run: |
+          commit="$(python tools/sync_map.py --commit)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Fetch that commit of permeable, with the history that shows it is on main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           repository: ferdinandozcc/permeable
           ref: ${{ steps.map.outputs.commit }}
           path: .permeable
+          fetch-depth: 0
           persist-credentials: false
-      - name: That commit exports the copy of the map, byte for byte
-        if: steps.map.outputs.commit != ''
+      - name: That commit is on main and exports the copy of the map, byte for byte
         run: python tools/sync_map.py --prove .permeable
