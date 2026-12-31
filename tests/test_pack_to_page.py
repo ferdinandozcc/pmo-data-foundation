@@ -149,7 +149,7 @@ def test_the_draft_made_without_a_model_goes_on_the_page_as_the_template_text(re
 def test_the_weekly_job_puts_the_pack_on_the_page_after_the_gate_and_stops_if_it_cannot():
     names = re.findall(r"^      - name: (.+)$", WORKFLOW, re.M)
     order = [next(i for i, n in enumerate(names) if n.startswith(start)) for start in
-             ("Snapshot the facts", "Grounding gate", "Put this pack on the page", "Pull request description", "Open the pull request")]
+             ("Freeze the facts", "Grounding gate", "Put this pack on the page", "Pull request description", "Open the pull request")]
     assert order == sorted(order) and len(set(order)) == 5
     step = WORKFLOW.split("- name: Put this pack on the page")[1].split("\n      - name:")[0]
     assert step.index("python tools/pack_to_page.py packs/${{ steps.d.outputs.date }}.md") < step.index("python render.py --check")

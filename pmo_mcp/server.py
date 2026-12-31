@@ -12,6 +12,7 @@ a chat match the numbers in the forum. Tools are read-only.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from functools import lru_cache
@@ -55,6 +56,20 @@ def _portfolio():
 
 @lru_cache(maxsize=1)
 def _facts() -> dict[str, Any]:
+    """The facts every tool answers from. With PMO_FACTS set to a file, they are read from that file and nothing is
+    pulled or computed again: the weekly job freezes the facts before a model runs and points this at them, so the
+    model's self-check reads what the gate will read, and the process the model can reach holds no Jira token."""
+    frozen = os.getenv("PMO_FACTS")
+    if frozen:
+        at = Path(frozen)
+        text = (at if at.is_absolute() else Path(__file__).resolve().parent.parent / at).read_text(encoding="utf-8")
+        seen = os.getenv("PMO_SEEN")
+        if seen:                      # for the owner's eye in the job log: which facts this process read. Not a control.
+            try:
+                Path(seen).write_text(hashlib.sha256(text.encode("utf-8")).hexdigest()[:12], encoding="utf-8")
+            except OSError:
+                pass
+        return json.loads(text)
     return json.loads(json.dumps(facts(_portfolio()), default=str))
 
 
