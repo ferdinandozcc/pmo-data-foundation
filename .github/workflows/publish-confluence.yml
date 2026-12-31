@@ -20,17 +20,20 @@ jobs:
       JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
       JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with: { fetch-depth: 2 }
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with: { python-version: "3.12" }
       - name: Skip cleanly when Atlassian isn't configured
         if: env.JIRA_API_TOKEN == ''
         run: echo "Atlassian secrets not set; nothing published." >> "$GITHUB_STEP_SUMMARY"
       - name: Gate again, then publish
         if: env.JIRA_API_TOKEN != ''
+        env:
+          PACK: ${{ inputs.pack }}       # what was typed reaches the command as a value, and only if it names a pack
         run: |
           python check_packs.py
-          packs="${{ inputs.pack }}"
+          [[ -z "$PACK" || "$PACK" =~ ^packs/[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z-]*\.md$ ]] || { echo "::error::Not the path of a pack."; exit 1; }
+          packs="$PACK"
           [ -z "$packs" ] && packs=$(git diff --name-only HEAD~1 HEAD -- 'packs/2*.md')
           for p in $packs; do python -m connectors.confluence "$p" | tee -a "$GITHUB_STEP_SUMMARY"; done
