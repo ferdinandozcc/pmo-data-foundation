@@ -123,6 +123,18 @@ The verdict on every saved pack and every faulty copy is kept in [packs/replay.j
 
 </details>
 
+<details><summary><b>Who decides what a pack asks to have decided</b></summary>
+
+A pack ends with the decisions it needs. The facts say who owns a risk. They do not say who can decide about it, and the two are often different roles. That answer belongs to a map of the company, which is kept in [permeable](https://github.com/ferdinandozcc/permeable), where the teams concerned answer it and confirm it.
+
+This repository keeps a copy of one export of that map in [map/owners.json](map/owners.json). For every line under "Decisions needed" the gate prints what the line names, who owns it by the facts, who decides by the map and whether anybody has confirmed that. It prints this in the weekly pull request for the person who merges, and it never fails a pack for it.
+
+The map is of Tavrine, an invented company drawn from this repository's own invented portfolio, and nobody has confirmed a line of it. So what the gate prints today is mostly that the map names nobody who decides. That is the honest state of a map nobody has sat down with yet, and it is the gap the framework is there to show. Nothing about it goes on the dashboard until a team has confirmed at least one answer.
+
+Nobody types the copy. `python tools/sync_map.py --from <a checkout of permeable>` takes the export and writes beside it the commit it came from. CI fetches that commit, runs its export and fails unless the copy is those bytes. The reader is [pmo/deciders.py](pmo/deciders.py).
+
+</details>
+
 <details><summary><b>Five minutes, and where to look in the code</b></summary>
 
 | File | What to look for |

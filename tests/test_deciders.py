@@ -1,7 +1,7 @@
 """Who decides what a pack asks to have decided: the facts beside a map, and nothing chosen between them.
 
-The map here is a small invented one kept for these tests. No copy of a real map is in the repository yet, so in the
-weekly run this reader says nothing.
+The map here is a small invented one kept for these tests. The copy the gate reads is `map/owners.json`, taken from one
+commit of permeable by `tools/sync_map.py`, and `tests/test_sync_map.py` holds what keeps that copy honest.
 """
 import copy
 import json
@@ -35,7 +35,7 @@ def test_a_risk_owned_by_one_role_and_decided_by_another_is_said_so():
     entries = deciders.who_decides(_pack("Re-date Billing performance and scale or cut its scope (R8)."), FACTS, THINGS)
     r8 = next(n for n in entries[0]["names"] if n["thing"] == "R8")
     assert (r8["owner"], r8["decides"], r8["state"], r8["through"], r8["asks_another"]) == ("PM Billing", "Portfolio forum", "proposed", "I5", True)
-    assert ("line 6: R8, read by way of I5 because the map does not hold it: Portfolio forum decides, proposed and not confirmed. "
+    assert ("line 6: R8, read by way of I5 because the map does not hold it: the map proposes that Portfolio forum decides, and Portfolio forum has not confirmed it. "
             "The facts name PM Billing as its owner, which is another role") in deciders.said(entries)
     r9 = deciders.who_decides(_pack("Agree a support range (R9)."), FACTS, THINGS)[0]["names"][0]
     assert (r9["owner"], r9["map_owner"], r9["through"], r9["owner_differs"]) == ("EM Billing", "PM Billing", "I5", False), \
@@ -48,12 +48,12 @@ def test_how_far_a_decider_is_settled_and_whether_the_owners_agree_are_said_apar
     r1 = entries[0]["names"][0]
     assert (r1["owner"], r1["map_owner"], r1["owner_differs"], r1["decides"], r1["asks_another"]) == ("EM AI", "EM Data", True, "Portfolio forum", True)
     lines = deciders.said(entries)
-    assert lines[0] == ("line 6: R1: Portfolio forum decides, proposed and not confirmed. The facts name EM AI as its owner, which is another role. "
+    assert lines[0] == ("line 6: R1: the map proposes that Portfolio forum decides, and Portfolio forum has not confirmed it. The facts name EM AI as its owner, which is another role. "
                         "Owner differs: the facts say EM AI and the map says EM Data, and neither is taken")
     assert lines[1] == "line 7: I3: the map names nobody who decides. Portfolio forum could say"
-    assert lines[2] == "line 8: R2, read by way of I1 because the map does not hold it: PM Policy decides, confirmed"
+    assert lines[2] == "line 8: R2, read by way of I1 because the map does not hold it: PM Policy decides. It was confirmed on 2026-12-01"
     assert lines[3] == "line 9: R7: the map does not hold it"
-    assert deciders.counts(entries) == {"confirmed": 1, "proposed": 2, "nobody named": 1, "not in the map": 1, "owner differs": 1, "not read": 0}
+    assert deciders.counts(entries) == {"confirmed": 1, "proposed": 2, "nobody named": 1, "not in the map": 1, "a team": 0, "owner differs": 1, "not read": 0}
 
 
 def test_who_took_an_earlier_decision_is_not_read_as_who_owns_anything():
@@ -139,16 +139,16 @@ def test_a_copy_of_a_map_that_is_not_in_the_known_form_is_refused_and_nothing_is
         deciders.read(doc)
 
 
-def test_it_reads_no_clock_calls_nothing_and_no_copy_of_a_map_is_in_the_repository_yet():
+def test_it_reads_no_clock_and_calls_nothing():
     import ast
     tree = ast.parse((ROOT / "pmo/deciders.py").read_text(encoding="utf-8"))
     imported = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names} | {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
-    assert imported == {"__future__", "re"}, "it imports the pattern library and nothing that reads a clock, a file or a network"
+    assert imported == {"__future__", "re", "datetime"}, "it imports the pattern library and dates, and nothing that reads a file or a network"
+    assert not [n for n in ast.walk(tree) if isinstance(n, ast.Attribute) and n.attr in ("today", "now", "utcnow")], "a day is read from the map and the pack, never from a clock"
     assert not [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ("open", "eval", "exec", "__import__")]
     kept = deciders.read(MAP)
     kept["billing-performance"]["also"].append("x")
     assert "x" not in MAP["things"][0]["also"], "what is read is a copy"
-    assert not (ROOT / "map").exists(), "when a copy is added, it comes with the record of where it was taken from"
     assert MAP["fictional"] is True and "invented" in MAP["company"]
 
 
@@ -165,11 +165,63 @@ def test_the_gate_prints_who_decides_only_when_a_copy_of_a_map_is_there_and_neve
     shutil.copy(ROOT / "tests/map_example/owners.json", tmp_path / "map/owners.json")
     check_packs.who_decides(Path("packs/2031-01-06.md"), FACTS)
     out = capsys.readouterr().out
-    assert "WHO DECIDES, by the map (2 proposed). Owners are compared for risks only. These stop nothing." in out
-    assert "WHO DECIDES line 6: R8, read by way of I5 because the map does not hold it: Portfolio forum decides, proposed and not confirmed" in out
+    assert ("WHO DECIDES, by the map of An invented company, written for these tests, a fictional company, as it was on 2026-12-01. "
+            "The pack is of 2031-01-06, 1497 days later (2 proposed). Owners are compared for risks only. These stop nothing.") in out
+    assert "WHO DECIDES line 6: R8, read by way of I5 because the map does not hold it: the map proposes that Portfolio forum decides, and Portfolio forum has not confirmed it" in out
     (tmp_path / "map/owners.json").write_text('{"schema": 9}', encoding="utf-8")
     check_packs.who_decides(Path("packs/2031-01-06.md"), FACTS)
     assert "the copy of the map could not be read, so who decides is not shown: it is not schema 1" in capsys.readouterr().out
     (tmp_path / "map/owners.json").write_text("not json", encoding="utf-8")
     check_packs.who_decides(Path("packs/2031-01-06.md"), FACTS)
     assert "could not be read" in capsys.readouterr().out
+
+
+def test_a_thing_is_found_by_the_name_the_map_gives_it_and_a_team_is_not_asked_who_decides_it():
+    """The fault found on the first real export: a team the map holds was printed as a thing the map does not hold."""
+    entries = deciders.who_decides(_pack("Agree how Data Platform delivers the API.", "Give Billing two more engineers."), FACTS, THINGS)
+    assert _states(entries) == [("Data Platform", "a team"), ("Billing", "not in the map")], "the map here holds one of the two teams"
+    assert deciders.said(entries)[0] == "line 6: Data Platform: a team the map holds. A map says who decides about a piece of work, not about a team"
+    assert deciders.counts(entries)["a team"] == 1
+    by_name = {"forecast": [{"initiative": "I9", "name": "Lakehouse ingestion API for document intake"}]}
+    found = deciders.who_decides(_pack("Decide on I9."), by_name, THINGS)[0]["names"][0]
+    assert (found["decides"], found["through"]) == ("Portfolio forum", None), "the facts know it as I9, the map by its name only"
+
+
+def test_confirmed_says_who_confirmed_and_when_and_proposed_says_who_has_not():
+    doc = copy.deepcopy(MAP)
+    doc["things"][2].update(confirms="PM Policy")
+    said = deciders.said(deciders.who_decides(_pack("Decide on I1.", "Decide on I5."), FACTS, deciders.read(doc)))
+    assert said == ["line 6: I1: PM Policy decides. PM Policy confirmed it on 2026-12-01",
+                    "line 7: I5: the map proposes that Portfolio forum decides, and Portfolio forum has not confirmed it"]
+    doc["things"][0].update(confirms=None)
+    assert deciders.said(deciders.who_decides(_pack("Decide on I5."), FACTS, deciders.read(doc))) == [
+        "line 6: I5: the map proposes that Portfolio forum decides, and nobody has confirmed it"]
+
+
+@pytest.mark.parametrize("pack_day, tail", [("2026-12-02", "1 day later"), ("2026-12-31", "30 days later"), ("2026-12-01", "the same day"),
+                                            ("2026-11-30", "1 day before the map was drawn")])
+def test_the_day_the_map_was_drawn_is_said_beside_the_day_of_the_pack(pack_day, tail):
+    line = deciders.about(MAP, {"commit": "0123456789abcdef0123456789abcdef01234567"}, pack_day)
+    assert line == ("the map of An invented company, written for these tests, a fictional company, as it was on 2026-12-01, "
+                    f"taken at commit 0123456. The pack is of {pack_day}, {tail}")
+
+
+@pytest.mark.parametrize("change, why", [(lambda d: d.pop("as_of"), "the day it was drawn"), (lambda d: d.update(as_of="2026-13-40"), "the day it was drawn"),
+                                         (lambda d: d.update(company="A\nB"), "one line"), (lambda d: d.update(company=""), "one line")])
+def test_a_map_that_does_not_say_whose_it_is_or_of_what_day_is_not_described(change, why):
+    doc = copy.deepcopy(MAP)
+    change(doc)
+    with pytest.raises(deciders.Unreadable, match=why):
+        deciders.about(doc)
+    assert deciders.about(MAP, None, "the-readme") == deciders.about(MAP), "a pack with no day in its name gets no count of days"
+    real = dict(MAP, fictional=False, company="Somebody")
+    assert deciders.about(real) == "the map of Somebody as it was on 2026-12-01"
+
+
+def test_the_reader_takes_what_the_other_repository_tests_its_export_against():
+    """permeable keeps this file as the export of its small test map and fails when its export stops matching it. Here
+    the reader has to take the same bytes. Change the form on one side and one of the two tests fails."""
+    small = json.loads((ROOT / "tests/map_example/owners.small.json").read_text(encoding="utf-8"))
+    things = deciders.read(small)
+    assert things and deciders.about(small)
+    assert {t["kind"] for t in things.values()} <= set(deciders.KINDS)

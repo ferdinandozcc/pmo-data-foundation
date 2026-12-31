@@ -1,0 +1,199 @@
+{
+ "as_of": "2026-12-15",
+ "company": "Tavrine",
+ "fictional": true,
+ "map": "tavrine",
+ "schema": 1,
+ "things": [
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "ai-platform",
+   "kind": "team",
+   "name": "AI Platform",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "billing",
+   "kind": "team",
+   "name": "Billing",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [
+    "I5"
+   ],
+   "confirmed_on": null,
+   "confirms": "Portfolio forum",
+   "decided_by": "Portfolio forum",
+   "id": "billing-performance-and-scale",
+   "kind": "work",
+   "name": "Billing performance and scale",
+   "owned_by": null,
+   "state": "proposed"
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "claims",
+   "kind": "team",
+   "name": "Claims",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [
+    "I2"
+   ],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "claims-straight-through-processing",
+   "kind": "work",
+   "name": "Claims straight-through processing",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "data-platform",
+   "kind": "team",
+   "name": "Data Platform",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "delivery-tracker",
+   "kind": "data",
+   "name": "Delivery tracker",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [
+    "Document intake",
+    "I3"
+   ],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "document-intake-automation-for-underwriting",
+   "kind": "work",
+   "name": "Document intake automation for underwriting",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "pmo",
+   "kind": "team",
+   "name": "PMO",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "policy",
+   "kind": "team",
+   "name": "Policy",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [
+    "I4",
+    "Portfolio data platform (lakehouse)"
+   ],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "portfolio-data-platform",
+   "kind": "work",
+   "name": "Portfolio data platform",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "portfolio-forum",
+   "kind": "team",
+   "name": "Portfolio forum",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [
+    "I1"
+   ],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "pricing-rules-engine-upgrade",
+   "kind": "work",
+   "name": "Pricing rules engine upgrade",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [
+    "I6"
+   ],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "release-automation-and-test-coverage",
+   "kind": "work",
+   "name": "Release automation and test coverage",
+   "owned_by": null,
+   "state": null
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "sprint-predictability",
+   "kind": "number",
+   "name": "Sprint predictability",
+   "owned_by": "PMO",
+   "state": null
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "work-that-reached-production-with-a-defect",
+   "kind": "number",
+   "name": "Work that reached production with a defect",
+   "owned_by": "PMO",
+   "state": null
+  }
+ ]
+}

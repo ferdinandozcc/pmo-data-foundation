@@ -20,6 +20,7 @@ line. Standard library only, and it calls nothing.
 from __future__ import annotations
 
 import re
+from datetime import date
 
 SCHEMA = 1
 STATES = ("confirmed", "proposed")                  # what a map may say of a decider it names
@@ -62,6 +63,32 @@ def read(doc: object) -> dict[str, dict]:
                 raise Unreadable(f"two things answer to the same name: {key[:40]}")
         things[t["id"]] = {**t, "also": list(t["also"])}
     return things
+
+
+def _day(text: object) -> date | None:
+    try:
+        return date.fromisoformat(text) if isinstance(text, str) and DAY.fullmatch(text) else None
+    except ValueError:
+        return None
+
+
+def about(doc: dict, source: dict | None = None, pack_day: str | None = None) -> str:
+    """Which map a copy is and how old, in one line, or Unreadable. A map is a day's picture of a company, so the day
+    it was drawn is said every time, beside the day of the pack where that is known."""
+    company, day = doc.get("company"), doc.get("as_of")
+    if not (isinstance(company, str) and company.strip() and "\n" not in company and len(company) <= 80):
+        raise Unreadable("it does not name its company in one line")
+    drawn = _day(day)
+    if drawn is None:
+        raise Unreadable("it does not say the day it was drawn, as YYYY-MM-DD")
+    line = f"the map of {company.strip()}{', a fictional company,' if doc.get('fictional') else ''} as it was on {day}"
+    if source and isinstance(source.get("commit"), str):
+        line += f", taken at commit {source['commit'][:7]}"
+    if _day(pack_day):
+        apart = (_day(pack_day) - drawn).days       # type: ignore[operator]
+        days = f"{abs(apart)} day{'' if abs(apart) == 1 else 's'}"
+        line += f". The pack is of {pack_day}, " + (f"{days} later" if apart > 0 else "the same day" if apart == 0 else f"{days} before the map was drawn")
+    return line
 
 
 def lines(pack: str) -> list[tuple[int, str]]:
@@ -124,7 +151,7 @@ def who_decides(pack: str, facts: dict, things: dict[str, dict]) -> list[dict]:
     here = known(facts)
     in_map: dict[str, dict] = {}
     for t in things.values():
-        for key in (t["id"], *t["also"]):
+        for key in (t["id"], t["name"], *t["also"]):     # read() has refused two things that answer to one name
             in_map.setdefault(key.casefold(), t)
     names = {ident: ident for ident in here if here[ident]["kind"] != "team"}
     names |= {x["name"]: ident for ident, x in here.items() if x["name"]}
@@ -155,9 +182,11 @@ def _one(ident: str, here: dict[str, dict], in_map: dict[str, dict]) -> dict:
         found, through = in_map.get(fact["of"].casefold()), fact["of"]
     one = {"thing": ident, "kind": fact["kind"], "through": through if found else None, "owner": fact["owner"],
            "map_owner": found["owned_by"] if found else None, "decides": found["decided_by"] if found else None,
-           "confirms": found["confirms"] if found else None}
+           "confirms": found["confirms"] if found else None, "confirmed_on": found["confirmed_on"] if found else None}
     if found is None:
         one["state"] = "not in the map"
+    elif found["kind"] == "team" or fact["kind"] == "team":
+        one["state"] = "a team"                     # a map says who decides about a piece of work, never about a team
     elif found["decided_by"] is None:
         one["state"] = "nobody named"
     else:
@@ -181,10 +210,12 @@ def said(entries: list[dict]) -> list[str]:
                 tail = "the map does not hold it"
             elif n["state"] == "nobody named":
                 tail = "the map names nobody who decides" + (f". {n['confirms']} could say" if n["confirms"] else "")
+            elif n["state"] == "a team":
+                tail = "a team the map holds. A map says who decides about a piece of work, not about a team"
             elif n["state"] == "confirmed":
-                tail = f"{n['decides']} decides, confirmed"
+                tail = f"{n['decides']} decides. " + (f"{n['confirms']} confirmed it" if n["confirms"] else "It was confirmed") + f" on {n['confirmed_on']}"
             else:
-                tail = f"{n['decides']} decides, proposed and not confirmed"
+                tail = f"the map proposes that {n['decides']} decides, and " + (f"{n['confirms']} has not confirmed it" if n["confirms"] else "nobody has confirmed it")
             if n["asks_another"]:
                 tail += f". The facts name {n['owner']} as its owner, which is another role"
             if n["owner_differs"]:
@@ -194,7 +225,7 @@ def said(entries: list[dict]) -> list[str]:
 
 
 def counts(entries: list[dict]) -> dict[str, int]:
-    tally = {"confirmed": 0, "proposed": 0, "nobody named": 0, "not in the map": 0, "owner differs": 0, "not read": 0}
+    tally = {"confirmed": 0, "proposed": 0, "nobody named": 0, "not in the map": 0, "a team": 0, "owner differs": 0, "not read": 0}
     for e in entries:
         tally["not read"] += "note" in e
         for n in e["names"]:
