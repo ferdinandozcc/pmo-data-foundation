@@ -33,25 +33,34 @@ jobs:
     timeout-minutes: 10
     env:
       PMO_SOURCE: jira
+      INITIATIVE: ${{ inputs.initiative }}
+      ISSUE: ${{ inputs.issue }}
       JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
       JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
       JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e .
+
+      # What was typed when the run was started reaches a command only as a value, never as part of its text, and
+      # only if it is an initiative id and an issue number.
+      - name: The inputs are an initiative id and an issue number
+        run: |
+          [[ "$INITIATIVE" =~ ^[A-Za-z][A-Za-z0-9_-]{0,19}$ ]] || { echo "::error::Not an initiative id."; exit 1; }
+          [[ -z "$ISSUE" || "$ISSUE" =~ ^[0-9]{1,6}$ ]] || { echo "::error::Not an issue number."; exit 1; }
 
       - name: Write the memo from live data and check it
         run: |
           set -o pipefail
-          python decide.py "${{ inputs.initiative }}" | tee memo.log
+          python decide.py "$INITIATIVE" | tee memo.log
 
       - name: Pull request description
         run: |
           {
-            echo "Decision memo for ${{ inputs.initiative }}, written from live Jira by \`decide.py\`. No model was involved."
-            [ -n "${{ inputs.issue }}" ] && echo && echo "Answers #${{ inputs.issue }}."
+            echo "Decision memo for $INITIATIVE, written from live Jira by \`decide.py\`. No model was involved."
+            [ -n "$ISSUE" ] && echo && echo "Answers #$ISSUE."
             echo
             echo "**Review before merging.** Merging means the memo goes to the forum as written."
             echo
@@ -59,7 +68,7 @@ jobs:
           } > pr-body.md
 
       - name: Open the pull request for review
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1   # v8.1.3
         with:
           branch: decision-memo/${{ inputs.initiative }}
           title: "Decision memo: ${{ inputs.initiative }}"
