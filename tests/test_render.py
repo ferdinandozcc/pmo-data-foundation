@@ -20,10 +20,15 @@ ROOT = Path(__file__).resolve().parent.parent
 @pytest.fixture
 def copy(tmp_path):
     """The committed inputs and the committed page in a scratch folder, exactly as they are."""
-    for name in render.INPUTS + (render.PAGE,):
+    for name in render.read_from(ROOT) + (render.PAGE,):               # with the saved pack on the page, when there is one
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / name, tmp_path / name)
     return tmp_path
+
+
+def _not_its_text():
+    """What render says of a narrative that is not the one it should be: the build's, or the saved pack's once one is on the page."""
+    return "is not the text of" if len(render.read_from(ROOT)) > len(render.INPUTS) else "is not the one the build wrote"
 
 
 def _hashes(root):
@@ -89,9 +94,9 @@ def test_a_narrative_that_is_not_the_one_the_build_wrote_cannot_reach_the_page(c
     before = (copy / render.PAGE).read_bytes()
     path = copy / "docs/steering-pack.md"
     saved = path.read_text(encoding="utf-8")
-    line = saved[len(render.HEAD):].splitlines()[1]
-    cases = [(saved.replace(line, "Predictability: teams delivered 99.9% of committed points."), "is not the one the build wrote"),
-             (saved.replace(line, line + " All is well."), "is not the one the build wrote"),          # same figures, same check, other words
+    line = next(x for x in saved[len(render.HEAD):].splitlines() if x.startswith("Predictability"))
+    cases = [(saved.replace(line, "Predictability: teams delivered 99.9% of committed points."), _not_its_text()),
+             (saved.replace(line, line + " All is well."), _not_its_text()),          # same figures, same check, other words
              (saved + render.MARK + "{}", "one grounding check"),
              (saved.replace(render.HEAD, "# Another heading\n\n"), "is not a heading")]
     for edited, why in cases:
@@ -107,7 +112,7 @@ def test_with_a_hash_recorded_by_the_build_the_narrative_has_to_match_it(copy, c
     _rewrite(copy, "data/page.json", lambda p: {**p, "narrative_sha256": h.sha256(narrative.encode()).hexdigest()})
     assert render.main(["--check"], copy) == 0
     _rewrite(copy, "data/page.json", lambda p: {**p, "narrative_sha256": "0" * 64})
-    assert render.main(["--check"], copy) == 1 and "is not the one the build wrote" in capsys.readouterr().err
+    assert render.main(["--check"], copy) == 1 and _not_its_text() in capsys.readouterr().err
 
 
 def test_a_saved_check_that_is_not_what_the_code_says_is_refused(copy, capsys):
@@ -164,7 +169,7 @@ def test_rendering_opens_only_its_inputs_and_no_connection(copy, monkeypatch):
     monkeypatch.setattr(subprocess, "run", no_network)
     assert render.main(["--check"], copy) == 0
     inside = {p.relative_to(copy.resolve()).as_posix() for p in opened if copy.resolve() in p.parents}
-    assert inside == set(render.INPUTS) | {render.PAGE}
+    assert inside == set(render.read_from(ROOT)) | {render.PAGE}
 
 
 def test_the_command_loads_no_connector_and_nothing_that_builds_the_data():
@@ -181,6 +186,7 @@ def test_the_build_writes_a_page_that_the_render_gives_back(tmp_path):
     built = subprocess.run([sys.executable, "build.py"], cwd=scratch, capture_output=True, text=True)  # noqa: S603
     assert built.returncode == 0, built.stderr[-400:]
     page = json.loads((scratch / "data/page.json").read_text(encoding="utf-8"))
+    assert "pack" not in page, "a build puts the template on the page, and only the weekly job names a pack after it"
     assert page["schema"] == render.SCHEMA and len(page["narrative_sha256"]) == 64 and page["target_split"] == json.loads((scratch / "data/portfolio.json").read_text())["target_split"]
     before = hashlib.sha256((scratch / render.PAGE).read_bytes()).hexdigest()
     for argv in (["render.py", "--check"], ["render.py"]):

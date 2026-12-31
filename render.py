@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -35,6 +36,7 @@ INPUTS = ("data/facts.json", "data/operating.json", "data/dora.json", "data/port
 SCHEMA = 1
 HEAD = "# Steering pack (draft for human review)\n\n"
 MARK = "\n\nGrounding check: "
+PACK = re.compile(r"packs/\d{4}-\d{2}-\d{2}\.md")       # the only kind of file data/page.json may name as the pack on the page
 
 
 class Missing(Exception):
@@ -61,11 +63,20 @@ def _json(root: Path, name: str) -> dict:
     return value
 
 
-def saved_pack(text: str, facts: dict, page: dict) -> tuple[str, dict]:
-    """The narrative as build.py saved it, with its check worked out again from the facts.
+def pack_body(text: str) -> str:
+    """The text of a saved pack as the page shows it: without the pack's own first heading, which the page already has."""
+    lines = text.strip().splitlines()
+    if lines and lines[0].startswith("# "):
+        lines = lines[1:]
+    return "\n".join(lines).strip()
 
-    The narrative has to be the one the build wrote. data/page.json holds its hash when the build recorded one.
-    Without a hash it has to be, word for word, the narrative the code writes from the facts."""
+
+def saved_pack(text: str, facts: dict, page: dict, root: Path = ROOT) -> tuple[str, dict]:
+    """The narrative on the page, with its check worked out again from the facts.
+
+    When data/page.json names a saved pack, the narrative has to be, word for word, the body of that committed file.
+    Otherwise it has to be the one the build wrote: data/page.json holds its hash when the build recorded one, and
+    without a hash it has to be, word for word, the narrative the code writes from the facts."""
     if not text.startswith(HEAD) or text.count(MARK) != 1:
         raise Missing("docs/steering-pack.md is not a heading, a narrative and one grounding check.")
     narrative, saved = text[len(HEAD):].split(MARK)
@@ -73,9 +84,13 @@ def saved_pack(text: str, facts: dict, page: dict) -> tuple[str, dict]:
         saved = json.loads(saved)
     except json.JSONDecodeError as problem:
         raise Missing(f"The grounding check in docs/steering-pack.md is not JSON: {problem}") from problem
-    recorded = page.get("narrative_sha256")
-    written = hashlib.sha256(narrative.encode("utf-8")).hexdigest() == recorded if recorded else narrative == template_narrative(facts)
-    if not written:
+    recorded, named = page.get("narrative_sha256"), page.get("pack")
+    if named is not None:
+        if not isinstance(named, str) or not PACK.fullmatch(named):
+            raise Missing("data/page.json names a pack that is not a file such as packs/2026-12-28.md.")
+        if narrative != pack_body(_read(root, named)) or hashlib.sha256(narrative.encode("utf-8")).hexdigest() != recorded:
+            raise Missing(f"The narrative in docs/steering-pack.md is not the text of {named}.")
+    elif not (hashlib.sha256(narrative.encode("utf-8")).hexdigest() == recorded if recorded else narrative == template_narrative(facts)):
         raise Missing("The narrative in docs/steering-pack.md is not the one the build wrote from these facts.")
     now = check(narrative, facts)
     if now != saved:
@@ -104,8 +119,8 @@ def inputs(root: Path = ROOT) -> tuple[dict, dict, dict]:
     """The three arguments of pmo.dashboard.render, read from the committed files."""
     facts, extras, dora, portfolio = (_json(root, name) for name in INPUTS[:4])
     page = page_file(_json(root, "data/page.json"), portfolio)
-    narrative, verdict = saved_pack(_read(root, "docs/steering-pack.md"), facts, page)
-    pack = {"facts": facts, "narrative": narrative, "check": verdict, "review": REVIEW}
+    narrative, verdict = saved_pack(_read(root, "docs/steering-pack.md"), facts, page, root)
+    pack = {"facts": facts, "narrative": narrative, "check": verdict, "review": REVIEW, "source": page.get("pack")}
     replay = _json(root, "packs/replay.json")
     if not isinstance(replay.get("packs"), dict) or not replay["packs"]:
         raise Missing("packs/replay.json holds no saved pack. Run `python replay.py`.")
@@ -114,6 +129,12 @@ def inputs(root: Path = ROOT) -> tuple[dict, dict, dict]:
     except ValueError as err:
         raise Missing(f"packs/replay.json cannot be shown: {err}. Run `python replay.py`.") from err
     return pack, page["target_split"], {**extras, "dora": dora, "sources": page["sources"], "replay": replay}
+
+
+def read_from(root: Path = ROOT) -> tuple[str, ...]:
+    """Every file the page is rendered from: the inputs, and the saved pack when data/page.json names one."""
+    named = _json(root, "data/page.json").get("pack")
+    return INPUTS + ((named,) if isinstance(named, str) and PACK.fullmatch(named) else ())
 
 
 def page(root: Path = ROOT) -> str:
