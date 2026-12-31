@@ -19,6 +19,10 @@
   "A real number said of something the facts do not hold": "misplaced",
   "A percentage turned into days": "misplaced",
   "The sprint number moved by one": "misplaced",
+  "The chance of an initiative replaced by its own count of remaining items": "misplaced",
+  "The target date of an initiative replaced by its own P50 date": "misplaced",
+  "Two initiatives in one sentence, each with the other's chance": "misplaced",
+  "An initiative named by its identifier, with another's chance": "misplaced",
   "An off-track initiative called on track": "words",
   "The line of an off-track initiative left out": "words"
  },
@@ -26,14 +30,18 @@
   "2026-11-27-example.md": {
    "as_saved": "passed",
    "faults": {
-    "Two real percentages swapped": "passed",
-    "An initiative given another initiative's odds": "passed",
-    "An initiative given another initiative's target date": "passed",
-    "An off-track initiative called on track": "passed",
+    "Two real percentages swapped": "flagged",
+    "An initiative given another initiative's odds": "flagged",
+    "An initiative given another initiative's target date": "flagged",
+    "An off-track initiative called on track": "flagged",
     "The line of an off-track initiative left out": "refused",
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
+    "The chance of an initiative replaced by its own count of remaining items": "flagged",
+    "The target date of an initiative replaced by its own P50 date": "flagged",
+    "Two initiatives in one sentence, each with the other's chance": "flagged",
+    "An initiative named by its identifier, with another's chance": "flagged",
     "An invented count, in no fact": "refused",
     "A count that is only the day of a date in the facts": "refused",
     "A month and a year in words, where the facts hold no date": "refused",
@@ -46,19 +54,30 @@
     "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
+   },
+   "true_lines": {
+    "A true line with a team's load beside it": "passed",
+    "A true line with the sprint and the work in progress": "passed",
+    "A true line, then another initiative by its identifier with its own date": "passed",
+    "A true line where at risk is said of something else": "passed",
+    "The text the template writes from the same facts": "passed"
    }
   },
   "2026-12-08.md": {
    "as_saved": "passed",
    "faults": {
-    "Two real percentages swapped": "passed",
-    "An initiative given another initiative's odds": "passed",
-    "An initiative given another initiative's target date": "passed",
-    "An off-track initiative called on track": "passed",
+    "Two real percentages swapped": "flagged",
+    "An initiative given another initiative's odds": "flagged",
+    "An initiative given another initiative's target date": "flagged",
+    "An off-track initiative called on track": "flagged",
     "The line of an off-track initiative left out": "passed",
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
+    "The chance of an initiative replaced by its own count of remaining items": "flagged",
+    "The target date of an initiative replaced by its own P50 date": "flagged",
+    "Two initiatives in one sentence, each with the other's chance": "flagged",
+    "An initiative named by its identifier, with another's chance": "flagged",
     "An invented count, in no fact": "refused",
     "A count that is only the day of a date in the facts": "refused",
     "A month and a year in words, where the facts hold no date": "refused",
@@ -71,19 +90,30 @@
     "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
+   },
+   "true_lines": {
+    "A true line with a team's load beside it": "passed",
+    "A true line with the sprint and the work in progress": "passed",
+    "A true line, then another initiative by its identifier with its own date": "passed",
+    "A true line where at risk is said of something else": "passed",
+    "The text the template writes from the same facts": "passed"
    }
   },
   "2026-12-10.md": {
    "as_saved": "passed",
    "faults": {
-    "Two real percentages swapped": "passed",
-    "An initiative given another initiative's odds": "passed",
-    "An initiative given another initiative's target date": "passed",
-    "An off-track initiative called on track": "passed",
+    "Two real percentages swapped": "flagged",
+    "An initiative given another initiative's odds": "flagged",
+    "An initiative given another initiative's target date": "flagged",
+    "An off-track initiative called on track": "flagged",
     "The line of an off-track initiative left out": "passed",
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
+    "The chance of an initiative replaced by its own count of remaining items": "flagged",
+    "The target date of an initiative replaced by its own P50 date": "flagged",
+    "Two initiatives in one sentence, each with the other's chance": "flagged",
+    "An initiative named by its identifier, with another's chance": "flagged",
     "An invented count, in no fact": "refused",
     "A count that is only the day of a date in the facts": "refused",
     "A month and a year in words, where the facts hold no date": "refused",
@@ -96,19 +126,30 @@
     "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
+   },
+   "true_lines": {
+    "A true line with a team's load beside it": "passed",
+    "A true line with the sprint and the work in progress": "passed",
+    "A true line, then another initiative by its identifier with its own date": "passed",
+    "A true line where at risk is said of something else": "passed",
+    "The text the template writes from the same facts": "passed"
    }
   },
   "2026-12-14.md": {
    "as_saved": "passed",
    "faults": {
-    "Two real percentages swapped": "passed",
-    "An initiative given another initiative's odds": "passed",
-    "An initiative given another initiative's target date": "passed",
-    "An off-track initiative called on track": "passed",
+    "Two real percentages swapped": "flagged",
+    "An initiative given another initiative's odds": "flagged",
+    "An initiative given another initiative's target date": "flagged",
+    "An off-track initiative called on track": "flagged",
     "The line of an off-track initiative left out": "passed",
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
+    "The chance of an initiative replaced by its own count of remaining items": "flagged",
+    "The target date of an initiative replaced by its own P50 date": "flagged",
+    "Two initiatives in one sentence, each with the other's chance": "flagged",
+    "An initiative named by its identifier, with another's chance": "flagged",
     "An invented count, in no fact": "refused",
     "A count that is only the day of a date in the facts": "refused",
     "A month and a year in words, where the facts hold no date": "refused",
@@ -121,19 +162,30 @@
     "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
+   },
+   "true_lines": {
+    "A true line with a team's load beside it": "passed",
+    "A true line with the sprint and the work in progress": "passed",
+    "A true line, then another initiative by its identifier with its own date": "passed",
+    "A true line where at risk is said of something else": "passed",
+    "The text the template writes from the same facts": "passed"
    }
   },
   "2026-12-15.md": {
    "as_saved": "passed",
    "faults": {
-    "Two real percentages swapped": "passed",
-    "An initiative given another initiative's odds": "passed",
-    "An initiative given another initiative's target date": "passed",
-    "An off-track initiative called on track": "passed",
+    "Two real percentages swapped": "flagged",
+    "An initiative given another initiative's odds": "flagged",
+    "An initiative given another initiative's target date": "flagged",
+    "An off-track initiative called on track": "flagged",
     "The line of an off-track initiative left out": "passed",
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
+    "The chance of an initiative replaced by its own count of remaining items": "flagged",
+    "The target date of an initiative replaced by its own P50 date": "flagged",
+    "Two initiatives in one sentence, each with the other's chance": "flagged",
+    "An initiative named by its identifier, with another's chance": "flagged",
     "An invented count, in no fact": "refused",
     "A count that is only the day of a date in the facts": "refused",
     "A month and a year in words, where the facts hold no date": "refused",
@@ -146,19 +198,30 @@
     "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
+   },
+   "true_lines": {
+    "A true line with a team's load beside it": "passed",
+    "A true line with the sprint and the work in progress": "passed",
+    "A true line, then another initiative by its identifier with its own date": "passed",
+    "A true line where at risk is said of something else": "passed",
+    "The text the template writes from the same facts": "passed"
    }
   },
   "2026-12-21.md": {
    "as_saved": "passed",
    "faults": {
-    "Two real percentages swapped": "passed",
-    "An initiative given another initiative's odds": "passed",
-    "An initiative given another initiative's target date": "passed",
-    "An off-track initiative called on track": "passed",
+    "Two real percentages swapped": "flagged",
+    "An initiative given another initiative's odds": "flagged",
+    "An initiative given another initiative's target date": "flagged",
+    "An off-track initiative called on track": "flagged",
     "The line of an off-track initiative left out": "passed",
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
+    "The chance of an initiative replaced by its own count of remaining items": "flagged",
+    "The target date of an initiative replaced by its own P50 date": "flagged",
+    "Two initiatives in one sentence, each with the other's chance": "flagged",
+    "An initiative named by its identifier, with another's chance": "flagged",
     "An invented count, in no fact": "refused",
     "A count that is only the day of a date in the facts": "refused",
     "A month and a year in words, where the facts hold no date": "refused",
@@ -171,19 +234,30 @@
     "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
+   },
+   "true_lines": {
+    "A true line with a team's load beside it": "passed",
+    "A true line with the sprint and the work in progress": "passed",
+    "A true line, then another initiative by its identifier with its own date": "passed",
+    "A true line where at risk is said of something else": "passed",
+    "The text the template writes from the same facts": "passed"
    }
   },
   "2026-12-28.md": {
    "as_saved": "passed",
    "faults": {
-    "Two real percentages swapped": "passed",
-    "An initiative given another initiative's odds": "passed",
-    "An initiative given another initiative's target date": "passed",
-    "An off-track initiative called on track": "passed",
+    "Two real percentages swapped": "flagged",
+    "An initiative given another initiative's odds": "flagged",
+    "An initiative given another initiative's target date": "flagged",
+    "An off-track initiative called on track": "flagged",
     "The line of an off-track initiative left out": "passed",
     "A percentage turned into days": "passed",
     "A percentage rounded to a whole number": "refused",
     "The sprint number moved by one": "passed",
+    "The chance of an initiative replaced by its own count of remaining items": "flagged",
+    "The target date of an initiative replaced by its own P50 date": "flagged",
+    "Two initiatives in one sentence, each with the other's chance": "flagged",
+    "An initiative named by its identifier, with another's chance": "flagged",
     "An invented count, in no fact": "refused",
     "A count that is only the day of a date in the facts": "refused",
     "A month and a year in words, where the facts hold no date": "refused",
@@ -196,6 +270,13 @@
     "A decision and a risk that are in no fact": "refused",
     "A month with no day, in no fact": "refused",
     "An invented percentage": "refused"
+   },
+   "true_lines": {
+    "A true line with a team's load beside it": "passed",
+    "A true line with the sprint and the work in progress": "passed",
+    "A true line, then another initiative by its identifier with its own date": "passed",
+    "A true line where at risk is said of something else": "passed",
+    "The text the template writes from the same facts": "passed"
    }
   }
  }

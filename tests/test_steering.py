@@ -1,3 +1,4 @@
+import json
 
 
 def test_decided_initiative_is_not_asked_again():
@@ -156,3 +157,83 @@ def test_how_a_number_is_written():
     assert _refused("Billing R8 D1. Read at 2031-04-09T06:47:00Z.", f) == ["2031-04-09T06:47:00Z"]
     assert _refused("Billing R8 D1. There are 47 items.", f) == ["47"], "and its minutes state no number"
     assert _refused("Billing R8 D1. There are 999 items.", f) == ["999"] and _refused("Billing R8 D1. All 100 of them.", f) == [], "a percentile ends at 100"
+
+
+def _forecast():
+    return {"forecast": [
+        {"initiative": "I1", "name": "Pricing engine", "status": "at risk", "target": "2031-03-19", "p50": "2031-03-07", "p85": "2031-03-21", "on_time_probability_pct": 56, "remaining_items": 29},
+        {"initiative": "I5", "name": "Billing", "status": "off track", "target": "2031-02-05", "p50": "2031-03-21", "p85": "2031-04-18", "on_time_probability_pct": 0, "remaining_items": 14},
+        {"initiative": "I6", "name": "Billing scale-out", "status": "on track", "target": "2031-05-01", "p50": "2031-04-01", "p85": "2031-04-20", "on_time_probability_pct": 97, "remaining_items": 3}],
+        "raid": [{"id": "R9", "initiative": "I5", "score": 16, "due": "2031-01-08", "description": "Billing has no owner"}], "sprint": 13}
+
+
+def _read(text):
+    from pmo import claims
+    return [(e["kind"], e.get("initiative"), e.get("said") if e["kind"] != "not read" else None, e.get("facts")) for e in claims.read(text, _forecast())]
+
+
+def test_what_a_sentence_says_of_one_initiative_is_read_against_its_own_line_of_the_forecast():
+    assert _read("Off track: Billing has a 0% chance of meeting 2031-02-05; P85 2031-04-18. P50 2031-03-21.") == []
+    assert _read("At risk: Pricing engine, 56% chance of meeting 2031-03-19. 85% confidence date is 2031-03-21.") == []
+    for text, found in (
+        ("Off track: Billing has a 16% chance of meeting 2031-02-05.", [("chance", "Billing", "16", 0)]),                 # 16 is the score of its risk
+        ("Off track: Billing has a 14% chance of meeting 2031-02-05.", [("chance", "Billing", "14", 0)]),                 # 14 is its remaining items
+        ("Off track: Billing has an 85% chance of meeting 2031-02-05.", [("chance", "Billing", "85", 0)]),                # 85 is the confidence level
+        ("Off track: Billing has a 0% chance of meeting 2031-01-08.", [("target", "Billing", "2031-01-08", "2031-02-05")]),   # the due date of its risk
+        ("Off track: Billing has a 0% chance of meeting 2031-03-21.", [("target", "Billing", "2031-03-21", "2031-02-05")]),   # its own P50
+        ("Billing: P85 2031-03-21, P50 2031-04-18.", [("p85", "Billing", "2031-03-21", "2031-04-18"), ("p50", "Billing", "2031-04-18", "2031-03-21")]),
+        ("The chance is 56% for Billing.", [("chance", "Billing", "56", 0)]),
+        ("I5 has a 56% chance of meeting 2031-02-05.", [("chance", "Billing", "56", 0)]),
+        ("On track: Billing has a 0% chance of meeting 2031-02-05.", [("status", "Billing", "On track", "off track")]),
+        ("- **At-risk:** Billing.", [("status", "Billing", "At-risk", "off track")]),
+        ("Billing is now on track.", [("status", "Billing", "on track", "off track")]),
+    ):
+        assert _read(text) == found, text
+
+
+def test_a_sentence_that_cannot_be_told_apart_is_reported_and_never_taken_as_right():
+    both = "Billing has a 56% chance of meeting 2031-02-05; Pricing engine has a 0% chance of meeting 2031-03-19."
+    assert _read(both) == [("not read", None, None, None)]
+    assert _read("Billing and Pricing engine both slipped.") == [], "with no claim of a known kind there is nothing to read"
+    assert _read("Billing scale-out has a 97% chance of meeting 2031-05-01.") == [], "a name inside a longer name is the longer one"
+    assert _read("Billing scale-out has a 0% chance of meeting 2031-05-01.") == [("chance", "Billing scale-out", "0", 97)]
+    assert _read("The portfolio has a 40% chance of meeting 2031-02-05.") == [], "no initiative is named, so the claim is about something else"
+
+
+def test_what_is_true_and_sits_beside_an_initiative_is_left_alone():
+    for text in ("Billing has a 0% chance of meeting 2031-02-05 (the team is at 116.7% load).",
+                 "Billing has a 0% chance of meeting 2031-02-05 in sprint 13, with 14 items left.",
+                 "Billing has a 0% chance of meeting 2031-02-05. It waits on I1, target 2031-03-19.",
+                 "Billing puts the release at risk, with a 0% chance of meeting 2031-02-05.",
+                 "Top RAID item (R9, score 16): Billing has no owner. Due 2031-01-08."):
+        assert _read(text) == [], text
+
+
+def test_what_is_read_is_listed_and_does_not_refuse_the_pack():
+    from pmo import steering
+    f = {**_forecast(), "decision_log": {"decisions": []}}
+    text = "Off track: Billing has a 56% chance of meeting 2031-02-05. At risk: Pricing engine has a 56% chance of meeting 2031-03-19. R9."
+    got = steering.check(text, f)
+    assert got["passed"] and got["ungrounded_numbers"] == []
+    assert got["to_read"] == [{"line": 1, "kind": "chance", "initiative": "Billing", "said": "56", "facts": 0}]
+    assert steering.check(text, f, full_pack=False) == {"passed": True, "ungrounded_numbers": [], "to_read": got["to_read"]}
+    clean = steering.check(text.replace("a 56% chance of meeting 2031-02-05", "a 0% chance of meeting 2031-02-05"), f)
+    assert clean["passed"] and "to_read" not in clean
+
+
+def test_the_pack_check_prints_what_to_read_and_still_passes(tmp_path, capsys, monkeypatch):
+    import check_packs
+    from pmo import steering
+    f = {**_forecast(), "decision_log": {"decisions": []}}
+    (tmp_path / "2031-01-06.md").write_text("Off track: Billing has a 56% chance of meeting 2031-02-05. At risk: Pricing engine. R9.", encoding="utf-8")
+    (tmp_path / "2031-01-06.facts.json").write_text(json.dumps(f), encoding="utf-8")
+    assert steering.check((tmp_path / "2031-01-06.md").read_text(), f)["passed"]
+    assert check_packs.main(["--require-snapshots", str(tmp_path / "2031-01-06.md")]) == 0
+    assert "READ line 1: Billing, chance written as 56, the forecast says 0" in capsys.readouterr().out
+
+
+def test_a_claim_about_a_field_the_forecast_does_not_hold_is_listed_and_not_taken_as_right():
+    from pmo import claims
+    f = _forecast()
+    del f["forecast"][1]["p85"]
+    assert claims.read("Billing: P85 2031-04-18.", f) == [{"line": 1, "kind": "p85", "initiative": "Billing", "said": "2031-04-18", "facts": "nothing"}]

@@ -51,16 +51,17 @@ def test_a_check_that_changes_its_mind_fails_until_the_new_verdicts_are_committe
     monkeypatch.setattr(replay, "check", lambda *a, **k: {"passed": True})     # a check that lets everything through
     assert replay.main(["--check"]) == 1
     said = capsys.readouterr().err
+    assert "Two real percentages swapped: was flagged, is passed" in said, "a check that no longer flags is a check that changed its mind"
     assert "An invented percentage: was refused, is passed" in said and "packs/replay.json is not what the check says today" in said
     monkeypatch.setattr(replay, "check", lambda *a, **k: {"passed": False})    # and one that refuses everything
-    assert replay.main(["--check"]) == 1 and "Two real percentages swapped: was passed, is refused" in capsys.readouterr().err
+    assert replay.main(["--check"]) == 1 and "Two real percentages swapped: was flagged, is refused" in capsys.readouterr().err
 
 
 def test_a_table_typed_by_hand_fails(tmp_path, monkeypatch):
     now = replay.verdicts(set(_kept()["packs"]))
     built = replay.table(now)
-    ok, made, through = replay.counts(now)
-    typed = built.replace(f"missed {through}.", f"missed {through - 1}.")
+    ok, made, flagged, through = replay.counts(now)
+    typed = built.replace(f"let {through} pass with nothing said.", f"let {through - 1} pass with nothing said.")
     assert typed != built
     copy = tmp_path / "README.md"
     copy.write_text(replay.README.read_text(encoding="utf-8").replace(built, typed), encoding="utf-8")
@@ -121,7 +122,7 @@ def test_a_pack_the_weekly_job_adds_does_not_fail_the_check_and_is_named(tmp_pat
     monkeypatch.setattr(replay, "PACKS", packs)
     assert replay.main(["--check"]) == 0
     said = capsys.readouterr().out
-    assert "Not in the kept file yet: 2031-01-06.md. As saved it passed." in said and "the check missed" in said
+    assert "Not in the kept file yet: 2031-01-06.md. As saved it passed." in said and "pass with nothing said" in said
     (packs / newest.name).unlink()
     assert replay.main(["--check"]) == 1 and "is no longer a saved pack" in capsys.readouterr().err
 
@@ -143,3 +144,24 @@ def test_what_the_check_is_for_is_refused_in_every_saved_pack():
     assert len(own) == 12
     for pack, row in kept["packs"].items():
         assert [row["faults"][name] for name in own] == ["refused"] * 12, pack
+
+
+def test_a_true_line_that_starts_to_raise_an_alarm_fails_the_check(monkeypatch, capsys):
+    real = replay.check
+    monkeypatch.setattr(replay, "check", lambda text, f, **k: real(text, f, **k) | {"to_read": [{"kind": "not read"}]})   # a check that flags everything
+    assert replay.main(["--check"]) == 1
+    assert "A true line with a team's load beside it: was passed, is flagged" in capsys.readouterr().err
+
+
+def test_a_flag_never_refuses_a_pack_and_is_in_the_result_only_when_there_is_one():
+    from pmo import steering
+    pack = replay.saved()[-1]
+    text, f = pack.read_text(encoding="utf-8"), json.loads(pack.with_suffix(".facts.json").read_text(encoding="utf-8"))
+    assert "to_read" not in steering.check(text, f) and "to_read" not in steering.check(text, f, full_pack=False)
+    for name, kind in replay.KINDS.items():
+        if kind == replay.ABSENT:
+            continue
+        got = steering.check(replay.FAULTS[name](text, f), f)
+        if got.get("to_read"):
+            assert got["passed"] and replay.verdict(got) == "flagged" and not got["ungrounded_numbers"], name
+    assert replay.verdict({"passed": False, "to_read": [1]}) == "refused" and replay.verdict({"passed": True}) == "passed"

@@ -16,7 +16,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from pmo.steering import _numbers_in as _numbers
-from pmo.steering import check
+from pmo.steering import check, template_narrative
 
 ROOT = Path(__file__).resolve().parent
 PACKS, REPLAY, README = ROOT / "packs", ROOT / "packs" / "replay.json", ROOT / "README.md"
@@ -119,6 +119,79 @@ def small_letters(text: str, f: dict) -> str | None:
     return text + f"\nRisk r{n} is retired.\n" if n else None
 
 
+def _line_with(text: str, name: str, needle: str) -> str | None:
+    """The line of the pack that names the initiative and holds the needle."""
+    return next((ln for ln in text.splitlines() if name in ln and needle in ln), None)
+
+
+def own_other_number(text: str, f: dict) -> str | None:
+    """The chance of an initiative replaced by its own count of remaining items: a real number of the right initiative, of the wrong kind."""
+    for x in f["forecast"]:
+        said, line = f"{x['on_time_probability_pct']}% chance", None
+        if x["remaining_items"] != x["on_time_probability_pct"]:
+            line = _line_with(text, x["name"], said)
+        if line:
+            return text.replace(line, line.replace(said, f"{x['remaining_items']}% chance"), 1)
+    return None
+
+
+def own_other_date(text: str, f: dict) -> str | None:
+    """The target date of an initiative replaced by its own P50 date."""
+    for x in f["forecast"]:
+        line = _line_with(text, x["name"], f"meeting {x['target']}") if x["p50"] != x["target"] else None
+        if line:
+            return text.replace(line, line.replace(f"meeting {x['target']}", f"meeting {x['p50']}"), 1)
+    return None
+
+
+def _two(f: dict):
+    return next(((a, b) for a in f["forecast"] for b in f["forecast"] if a["on_time_probability_pct"] != b["on_time_probability_pct"]), None)
+
+
+def two_in_one_sentence(text: str, f: dict) -> str | None:
+    """Two initiatives in one sentence, each given the other's chance."""
+    pair = _two(f)
+    if not pair:
+        return None
+    a, b = pair
+    return text + (f"\n{a['name']} has a {b['on_time_probability_pct']}% chance of meeting {a['target']}; "
+                   f"{b['name']} has a {a['on_time_probability_pct']}% chance of meeting {b['target']}.\n")
+
+
+def by_identifier(text: str, f: dict) -> str | None:
+    """An initiative named only by its identifier and given another's chance."""
+    pair = _two(f)
+    return text + f"\n{pair[0]['initiative']} has a {pair[1]['on_time_probability_pct']}% chance of meeting {pair[0]['target']}.\n" if pair else None
+
+
+# True lines. Each adds to a saved pack a sentence the facts support. None of them should be refused or flagged.
+def _true(x: dict) -> str:
+    return f"{x['name']} has a {x['on_time_probability_pct']}% chance of meeting {x['target']}"
+
+
+def true_with_a_team_load(text: str, f: dict) -> str | None:
+    team, load = next(iter(f["demand_vs_capacity"].items()))
+    return text + f"\n{_true(f['forecast'][0])} (the {team} team is at {load['load_pct']}% load).\n"
+
+
+def true_with_counts(text: str, f: dict) -> str | None:
+    return text + f"\n{_true(f['forecast'][0])} in sprint {f['sprint']}, with {f['flow']['wip_items']} items in progress.\n"
+
+
+def true_with_another_by_identifier(text: str, f: dict) -> str | None:
+    a, b = f["forecast"][0], f["forecast"][1]
+    return text + f"\n{_true(a)}. It waits on {b['initiative']}, target {b['target']}.\n"
+
+
+def true_with_a_status_word_of_something_else(text: str, f: dict) -> str | None:
+    x = next((x for x in f["forecast"] if x["status"] == "off track"), None)
+    return text + f"\n{x['name']} puts the release at risk, with a {x['on_time_probability_pct']}% chance of meeting {x['target']}.\n" if x else None
+
+
+def true_template(text: str, f: dict) -> str | None:
+    return template_narrative(f)
+
+
 def real_number_of_nothing(text: str, f: dict) -> str | None:
     return text + f"\nSupport tickets fell by {f['forecast'][0]['remaining_items']} this week.\n"
 
@@ -172,6 +245,10 @@ FAULTS: dict[str, Fault] = {
     "A percentage turned into days": other_unit,
     "A percentage rounded to a whole number": rounded,
     "The sprint number moved by one": other_sprint,
+    "The chance of an initiative replaced by its own count of remaining items": own_other_number,
+    "The target date of an initiative replaced by its own P50 date": own_other_date,
+    "Two initiatives in one sentence, each with the other's chance": two_in_one_sentence,
+    "An initiative named by its identifier, with another's chance": by_identifier,
     "An invented count, in no fact": invented_count,
     "A count that is only the day of a date in the facts": part_of_a_date,
     "A month and a year in words, where the facts hold no date": month_of_no_date,
@@ -184,6 +261,14 @@ FAULTS: dict[str, Fault] = {
     "A decision and a risk that are in no fact": unknown_id,
     "A month with no day, in no fact": month_only,
     "An invented percentage": invented,
+}
+# Sentences the facts support, each added to a saved pack. A check that refused or flagged one would be raising a wrong alarm.
+TRUE: dict[str, Fault] = {
+    "A true line with a team's load beside it": true_with_a_team_load,
+    "A true line with the sprint and the work in progress": true_with_counts,
+    "A true line, then another initiative by its identifier with its own date": true_with_another_by_identifier,
+    "A true line where at risk is said of something else": true_with_a_status_word_of_something_else,
+    "The text the template writes from the same facts": true_template,
 }
 WRITTEN_BY = "code in replay.py, by the author of the check"
 # What kind of fault each one is. "absent" is the check's own job: a figure that is in no fact. The other two are outside it.
@@ -207,6 +292,10 @@ KINDS: dict[str, str] = {
     "A real number said of something the facts do not hold": MISPLACED,
     "A percentage turned into days": MISPLACED,
     "The sprint number moved by one": MISPLACED,
+    "The chance of an initiative replaced by its own count of remaining items": MISPLACED,
+    "The target date of an initiative replaced by its own P50 date": MISPLACED,
+    "Two initiatives in one sentence, each with the other's chance": MISPLACED,
+    "An initiative named by its identifier, with another's chance": MISPLACED,
     "An off-track initiative called on track": WORDS,
     "The line of an off-track initiative left out": WORDS,
 }
@@ -214,6 +303,11 @@ KINDS: dict[str, str] = {
 
 def saved() -> list[Path]:
     return [p for p in sorted(PACKS.glob("*.md")) if p.name not in ("README.md", "AGENT_PROMPT.md")]
+
+
+def verdict(result: dict) -> str:
+    """Refused by the check, passed with something listed for a person to read, or passed with nothing said."""
+    return "refused" if not result["passed"] else "flagged" if result.get("to_read") else "passed"
 
 
 def verdicts(only: set[str] | None = None) -> dict:
@@ -224,7 +318,7 @@ def verdicts(only: set[str] | None = None) -> dict:
         if only is not None and pack.name not in only:
             continue
         text, facts = pack.read_text(encoding="utf-8"), json.loads(pack.with_suffix(".facts.json").read_text(encoding="utf-8"))
-        row = {"as_saved": "passed" if check(text, facts)["passed"] else "refused", "faults": {}}
+        row = {"as_saved": "passed" if check(text, facts)["passed"] else "refused", "faults": {}, "true_lines": {}}
         for name, make in FAULTS.items():
             try:
                 broken = make(text, facts)
@@ -233,15 +327,28 @@ def verdicts(only: set[str] | None = None) -> dict:
             if broken is None or broken == text:
                 row["faults"][name] = "could not be made"
             else:
-                row["faults"][name] = "passed" if check(broken, facts)["passed"] else "refused"
+                row["faults"][name] = verdict(check(broken, facts))
+        for name, add in TRUE.items():
+            try:
+                longer = add(text, facts)
+            except (KeyError, IndexError, TypeError):
+                longer = None
+            row["true_lines"][name] = "could not be made" if longer is None else verdict(check(longer, facts))
         out["packs"][pack.name] = row
     return out
 
 
-def counts(v: dict) -> tuple[int, int, int]:
-    """Saved packs that pass, faulty copies made, and faulty copies the check let through."""
+def counts(v: dict) -> tuple[int, int, int, int]:
+    """Saved packs that pass, faulty copies made, the ones flagged for a person, and the ones that passed with nothing said."""
     got = [g for row in v["packs"].values() for g in row["faults"].values()]
-    return sum(row["as_saved"] == "passed" for row in v["packs"].values()), sum(g != "could not be made" for g in got), got.count("passed")
+    return (sum(row["as_saved"] == "passed" for row in v["packs"].values()), sum(g != "could not be made" for g in got),
+            got.count("flagged"), got.count("passed"))
+
+
+def true_counts(v: dict) -> tuple[int, int]:
+    """True lines added to saved packs, and how many of them were refused or flagged, which would be a wrong alarm."""
+    got = [g for row in v["packs"].values() for g in row["true_lines"].values() if g != "could not be made"]
+    return len(got), len(got) - got.count("passed")
 
 
 def table(v: dict) -> str:
@@ -250,13 +357,16 @@ def table(v: dict) -> str:
         return "\n".join([START, "No saved pack has been replayed yet.", END])
     lines = [START,
              f"Measured on {len(packs)} saved packs, the newest {max(packs)[:10]}, by `python replay.py`. Do not edit by hand.", "",
-             "| Fault made in a saved pack | Packs where it could be made | Caught | Missed |", "|---|---|---|---|"]
+             "| Fault made in a saved pack | Packs where it could be made | Refused | Flagged for a person | Passed |", "|---|---|---|---|---|"]
     for name in FAULTS:
         got = [row["faults"][name] for row in packs.values()]
-        lines.append(f"| {name} | {sum(g != 'could not be made' for g in got)} | {got.count('refused')} | {got.count('passed')} |")
-    ok, made, through = counts(v)
+        lines.append(f"| {name} | {sum(g != 'could not be made' for g in got)} | {got.count('refused')} | {got.count('flagged')} | {got.count('passed')} |")
+    ok, made, flagged, through = counts(v)
+    true, alarms = true_counts(v)
     lines += ["", (f"{ok} of the {len(packs)} saved packs pass as they were written. From them {made} wrong copies were made, one fault each. "
-                   f"The check caught {made - through} and missed {through}. The faults were written by the person who wrote the check, "
+                   f"The check refused {made - flagged - through}, flagged {flagged} for the person who merges and let {through} pass with nothing said. "
+                   f"{true} true lines were also added, one to a copy, and {alarms} of them raised a wrong alarm. "
+                   "The faults and the true lines were written by the person who wrote the check and by its reviewers, "
                    "so real mistakes may be missed more often than this."), END]
     return "\n".join(lines)
 
@@ -278,6 +388,8 @@ def main(argv: list[str]) -> int:
                         if old["packs"][pack].get("as_saved") != row["as_saved"]]
         moved += [f"{pack}: {name}: was {was}, is {row['faults'].get(name, 'no longer a fault')}" for pack, row in v["packs"].items()
                   for name, was in old["packs"].get(pack, {}).get("faults", {}).items() if row["faults"].get(name) != was]
+        moved += [f"{pack}: {name}: was {was}, is {row['true_lines'].get(name, 'no longer a true line')}" for pack, row in v["packs"].items()
+                  for name, was in old["packs"].get(pack, {}).get("true_lines", {}).items() if row["true_lines"].get(name) != was]
         stale = [] if REPLAY.is_file() and REPLAY.read_text(encoding="utf-8") == kept else ["packs/replay.json is not what the check says today"]
         stale += [] if README.read_text(encoding="utf-8") == readme else ["the table in README.md is not what the check says today"]
         for line in moved + stale:
@@ -290,8 +402,9 @@ def main(argv: list[str]) -> int:
         # does not write the kept file, so its pull request must not turn red for it.
         new = verdicts({p.name for p in saved()} - set(old["packs"]))
         for pack, row in new["packs"].items():
-            _, made, through = counts({"packs": {pack: row}})
-            print(f"Not in the kept file yet: {pack}. As saved it {row['as_saved']}. Of {made} wrong copies the check missed {through}. "
+            _, made, flagged, through = counts({"packs": {pack: row}})
+            print(f"Not in the kept file yet: {pack}. As saved it {row['as_saved']}. Of {made} wrong copies the check flagged {flagged} "
+                  f"and let {through} pass with nothing said. "
                   "Run `python replay.py` to keep it.")
         return 0
     REPLAY.write_text(kept, encoding="utf-8")
