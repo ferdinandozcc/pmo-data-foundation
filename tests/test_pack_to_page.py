@@ -152,9 +152,9 @@ def test_the_weekly_job_puts_the_pack_on_the_page_after_the_gate_and_stops_if_it
              ("Freeze the facts", "Grounding gate", "Put this pack on the page", "Pull request description", "Open the pull request")]
     assert order == sorted(order) and len(set(order)) == 5
     step = WORKFLOW.split("- name: Put this pack on the page")[1].split("\n      - name:")[0]
-    assert step.index("python tools/pack_to_page.py packs/${{ steps.d.outputs.date }}.md") < step.index("python render.py --check")
+    assert step.index('python tools/pack_to_page.py "packs/$DATE.md"') < step.index("python render.py --check")
     assert "continue-on-error" not in step and "|| true" not in step, "a failure here stops the job, so no pull request shows a page of another text"
-    assert "check_packs.py --require-snapshots packs/" in WORKFLOW
+    assert 'check_packs.py --require-snapshots "packs/' in WORKFLOW
     paths = WORKFLOW.split("add-paths: |")[1]
     assert all(name in paths or f"{name.split('/')[0]}/*.json" in paths for name in pack_to_page.WRITTEN)
     assert "replay.py" not in WORKFLOW, "the replay is not rewritten by the paid job"
