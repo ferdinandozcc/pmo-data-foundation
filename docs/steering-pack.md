@@ -1,14 +1,27 @@
 # Steering pack (draft for human review)
 
-Portfolio status at sprint 13 (2026-11-27).
-Predictability: teams delivered 67.9% of committed points over the last six sprints.
-Off track: Document intake automation for underwriting has a 16% chance of meeting 2027-02-19; 85% confidence date is 2027-03-07.
-Off track: Billing performance and scale has a 0% chance of meeting 2027-02-05; 85% confidence date is 2027-04-18.
-At risk: Pricing rules engine upgrade, 56% chance of meeting 2027-03-19.
-Demand exceeds capacity over the next six sprints for: Policy, Claims, Billing, AI Platform, Data Platform.
-Top RAID item (R8, score 20): The target date is not supported by the team's throughput. Owner: PM Billing.
-Decided (D1): Defer Release automation and test coverage one quarter. 1 actions open, 1 overdue; review on 2027-01-08.
-  Open action D1.5, EM Billing, due 2026-12-18: Agree a support range per sprint for Billing and name a support owner (R9).
-Decisions needed: re-scope or re-date Document intake automation for underwriting, and confirm capacity trade-offs.
+Facts as of 2026-11-27.
+
+Predictability: sprint 12 delivered 103 of 162 planned (63.6%).
+
+Off track: Billing performance and scale has a 0% chance of meeting 2027-02-05; P85 2027-04-18.
+Off track: Document intake automation for underwriting has a 16% chance of meeting 2027-02-19; P85 2027-03-07. Waits on Portfolio data platform (lakehouse).
+At risk: Pricing rules engine upgrade has a 56% chance of meeting 2027-03-19; P85 2027-03-21.
+
+Top RAID item (R8, score 20): Billing performance and scale's target date is not supported by the team's throughput. Owner: PM Billing. Due 2026-12-15.
+
+Demand exceeds capacity: Policy, Claims, Billing, AI Platform, Data Platform.
+
+Already decided:
+- D1, Billing performance and scale: defer Release automation and test coverage one quarter. Actions overdue; 1 open action, 1 overdue. Review 2027-01-08.
+  - D1.5: Agree a support range per sprint for Billing and name a support owner (R9). Owner: EM Billing. Due 2026-12-18; overdue by 13 days.
+
+AI use on hold:
+- AI-drafted data migration scripts: until 1 missing control is in place; also slower than before so far.
+- Life underwriting risk scoring assistant: until 3 missing controls are in place.
+
+Decisions needed:
+- Agree how Data Platform delivers Document intake's ingestion API (R1, no plan), or move its target.
+- Confirm trade-offs for the over-committed teams.
 
 Grounding check: {"passed": true, "ungrounded_numbers": [], "missing_initiatives": [], "top_risk_missing": false, "missing_decisions": []}
