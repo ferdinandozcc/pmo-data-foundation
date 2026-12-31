@@ -3,6 +3,7 @@
  "map": "example",
  "company": "An invented company, written for these tests",
  "fictional": true,
+ "as_of": "2026-12-01",
  "things": [
   {"id": "billing-performance", "kind": "work", "name": "Billing performance and scale", "also": ["I5"], "owned_by": "PM Billing", "decided_by": "Portfolio forum", "state": "proposed", "confirmed_on": null, "confirms": "Portfolio forum"},
   {"id": "document-intake", "kind": "work", "name": "Document intake automation for underwriting", "also": ["I3", "Document intake"], "owned_by": "PM AI", "decided_by": null, "state": null, "confirmed_on": null, "confirms": "Portfolio forum"},

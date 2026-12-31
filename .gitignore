@@ -5,3 +5,4 @@ build.log
 check.log
 pr-body.md
 ledger/
+.permeable/

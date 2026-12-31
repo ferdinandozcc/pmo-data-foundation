@@ -1,0 +1,55 @@
+{
+ "as_of": "2026-10-05",
+ "company": "Testco",
+ "fictional": true,
+ "map": "small",
+ "schema": 1,
+ "things": [
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "ledger",
+   "kind": "data",
+   "name": "Ledger",
+   "owned_by": "Team A",
+   "state": null
+  },
+  {
+   "also": [],
+   "confirmed_on": "2026-10-01",
+   "confirms": "Team A",
+   "decided_by": "Team A",
+   "id": "sell-through",
+   "kind": "number",
+   "name": "Sell-through",
+   "owned_by": "Team A",
+   "state": "confirmed"
+  },
+  {
+   "also": [
+    "I5"
+   ],
+   "confirmed_on": "2026-10-01",
+   "confirms": "Team A",
+   "decided_by": "Team A",
+   "id": "selling",
+   "kind": "work",
+   "name": "Selling",
+   "owned_by": null,
+   "state": "confirmed"
+  },
+  {
+   "also": [],
+   "confirmed_on": null,
+   "confirms": null,
+   "decided_by": null,
+   "id": "team-a",
+   "kind": "team",
+   "name": "Team A",
+   "owned_by": null,
+   "state": null
+  }
+ ]
+}

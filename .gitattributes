@@ -1,0 +1,2 @@
+map/*.json -text
+tests/map_example/owners.small.json -text

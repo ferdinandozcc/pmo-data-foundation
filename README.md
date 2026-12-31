@@ -123,6 +123,18 @@ The verdict on every saved pack and every faulty copy is kept in [packs/replay.j
 
 </details>
 
+<details><summary><b>Who decides what a pack asks to have decided</b></summary>
+
+A pack ends with the decisions it needs. The facts say who owns a risk. They do not say who can decide about it, and the two are often different roles. That answer belongs to a map of the company, which is kept in [permeable](https://github.com/ferdinandozcc/permeable). There a team answers what the map asks about its own work and confirms the note that holds the answer.
+
+This repository keeps a copy of one export of that map in [map/owners.json](map/owners.json). The gate reads every line under "Decisions needed" against it and writes into the weekly pull request, for the person who merges, which map it read, of what day, and how many of the things named have a decider. It prints a line of its own only where the map names who decides or where the facts and the map name different owners. A confirmation is said of the note, on its day, because the map records that a team confirmed its note and not that the deciding body signed. The gate never fails a pack for any of this.
+
+The map is of Tavrine, an invented company drawn from this repository's own invented portfolio, and no team has confirmed a note of it. So today the gate mostly counts things with nobody named. That is the state of a map nobody has sat down with yet, and showing that gap is what the map is for. Nothing about it goes on the dashboard until at least one note is confirmed.
+
+Nobody types the copy. `python tools/sync_map.py --from <a checkout of permeable>` takes the export and writes beside it the commit it came from. A CI job of its own fetches that commit, checks that it is on that repository's main branch, runs its export and fails unless the copy is those bytes. A pull request that changed the copy together with that job or its script would get past it, which is what review of every pull request is for. The reader is [pmo/deciders.py](pmo/deciders.py).
+
+</details>
+
 <details><summary><b>Five minutes, and where to look in the code</b></summary>
 
 | File | What to look for |

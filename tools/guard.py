@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PROTECTED = ("data/", "clients/", "docs/decisions/log.json", "docs/index.html", "docs/steering-pack.md", "CLAUDE.md", "tools/guard.py", ".claude/settings.json")
+PROTECTED = ("data/", "clients/", "map/", "docs/decisions/log.json", "docs/index.html", "docs/steering-pack.md", "CLAUDE.md", "tools/guard.py", ".claude/settings.json")
 PROTECTED_ENDINGS = (".facts.json", "runs.jsonl")
 DECISIONS = re.compile(r"gh\s+pr\s+(merge|review)|operate\.ledger\s+record|ledger_record\.sh|push\s+\S*\s*ops-ledger"
                        r"|gh\s+workflow\s+run|gh\s+(variable|secret)\s+set|actions/workflows/[^\s\"']+/dispatches")

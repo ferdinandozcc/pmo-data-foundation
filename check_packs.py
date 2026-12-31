@@ -13,6 +13,7 @@ Decision memos in docs/decisions/ and notes to insurers in docs/customers/ are c
 Exits 1 if any pack fails, so CI blocks an ungrounded pack.
 """
 import glob
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -49,16 +50,21 @@ def who_decides(pack: Path, facts: dict) -> None:
     copy = Path("map/owners.json")
     if not copy.exists():
         return
+    record = copy.with_name("owners.source.json")
     try:
-        things = deciders.read(json.loads(copy.read_text(encoding="utf-8")))
+        if not record.exists() or json.loads(record.read_text(encoding="utf-8")).get("sha256") != hashlib.sha256(copy.read_bytes()).hexdigest():
+            print("  WARN: the copy of the map is not the file its record names. What follows is read from it all the same. Run python tools/sync_map.py --check")
+        doc = json.loads(copy.read_text(encoding="utf-8"))
+        things = deciders.read(doc)
+        which = deciders.about(doc, json.loads(record.read_text(encoding="utf-8")) if record.exists() else None, pack.stem)
     except (ValueError, OSError) as problem:
         print(f"  WARN: the copy of the map could not be read, so who decides is not shown: {problem}")
         return
     entries = deciders.who_decides(pack.read_text(), facts, things)
     if entries:
         tally = ", ".join(f"{n} {word}" for word, n in deciders.counts(entries).items() if n)
-        print(f"  WHO DECIDES, by the map ({tally}). Owners are compared for risks only. These stop nothing.")
-    for line in deciders.said(entries):
+        print(f"  WHO DECIDES, by {which} ({tally}). A line is printed only where the map names who decides or the owners differ. Owners are compared for risks only. These stop nothing.")
+    for line in deciders.said(deciders.worth(entries), pack.stem):
         print(f"  WHO DECIDES {line}")
 
 
