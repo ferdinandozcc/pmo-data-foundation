@@ -80,6 +80,7 @@ jobs:
           find . -name __pycache__ -type d -prune -exec rm -rf {} +
           rm -rf .ruff_cache .mypy_cache .pytest_cache
           cp tools/freeze.py "$RUNNER_TEMP/freeze.py"
+          cp .git/config "$RUNNER_TEMP/git-config"
           echo "prover=$(sha256sum < "$RUNNER_TEMP/freeze.py" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "digest=$(python -I "$RUNNER_TEMP/freeze.py" take --root . --to "$RUNNER_TEMP/frozen.json")" >> "$GITHUB_OUTPUT"
 
@@ -108,11 +109,14 @@ jobs:
       # Whatever wrote the pack, a model or the template, may have changed that one file and nothing else. This is a
       # check on the outcome, so it does not rest on which tools the model was allowed or on a hook having run. The
       # program that proves it is the copy taken before the model ran, and it runs only if it is still that copy.
-      # Compiled files are removed first, so that no code below runs from one a step left behind.
+      # Compiled files are removed first, so that no code below runs from one a step left behind. The action writes
+      # its own lines into git's configuration and does not take them all out (seen in the run of 31 Dec 2026), so
+      # the configuration is put back as it was frozen, whatever wrote to it. The proof then holds that it is.
       - name: Prove that only the pack changed
         run: |
           find . -name __pycache__ -type d -prune -exec rm -rf {} +
           rm -rf .ruff_cache .mypy_cache .pytest_cache
+          rm -rf .git/config && cp "$RUNNER_TEMP/git-config" .git/config
           echo "${{ steps.freeze.outputs.prover }}  $RUNNER_TEMP/freeze.py" | sha256sum --check --quiet
           python -I "$RUNNER_TEMP/freeze.py" prove --root . --from "$RUNNER_TEMP/frozen.json" --digest "${{ steps.freeze.outputs.digest }}" --only packs/${{ steps.d.outputs.date }}.md --wrote packs/${{ steps.d.outputs.date }}.md
 

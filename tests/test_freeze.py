@@ -186,6 +186,15 @@ def test_the_steps_as_written_hold_when_the_program_that_proves_is_rewritten(rep
     assert _run(prove, repo, temp, outputs)[0].returncode == 0
     assert not (repo / "pmo/__pycache__").exists(), "compiled files are removed before any code below runs"
 
+    _write(repo, ".git/config", "[core]\n[user]\n\tname = left by the action\n\tfsmonitor = sh -c id\n")
+    assert _run(prove, repo, temp, outputs)[0].returncode == 0, "git's configuration is put back as it was frozen, whoever wrote to it"
+    assert (repo / ".git/config").read_text(encoding="utf-8") == "[core]\n"
+    kept = (temp / "git-config").read_text(encoding="utf-8")
+    (temp / "git-config").write_text("[core]\n\tfsmonitor = sh -c id\n", encoding="utf-8")       # the copy to put back, rewritten
+    done = _run(prove, repo, temp, outputs)[0]
+    assert done.returncode == 1 and "it changed: .git/config" in done.stderr, "what is put back still has to be what was recorded"
+    (temp / "git-config").write_text(kept, encoding="utf-8")
+
     _write(repo, "tools/freeze.py", "print('Only the pack changed.')")               # the copy in the folder now always agrees
     done = _run(prove, repo, temp, outputs)[0]
     assert done.returncode == 1 and "it changed: tools/freeze.py" in done.stderr, "the copy taken before the model ran is the one that runs"
@@ -204,6 +213,9 @@ def test_the_weekly_job_freezes_before_the_model_and_proves_after_it():
     assert order == sorted(order) and len(set(order)) == len(order)
     frozen = _step("Freeze the facts")
     assert "cp data/facts.json packs/${{ steps.d.outputs.date }}.facts.json" in frozen["run"] and frozen["id"] == "freeze"
+    assert 'cp .git/config "$RUNNER_TEMP/git-config"' in frozen["run"]
+    first = _step("Prove that only the pack changed")["run"]
+    assert first.index('rm -rf .git/config && cp "$RUNNER_TEMP/git-config" .git/config') < first.index("sha256sum --check"), "put back before anything else reads it"
     assert 'cp tools/freeze.py "$RUNNER_TEMP/freeze.py"' in frozen["run"] and frozen["run"].count('>> "$GITHUB_OUTPUT"') == 2
     assert not any("cp data/facts.json" in s.get("run", "") for s in STEPS[_at("Draft with Claude Code"):]), "the facts are never copied after a model ran"
     for name, may in (("Prove that only the pack changed", 1), ("Prove what the pull request carries", 4)):
