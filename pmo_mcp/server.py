@@ -60,7 +60,8 @@ def _facts() -> dict[str, Any]:
     model's self-check reads what the gate will read, and the process the model can reach holds no Jira token."""
     frozen = os.getenv("PMO_FACTS")
     if frozen:
-        return json.loads(Path(frozen).read_text(encoding="utf-8"))
+        at = Path(frozen)
+        return json.loads((at if at.is_absolute() else Path(__file__).resolve().parent.parent / at).read_text(encoding="utf-8"))
     return json.loads(json.dumps(facts(_portfolio()), default=str))
 
 

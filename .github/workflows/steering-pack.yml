@@ -34,7 +34,10 @@ jobs:
     # No secret is set for the whole job. Each step below is given the ones it needs, so the step in which a model
     # runs holds no Jira token.
     steps:
+      # The checkout leaves no token in .git/config, where a step with Read could find it. The step that opens the
+      # pull request is given its own.
       - uses: actions/checkout@v7
+        with: { persist-credentials: false }
       - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e ".[mcp]"
@@ -66,18 +69,22 @@ jobs:
         run: echo "has=$([ -n "$KEY" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
 
       # The facts are frozen here, before any model runs. The copy the gate reads is taken now, and a record of every
-      # file is taken with it. Its digest is kept in this step's output, which a later step cannot rewrite.
+      # file is taken with it, ignored files and git's hooks and configuration included. The program that will prove
+      # it is copied out of the folder. The digests of the record and of that copy are kept in this step's output,
+      # which the runner holds from here on and no later step can rewrite.
       - name: Freeze the facts and record every file, before a model runs
         id: freeze
         run: |
           cp data/facts.json packs/${{ steps.d.outputs.date }}.facts.json
           rm -f packs/${{ steps.d.outputs.date }}.md
-          echo "digest=$(python tools/freeze.py take --to "$RUNNER_TEMP/frozen.json")" >> "$GITHUB_OUTPUT"
+          find . -name __pycache__ -type d -prune -exec rm -rf {} +
+          rm -rf .ruff_cache .mypy_cache .pytest_cache
+          cp tools/freeze.py "$RUNNER_TEMP/freeze.py"
+          echo "prover=$(sha256sum < "$RUNNER_TEMP/freeze.py" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "digest=$(python -I "$RUNNER_TEMP/freeze.py" take --root . --to "$RUNNER_TEMP/frozen.json")" >> "$GITHUB_OUTPUT"
 
       - name: Draft with Claude Code (reads facts, self-checks through the pmo MCP server)
         if: steps.key.outputs.has == 'yes'
-        env:
-          PMO_FACTS: data/facts.json       # the MCP self-check reads the frozen facts and pulls nothing
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -99,16 +106,23 @@ jobs:
             sed -n '3,/^Grounding check:/p' docs/steering-pack.md | sed '$d'; } > packs/${{ steps.d.outputs.date }}.md
 
       # Whatever wrote the pack, a model or the template, may have changed that one file and nothing else. This is a
-      # check on the outcome, so it does not rest on which tools the model was allowed or on a hook having run.
+      # check on the outcome, so it does not rest on which tools the model was allowed or on a hook having run. The
+      # program that proves it is the copy taken before the model ran, and it runs only if it is still that copy.
+      # Compiled files are removed first, so that no code below runs from one a step left behind.
       - name: Prove that only the pack changed
-        run: >-
-          python tools/freeze.py prove --from "$RUNNER_TEMP/frozen.json" --digest "${{ steps.freeze.outputs.digest }}"
-          --only packs/${{ steps.d.outputs.date }}.md
+        run: |
+          find . -name __pycache__ -type d -prune -exec rm -rf {} +
+          rm -rf .ruff_cache .mypy_cache .pytest_cache
+          echo "${{ steps.freeze.outputs.prover }}  $RUNNER_TEMP/freeze.py" | sha256sum --check --quiet
+          python -I "$RUNNER_TEMP/freeze.py" prove --root . --from "$RUNNER_TEMP/frozen.json" --digest "${{ steps.freeze.outputs.digest }}" --only packs/${{ steps.d.outputs.date }}.md --wrote packs/${{ steps.d.outputs.date }}.md
 
+      # The logs of the steps below are written outside the folder, at a path removed first, so a link left at the
+      # place of a log cannot turn a write of the log into a write of the facts.
       - name: Grounding gate (blocks the PR if any number is not in the data)
         run: |
           set -o pipefail
-          python check_packs.py --require-snapshots packs/${{ steps.d.outputs.date }}.md | tee check.log
+          rm -rf "$RUNNER_TEMP/check.log"
+          python check_packs.py --require-snapshots packs/${{ steps.d.outputs.date }}.md | tee "$RUNNER_TEMP/check.log"
 
       # The page in the pull request has to show the pack that the merge approves, not the text the template wrote.
       # Nothing is changed unless the page renders with the pack on it, and a failure here stops the job.
@@ -121,6 +135,7 @@ jobs:
         env:
           DRAFTER: ${{ steps.key.outputs.has == 'yes' && 'Claude Code (claude-code-action) with the pmo MCP server' || 'the deterministic template (no API key configured)' }}
         run: |
+          rm -rf "$RUNNER_TEMP/pr-body.md"
           {
             echo "Drafted by $DRAFTER."
             echo
@@ -129,12 +144,20 @@ jobs:
             echo "The dashboard in this pull request shows the text of this pack."
             echo
             echo "### Grounding check"
-            echo '```'; cat check.log; echo '```'
+            echo '```'; cat "$RUNNER_TEMP/check.log"; echo '```'
             echo "### Data pulled in this run"
             echo '```'; grep -E "^(jira|check):" build.log || true; echo '```'
             echo
             python -m pmo.lookback        # how this forecast compares with the last pack's, and with what happened since
-          } > pr-body.md
+          } > "$RUNNER_TEMP/pr-body.md"
+
+      # Between the first proof and here only code ran. This proves it wrote the page files and nothing else, so the
+      # pull request carries the facts as they were frozen.
+      - name: Prove what the pull request carries
+        run: |
+          find . -name __pycache__ -type d -prune -exec rm -rf {} +
+          echo "${{ steps.freeze.outputs.prover }}  $RUNNER_TEMP/freeze.py" | sha256sum --check --quiet
+          python -I "$RUNNER_TEMP/freeze.py" prove --root . --from "$RUNNER_TEMP/frozen.json" --digest "${{ steps.freeze.outputs.digest }}" --only packs/${{ steps.d.outputs.date }}.md --only docs/steering-pack.md --only data/page.json --only docs/index.html --wrote packs/${{ steps.d.outputs.date }}.md
 
       - name: Open the pull request for human review
         uses: peter-evans/create-pull-request@v8
@@ -143,7 +166,7 @@ jobs:
           title: "Weekly steering pack ${{ steps.d.outputs.date }}"
           commit-message: "Weekly steering pack ${{ steps.d.outputs.date }}"
           labels: steering-pack
-          body-path: pr-body.md
+          body-path: ${{ runner.temp }}/pr-body.md
           add-paths: |
             packs/*.md
             packs/*.facts.json
