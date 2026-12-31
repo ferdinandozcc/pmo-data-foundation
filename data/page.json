@@ -11,5 +11,7 @@
   "tech_debt": 0.15,
   "training": 0.05,
   "unplanned": 0.05
- }
+ },
+ "narrative_sha256": "60da971b99eefd3bad7f6c3cbbe3ee89a0b01edb5adcd9b18243b928fb8686c6",
+ "pack": "packs/2026-12-31.md"
 }
