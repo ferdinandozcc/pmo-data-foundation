@@ -55,6 +55,12 @@ def _portfolio():
 
 @lru_cache(maxsize=1)
 def _facts() -> dict[str, Any]:
+    """The facts every tool answers from. With PMO_FACTS set to a file, they are read from that file and nothing is
+    pulled or computed again: the weekly job freezes the facts before a model runs and points this at them, so the
+    model's self-check reads what the gate will read, and the process the model can reach holds no Jira token."""
+    frozen = os.getenv("PMO_FACTS")
+    if frozen:
+        return json.loads(Path(frozen).read_text(encoding="utf-8"))
     return json.loads(json.dumps(facts(_portfolio()), default=str))
 
 
