@@ -114,3 +114,23 @@ def test_premortem_figures_pass_the_grounding_check():
     pm = srv.premortem("billing")
     text = " ".join(m["evidence"] for m in pm["from_the_data"])
     assert srv.check_grounding(text, full_pack=False)["passed"], srv.check_grounding(text, full_pack=False)
+
+
+ARGS = {"forecast_initiative": {"initiative": "I1"}, "what_if": {"team_or_initiative": "I1", "factor": 0.8},
+        "check_grounding": {"text": "Predictability is 61%."}, "risks_and_signals": {"initiative": "I1"},
+        "premortem": {"initiative": "I1"}, "decision_memo": {"initiative": "I1"}}
+
+
+def test_no_tool_takes_a_path_or_hands_back_a_secret(monkeypatch):
+    """What the server gives a model is computed facts. No tool reads a file or an address the model names, and a
+    token in the environment never comes back in an answer."""
+    planted = {"JIRA_API_TOKEN": "tok-do-not-leak-7f3a", "ANTHROPIC_API_KEY": "key-do-not-leak-91bc", "JIRA_EMAIL": "nobody@invalid.example"}
+    for name, value in planted.items():
+        monkeypatch.setenv(name, value)
+    tools = asyncio.run(srv.server.list_tools())
+    taken = {name for t in tools for name in (t.input_schema or {}).get("properties", {})}
+    assert taken == {"initiative", "team_or_initiative", "factor", "text", "full_pack"}, taken
+    said = json.dumps([call(t.name, ARGS.get(t.name)) for t in tools], ensure_ascii=False)
+    assert len(said) > 2000   # the tools did answer
+    for value in planted.values():
+        assert value not in said
