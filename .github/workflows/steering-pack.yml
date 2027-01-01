@@ -232,7 +232,7 @@ jobs:
           python tools/freeze.py prove --root . --from "$RUNNER_TEMP/frozen.json" --digest "$(cat "$RUNNER_TEMP/frozen.digest")" --only docs/steering-pack.md --only data/page.json --only docs/index.html
 
       - name: Open the pull request for human review
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1   # v8.1.3
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77   # v8.1.5
         with:
           branch: steering-pack/${{ needs.build.outputs.date }}
           title: "Weekly steering pack ${{ needs.build.outputs.date }}"
