@@ -121,6 +121,8 @@ Measured on 7 saved packs, the newest 2026-12-28, by `python replay.py`. Do not 
 
 The verdict on every saved pack and every faulty copy is kept in [packs/replay.json](packs/replay.json). A change to the check that moves one of them fails CI until the new verdicts are committed, so the before and after can be read in the pull request.
 
+Those faulty copies are made by this repository from its own packs. The check has also been run on cases it did not write, drafted by a model and labelled by a person. They are in [overruled](https://github.com/ferdinandozcc/overruled/blob/main/FACTS.md), which lists each case the check caught and each one it missed.
+
 </details>
 
 <details><summary><b>Who decides what a pack asks to have decided</b></summary>
